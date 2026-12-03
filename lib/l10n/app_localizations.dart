@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Application title displayed in headers and app bar
   ///
   /// In en, this message translates to:
-  /// **'Milk HUB'**
+  /// **'Milk Hub'**
   String get appTitle;
 
   /// Role label for dairy business administrator
@@ -847,6 +847,732 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deliver Now'**
   String get quickDeliver;
+
+  /// Application tagline
+  ///
+  /// In en, this message translates to:
+  /// **'Your Fresh Milk, Every Morning ✓'**
+  String get appTagline;
+
+  /// Sign in button or header
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// Email field label
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// Password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// Remember me checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get rememberMe;
+
+  /// Forgot password button label
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// Create account button label
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get createAccount;
+
+  /// Email field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get emailHint;
+
+  /// Password field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'••••••••'**
+  String get passwordHint;
+
+  /// Language selection prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguage;
+
+  /// First onboarding slide title
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh Milk, Every Morning'**
+  String get onboardingTitle1;
+
+  /// First onboarding slide description
+  ///
+  /// In en, this message translates to:
+  /// **'Direct delivery from trusted local farms to your doorstep.'**
+  String get onboardingDesc1;
+
+  /// Second onboarding slide title
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Ledger & Easy Pause'**
+  String get onboardingTitle2;
+
+  /// Second onboarding slide description
+  ///
+  /// In en, this message translates to:
+  /// **'Going out of town? Pause or resume deliveries with one tap.'**
+  String get onboardingDesc2;
+
+  /// Third onboarding slide title
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent Monthly Billing'**
+  String get onboardingTitle3;
+
+  /// Third onboarding slide description
+  ///
+  /// In en, this message translates to:
+  /// **'Instant UPI payments and verified delivery receipts.'**
+  String get onboardingDesc3;
+
+  /// Get started button label
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// Skip button label
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// Next button label
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// Role Customer selector pill
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get roleCustomer;
+
+  /// Role Milkman selector pill
+  ///
+  /// In en, this message translates to:
+  /// **'Milkman'**
+  String get roleSeller;
+
+  /// Role Admin selector pill
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// Morning greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning'**
+  String get goodMorning;
+
+  /// Afternoon greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Good Afternoon'**
+  String get goodAfternoon;
+
+  /// Evening greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening'**
+  String get goodEvening;
+
+  /// Title for today's delivery section
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Delivery'**
+  String get todayDelivery;
+
+  /// Title for morning delivery card
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Morning Milk'**
+  String get todaysMorningMilk;
+
+  /// Label for morning delivery shift
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Drop'**
+  String get morningDrop;
+
+  /// Label for evening delivery shift
+  ///
+  /// In en, this message translates to:
+  /// **'Evening Drop'**
+  String get eveningDrop;
+
+  /// Delivery confirmation with timestamp
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered at {time}'**
+  String deliveredAt(String time);
+
+  /// Estimated delivery time
+  ///
+  /// In en, this message translates to:
+  /// **'Expected by {time}'**
+  String expectedBy(String time);
+
+  /// Doorstep drop confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'Doorstep Drop'**
+  String get doorstepDrop;
+
+  /// Count of returned glass milk bottles
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle Returned: {count}'**
+  String bottleReturned(String count);
+
+  /// Subtitle for pause milk action
+  ///
+  /// In en, this message translates to:
+  /// **'Skip upcoming dates'**
+  String get skipUpcomingDates;
+
+  /// Action title for requesting additional milk
+  ///
+  /// In en, this message translates to:
+  /// **'Request Extra'**
+  String get requestExtra;
+
+  /// Action button for requesting extra milk for tomorrow
+  ///
+  /// In en, this message translates to:
+  /// **'Add for Tomorrow'**
+  String get addForTomorrow;
+
+  /// Label designating assigned milkman
+  ///
+  /// In en, this message translates to:
+  /// **'Your Milkman'**
+  String get yourMilkman;
+
+  /// Milkman completed drops count
+  ///
+  /// In en, this message translates to:
+  /// **'{count}+ drops'**
+  String dropsCount(String count);
+
+  /// Route delivery window
+  ///
+  /// In en, this message translates to:
+  /// **'Route {route} Morning ({startTime} - {endTime})'**
+  String routeMorningTiming(String route, String startTime, String endTime);
+
+  /// Monthly billing header with month and year
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Billing: {monthYear}'**
+  String monthlyBilling(String monthYear);
+
+  /// Label for monthly pending dues
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Dues'**
+  String get monthlyDues;
+
+  /// Metric label for month-to-date delivered milk
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered This Month'**
+  String get deliveredThisMonth;
+
+  /// Metric label for pending balance
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Balance'**
+  String get pendingBalance;
+
+  /// Target monthly subscription plan in liters
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {target} L plan'**
+  String targetPlan(String target);
+
+  /// Action link to view ledger statement
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get statement;
+
+  /// CTA button to pay pending monthly dues
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Monthly Dues ₹{amount}'**
+  String payMonthlyDues(String amount);
+
+  /// Pay now button label
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Now'**
+  String get payNow;
+
+  /// Footnote for instant UPI settlement
+  ///
+  /// In en, this message translates to:
+  /// **'GPay, PhonePe, Paytm Instant Settlement'**
+  String get instantSettlementNote;
+
+  /// Section header for past deliveries feed
+  ///
+  /// In en, this message translates to:
+  /// **'Past Deliveries'**
+  String get pastDeliveries;
+
+  /// Bottom nav home label
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Bottom nav orders/calendar label
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get navOrders;
+
+  /// Bottom nav wallet/khata label
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get navWallet;
+
+  /// Bottom nav profile label
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// Header for vacation pause sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Milk Delivery'**
+  String get pauseMilkDelivery;
+
+  /// Vernacular badge for vacation pause
+  ///
+  /// In en, this message translates to:
+  /// **'दूध बंद करें'**
+  String get pauseMilkBadge;
+
+  /// Header for active subscription card
+  ///
+  /// In en, this message translates to:
+  /// **'Active Daily Subscription'**
+  String get activeDailySubscription;
+
+  /// Instruction for date range picker
+  ///
+  /// In en, this message translates to:
+  /// **'Select Pause Dates'**
+  String get selectPauseDates;
+
+  /// Start date label
+  ///
+  /// In en, this message translates to:
+  /// **'From Date'**
+  String get fromDate;
+
+  /// End date label
+  ///
+  /// In en, this message translates to:
+  /// **'To Date'**
+  String get toDate;
+
+  /// Summary banner calculating savings during vacation pause
+  ///
+  /// In en, this message translates to:
+  /// **'📅 Total Paused: {days} Days • {liters} L Saved • ₹{amount} credited'**
+  String totalPausedSummary(String days, String liters, String amount);
+
+  /// Section header for pause reason selection
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for Pause'**
+  String get reasonForPause;
+
+  /// Pause reason chip: vacation
+  ///
+  /// In en, this message translates to:
+  /// **'🏖️ Going on Vacation / Out of Town'**
+  String get reasonVacation;
+
+  /// Pause reason chip: festival
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 Festival / Family Function'**
+  String get reasonFestival;
+
+  /// Pause reason chip: excess milk
+  ///
+  /// In en, this message translates to:
+  /// **'🥛 Excess Milk Stock at Home'**
+  String get reasonExcessMilk;
+
+  /// Pause reason chip: emergency travel
+  ///
+  /// In en, this message translates to:
+  /// **'✈️ Emergency Travel'**
+  String get reasonEmergency;
+
+  /// Pause reason chip: other
+  ///
+  /// In en, this message translates to:
+  /// **'📝 Other Reason'**
+  String get reasonOther;
+
+  /// Primary action button to submit vacation pause
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Pause Request (दूध बंद)'**
+  String get submitPauseRequest;
+
+  /// Dismiss action button for pause sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Delivery Active • Cancel'**
+  String get keepDeliveryActive;
+
+  /// Header for extra milk request sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Request Extra Milk'**
+  String get requestExtraMilk;
+
+  /// Vernacular badge for extra milk
+  ///
+  /// In en, this message translates to:
+  /// **'अतिरिक्त दूध'**
+  String get extraMilkBadge;
+
+  /// Description of extra milk feature
+  ///
+  /// In en, this message translates to:
+  /// **'One-time extra quantity for upcoming delivery'**
+  String get oneTimeExtraDesc;
+
+  /// Section header to choose Cow or Buffalo milk
+  ///
+  /// In en, this message translates to:
+  /// **'Select Milk Variety'**
+  String get selectMilkVariety;
+
+  /// Cow milk fat and characteristics description
+  ///
+  /// In en, this message translates to:
+  /// **'3.8% Fat • Light & Desi'**
+  String get freshCowMilkSub;
+
+  /// Buffalo milk fat and characteristics description
+  ///
+  /// In en, this message translates to:
+  /// **'6.8% Fat • Thick Malai'**
+  String get thickBuffaloMilkSub;
+
+  /// Section header for delivery date selection
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Delivery Day'**
+  String get chooseDeliveryDay;
+
+  /// Tomorrow quick pill
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// Day after tomorrow quick pill
+  ///
+  /// In en, this message translates to:
+  /// **'Day After'**
+  String get dayAfter;
+
+  /// Custom date picker pill
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Date'**
+  String get pickDate;
+
+  /// Shift selection header
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Shift'**
+  String get deliveryShift;
+
+  /// Stock guarantee assurance note
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Guaranteed: Delivered alongside morning crate'**
+  String get stockGuaranteedNotice;
+
+  /// Delivery fee row title
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Surcharge'**
+  String get deliverySurcharge;
+
+  /// Free surcharge badge
+  ///
+  /// In en, this message translates to:
+  /// **'FREE'**
+  String get free;
+
+  /// Payment option: charge to monthly khata
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Monthly Khata (खाते में जोड़ें)'**
+  String get addToMonthlyKhata;
+
+  /// Confirm button for extra milk order
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Extra Milk Request (₹{amount})'**
+  String confirmExtraMilkRequest(String amount);
+
+  /// Header for monthly calendar screen
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Milk Log & Billing'**
+  String get monthlyMilkLogBilling;
+
+  /// Label indicating selected calendar day
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {date}'**
+  String selectedDateLabel(String date);
+
+  /// Header for itemized monthly bill statement
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Consumption Statement'**
+  String get monthlyConsumptionStatement;
+
+  /// Count of active delivery days in month
+  ///
+  /// In en, this message translates to:
+  /// **'Total Active Days'**
+  String get totalActiveDays;
+
+  /// Count of vacation paused days in month
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Days Paused'**
+  String daysPaused(String count);
+
+  /// Delivered volume breakdown by milk variety
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered Volume ({milkType})'**
+  String deliveredVolume(String milkType);
+
+  /// Outstanding dues label
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding Dues'**
+  String get outstandingDues;
+
+  /// Button label for instant UPI payment
+  ///
+  /// In en, this message translates to:
+  /// **'Instant UPI Payment'**
+  String get instantUpiPayment;
+
+  /// Header for UPI payment bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Settle Monthly Bill'**
+  String get settleMonthlyBill;
+
+  /// Vernacular badge for UPI payment sheet
+  ///
+  /// In en, this message translates to:
+  /// **'दूध बिल भुगतान'**
+  String get settleMonthlyBillHindi;
+
+  /// Net dues title
+  ///
+  /// In en, this message translates to:
+  /// **'Net Amount Due'**
+  String get netAmountDue;
+
+  /// Invoice due date
+  ///
+  /// In en, this message translates to:
+  /// **'Due by {date}'**
+  String dueByDate(String date);
+
+  /// Title for UPI QR code section
+  ///
+  /// In en, this message translates to:
+  /// **'Live Dairy UPI QR'**
+  String get liveDairyUpiQr;
+
+  /// Action button to copy UPI ID
+  ///
+  /// In en, this message translates to:
+  /// **'Copy UPI ID'**
+  String get copyUpiId;
+
+  /// Action button to save QR image
+  ///
+  /// In en, this message translates to:
+  /// **'Save QR to Gallery'**
+  String get saveQrToGallery;
+
+  /// Section title for fast pay UPI app buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Fast Pay via UPI Apps'**
+  String get fastPayViaApps;
+
+  /// Accordion title for manual UTR entry
+  ///
+  /// In en, this message translates to:
+  /// **'Paid via external app? Enter UTR'**
+  String get enterUtr;
+
+  /// Button to submit UTR reference
+  ///
+  /// In en, this message translates to:
+  /// **'Verify UTR'**
+  String get verifyUtr;
+
+  /// Button to download PDF invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Download Invoice (PDF)'**
+  String get downloadPdfInvoice;
+
+  /// Primary action button to launch UPI intent
+  ///
+  /// In en, this message translates to:
+  /// **'Pay ₹{amount} via Instant UPI'**
+  String payViaInstantUpi(String amount);
+
+  /// Customer profile screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Profile & Settings'**
+  String get profileAndSettings;
+
+  /// Badge for verified customer KYC
+  ///
+  /// In en, this message translates to:
+  /// **'KYC Verified'**
+  String get kycVerified;
+
+  /// Card header for daily subscription details
+  ///
+  /// In en, this message translates to:
+  /// **'Active Daily Plan'**
+  String get activeDailyPlan;
+
+  /// Action button to open change daily quantity modal
+  ///
+  /// In en, this message translates to:
+  /// **'Change Quantity'**
+  String get changeQuantity;
+
+  /// Customer gate delivery instructions
+  ///
+  /// In en, this message translates to:
+  /// **'Gate Instructions'**
+  String get gateInstructions;
+
+  /// Section header for assigned delivery partner
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned Delivery Partner'**
+  String get assignedDeliveryPartner;
+
+  /// Tile title for bottle return status
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle Return Tracking'**
+  String get bottleReturnTracking;
+
+  /// Count of bottles currently held by customer
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Held'**
+  String bottlesHeld(String count);
+
+  /// Log out button text
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out of MilkHub'**
+  String get logoutOfMilkhub;
+
+  /// Modal title for changing daily volume
+  ///
+  /// In en, this message translates to:
+  /// **'Change Daily Quantity'**
+  String get changeDailyQuantity;
+
+  /// Vernacular badge for change daily volume modal
+  ///
+  /// In en, this message translates to:
+  /// **'मात्रा बदलें'**
+  String get changeDailyQuantityHindi;
+
+  /// Description in change daily volume modal
+  ///
+  /// In en, this message translates to:
+  /// **'Update your default recurring daily milk plan'**
+  String get updateDefaultPlanDesc;
+
+  /// Label for current subscription plan
+  ///
+  /// In en, this message translates to:
+  /// **'Current Plan'**
+  String get currentPlan;
+
+  /// Calculated daily cost
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Cost'**
+  String get dailyCost;
+
+  /// Projected monthly billing amount
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Monthly Bill'**
+  String get estimatedMonthlyBill;
+
+  /// Action button to save updated daily quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Update Daily Quantity ({qty} L)'**
+  String saveUpdateDailyQuantity(String qty);
+
+  /// Dismiss action button in change quantity modal
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Current Quantity ({qty} L) • Cancel'**
+  String keepCurrentQuantity(String qty);
 }
 
 class _AppLocalizationsDelegate

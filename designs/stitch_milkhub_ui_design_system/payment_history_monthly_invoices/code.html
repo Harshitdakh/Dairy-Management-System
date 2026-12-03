@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-[#0b0f17]" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>MilkHub - Invoices &amp; Khata Ledger</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#111827",
+            "secondary": "#00687a",
+            "surface-dark-elevated": "#1C1F24",
+            "primary": "#a73a00",
+            "tertiary-container": "#dc790a",
+            "on-surface-variant": "#5b4137",
+            "text-muted": "#9CA3AF",
+            "outline-variant": "#e4beb1",
+            "surface": "#FFFFFF",
+            "primary-fixed": "#ffdbce",
+            "cow-milk-bg": "#FEF3C7",
+            "on-background": "#151c27",
+            "success": "#10B981",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-secondary-fixed-variant": "#004e5c",
+            "surface-container-high": "#e2e8f8",
+            "on-tertiary-fixed": "#2f1500",
+            "surface-bright": "#f9f9ff",
+            "outline": "#8f7065",
+            "surface-dim": "#d3daea",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-primary-fixed": "#370e00",
+            "on-surface-dark": "#F9FAFB",
+            "primary-light": "#FFF1EB",
+            "on-primary-fixed-variant": "#802a00",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "warning-bg": "#FEF3C7",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "tertiary": "#904d00",
+            "error-bg": "#FEE2E2",
+            "on-secondary-fixed": "#001f26",
+            "surface-dark": "#121417",
+            "buffalo-milk": "#06B6D4",
+            "on-secondary-container": "#006172",
+            "text-secondary": "#6B7280",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-variant": "#dce2f3",
+            "primary-dark": "#E04F00",
+            "error-container": "#ffdad6",
+            "surface-container": "#e7eefe",
+            "surface-container-highest": "#dce2f3",
+            "inverse-surface": "#2a313d",
+            "tertiary-fixed": "#ffdcc3",
+            "background": "#F8F9FA",
+            "primary-fixed-dim": "#ffb59a",
+            "secondary-container": "#57dffe",
+            "on-tertiary-container": "#462200",
+            "warning": "#F59E0B",
+            "border-dark": "#2A2E35",
+            "surface-container-low": "#f0f3ff",
+            "surface-tint": "#a73a00",
+            "error": "#EF4444",
+            "secondary-fixed": "#acedff",
+            "on-secondary": "#ffffff",
+            "buffalo-milk-bg": "#CFFAFE",
+            "on-primary-container": "#521800",
+            "inverse-primary": "#ffb59a",
+            "cow-milk": "#D97706",
+            "primary-container": "#FF5C00",
+            "on-primary": "#ffffff",
+            "success-bg": "#ECFDF5",
+            "border": "#F0F1F4"
+          },
+          fontFamily: {
+            sans: ["Work Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Work Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f17] flex items-center justify-center p-0 sm:p-6 md:p-8 antialiased selection:bg-orange-500 selection:text-white">
+<!-- Realistic iPhone Frame Mockup -->
+<div class="relative w-full max-w-[420px] h-[100dvh] sm:h-[892px] max-h-[920px] bg-background sm:rounded-[52px] shadow-[0_25px_70px_rgba(0,0,0,0.65),0_0_0_12px_#1c2026,0_0_0_14px_#2a2e36] overflow-hidden flex flex-col border border-white/10">
+<!-- Top Status Bar & Dynamic Island -->
+<div class="relative z-40 w-full pt-3 px-7 flex items-center justify-between text-on-surface select-none bg-background/80 backdrop-blur-md">
+<span class="text-[14px] font-semibold tracking-tight">9:41</span>
+<!-- Dynamic Island Pill -->
+<div class="absolute left-1/2 -translate-x-1/2 top-2.5 w-[116px] h-[30px] bg-black rounded-full flex items-center justify-end px-3">
+<div class="w-3 h-3 rounded-full bg-[#0d121d] ring-1 ring-white/10 flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-950/80"></div>
+</div>
+</div>
+<!-- iOS Status Icons -->
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[17px] font-semibold leading-none">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[17px] font-semibold leading-none">wifi</span>
+<span class="material-symbols-outlined text-[20px] font-semibold leading-none rotate-90">battery_full</span>
+</div>
+</div>
+<!-- App Top Bar Header -->
+<header class="z-30 px-5 pt-3 pb-2.5 flex items-center justify-between bg-background/90 backdrop-blur-md sticky top-0 border-b border-[#F0F1F4]">
+<div class="flex items-center gap-3">
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-white border border-[#F0F1F4] shadow-sm flex items-center justify-center text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-[17px] font-bold text-on-surface leading-tight tracking-tight">Invoices &amp; Billing</h1>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] text-[10px] font-bold uppercase tracking-wider">Live</span>
+</div>
+<p class="text-[12px] text-text-secondary font-medium">भुगतान इतिहास • Family A-402</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Download statement" class="w-10 h-10 rounded-full bg-white border border-[#F0F1F4] shadow-sm flex items-center justify-center text-on-surface active:scale-95 transition-transform" id="downloadAllBtn">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+</button>
+<button aria-label="Filter" class="w-10 h-10 rounded-full bg-white border border-[#F0F1F4] shadow-sm flex items-center justify-center text-on-surface active:scale-95 transition-transform" id="filterBtn">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</header>
+<!-- Main Scrollable Screen Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-32 space-y-4">
+<!-- Active Ledger Balance Banner Card -->
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4] relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-success-bg rounded-full blur-2xl opacity-70 pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-text-secondary block">Active Ledger Balance</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-[26px] font-extrabold text-on-surface tracking-tight">₹0.00</span>
+<span class="text-[12px] font-medium text-text-secondary">शून्य बकाया</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-bg text-success text-[12px] font-bold border border-emerald-100">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+            All Cleared
+          </span>
+</div>
+<!-- 3-Column Summary Stats Pills -->
+<div class="mt-3.5 pt-3 border-t border-[#F0F1F4] grid grid-cols-3 gap-2">
+<div class="bg-[#F8F9FA] rounded-xl p-2.5 text-center">
+<span class="text-[11px] text-text-secondary font-medium block">Total Paid</span>
+<span class="text-[15px] font-bold text-on-surface mt-0.5 block">₹18,450</span>
+<span class="text-[11px] font-semibold text-success">9 Cycles</span>
+</div>
+<div class="bg-[#F8F9FA] rounded-xl p-2.5 text-center">
+<span class="text-[11px] text-text-secondary font-medium block">Delivered Volume</span>
+<span class="text-[15px] font-bold text-on-surface mt-0.5 block">284.0 L</span>
+<span class="text-[11px] font-bold text-[#D97706] bg-[#FEF3C7] px-1.5 py-0.5 rounded-full inline-block mt-0.5">Cow Pure</span>
+</div>
+<div class="bg-[#F8F9FA] rounded-xl p-2.5 text-center">
+<span class="text-[11px] text-text-secondary font-medium block">Avg / Month</span>
+<span class="text-[15px] font-bold text-on-surface mt-0.5 block">₹2,120</span>
+<span class="text-[11px] font-medium text-text-secondary">~32 L/mo</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between text-[12px] pt-1">
+<span class="flex items-center gap-1.5 text-text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px] text-success">verified_user</span>
+            Instant auto-settle via UPI Mandate
+          </span>
+<span class="text-[11px] font-bold text-primary-container bg-primary-light px-2 py-0.5 rounded-md">#KH-9182</span>
+</div>
+</div>
+<!-- Segment Filter Pills -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="filter-tab px-3.5 py-1.5 rounded-full text-[12px] font-bold bg-surface-dark text-white whitespace-nowrap active:scale-95 shadow-sm transition-all" data-filter="all">
+          All Invoices (8)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-white text-text-secondary border border-[#F0F1F4] hover:text-on-surface whitespace-nowrap active:scale-95 shadow-xs transition-all" data-filter="paid">
+          Paid (सफल)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-white text-text-secondary border border-[#F0F1F4] hover:text-on-surface whitespace-nowrap active:scale-95 shadow-xs transition-all" data-filter="pending">
+          Pending (0)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-white text-text-secondary border border-[#F0F1F4] hover:text-on-surface whitespace-nowrap active:scale-95 shadow-xs transition-all" data-filter="credit">
+          Credits / Adjustments
+        </button>
+</div>
+<!-- Latest Monthly Bill (Featured Current Cycle) -->
+<div class="space-y-2">
+<div class="flex items-center justify-between px-1">
+<span class="text-[12px] font-bold uppercase tracking-wider text-text-secondary">Latest Billing Cycle</span>
+<span class="text-[11px] font-medium text-text-muted">01 Oct – 31 Oct</span>
+</div>
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4] space-y-3.5">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h2 class="text-[15px] font-bold text-on-surface">October 2026 Bill</h2>
+<span class="px-2 py-0.5 rounded-full bg-success-bg text-success text-[10px] font-bold">PAID</span>
+</div>
+<span class="text-[12px] text-text-muted block font-medium">#INV-2026-10-8291</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[17px] font-bold text-on-surface block">₹2,120.00</span>
+<span class="text-[11px] font-medium text-text-muted">Autopay Success</span>
+</div>
+</div>
+<!-- Milk SKU Row -->
+<div class="bg-[#F8F9FA] rounded-xl p-2.5 flex items-center justify-between border border-gray-100">
+<div class="flex items-center gap-2.5">
+<img alt="Milk Bottles" class="w-10 h-10 rounded-lg object-cover shadow-2xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1an9Liz_4YZVEY_wGXP2BKaiJoaTnxP4g9mT0g90eE5feKT3sn7ZPj_NgOSFpdkFIBVHd7ninUFMPV0kgfxsqT0i0EHmIlKCNh9a-i7hFCLmBw_mQPlbaVEpcXZKrxL0VCvGKpqUg98Z4rhCGZnV4sAenAAfK0pKoVtdUTddrBOqPO0gpOdzPQ90GPEEKsyJsERXzPYMzIH3uAPXb5Kxy7uf6U0J6ecR4V2kql9HA"/>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-[13px] font-bold text-on-surface">A2 Cow Milk</span>
+<span class="px-1.5 py-0.2 rounded-full bg-[#FEF3C7] text-[#D97706] text-[10px] font-bold">Cow SKU</span>
+</div>
+<span class="text-[11px] text-text-secondary">42.5 Liters total @ ₹65.00/L</span>
+</div>
+</div>
+<span class="text-[13px] font-bold text-on-surface">₹2,762.50</span>
+</div>
+<!-- Breakdown Line Items -->
+<div class="space-y-1.5 text-[12px] pt-0.5">
+<div class="flex items-center justify-between text-text-secondary">
+<span>Gross Supply (42.5 Liters)</span>
+<span class="font-semibold text-on-surface">₹2,762.50</span>
+</div>
+<div class="flex items-center justify-between text-text-secondary">
+<span>Early Bird Doorstep Delivery (31 runs)</span>
+<span class="text-success font-semibold">FREE (₹0.00)</span>
+</div>
+<div class="flex items-center justify-between text-text-secondary">
+<span>Vacation Pause Reversal (8 Days credit)</span>
+<span class="text-success font-semibold">- ₹520.00</span>
+</div>
+<div class="flex items-center justify-between text-text-secondary">
+<span>Khata Wallet Cash Adjustment</span>
+<span class="text-success font-semibold">- ₹122.50</span>
+</div>
+<div class="pt-2 border-t border-[#F0F1F4] flex items-center justify-between text-on-surface">
+<span class="text-[13px] font-bold">Net Paid via UPI (24 Oct, 09:42 AM)</span>
+<span class="text-[16px] font-extrabold text-on-surface">₹2,120.00</span>
+</div>
+</div>
+<!-- Card CTAs -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="h-10 rounded-xl bg-surface-dark text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" id="downloadPdfInvoice">
+<span class="material-symbols-outlined text-[17px]">download</span>
+              Download PDF
+            </button>
+<button class="h-10 rounded-xl bg-primary-container text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(255,92,0,0.22)] active:scale-95 transition-transform" id="viewDaysDrawerBtn">
+<span class="material-symbols-outlined text-[17px]">calendar_today</span>
+              View 31 Days
+            </button>
+</div>
+</div>
+</div>
+<!-- Past Statements List -->
+<div class="space-y-2">
+<div class="flex items-center justify-between px-1">
+<span class="text-[12px] font-bold uppercase tracking-wider text-text-secondary">Past Statements (पिछले बिल)</span>
+<button class="text-[12px] font-bold text-primary-container hover:underline" type="button">View All 2026</button>
+</div>
+<div class="space-y-2" id="invoicesList">
+<!-- September -->
+<div class="invoice-item bg-white rounded-2xl p-3.5 shadow-sm border border-[#F0F1F4] flex items-center justify-between" data-category="paid">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#F8F9FA] border border-gray-100 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[14px] font-bold text-on-surface">September 2026</span>
+<span class="px-1.5 py-0.2 rounded-full bg-success-bg text-success text-[10px] font-bold">Paid</span>
+</div>
+<span class="text-[11px] text-text-secondary">30 Days • 30.0L • Settled 03 Oct</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="text-[14px] font-bold text-on-surface">₹1,950.00</span>
+<button aria-label="Download September PDF" class="w-8 h-8 rounded-full bg-[#F8F9FA] border border-gray-100 flex items-center justify-center text-text-secondary hover:text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+</button>
+</div>
+</div>
+<!-- August -->
+<div class="invoice-item bg-white rounded-2xl p-3.5 shadow-sm border border-[#F0F1F4] flex items-center justify-between" data-category="paid">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#F8F9FA] border border-gray-100 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[14px] font-bold text-on-surface">August 2026</span>
+<span class="px-1.5 py-0.2 rounded-full bg-success-bg text-success text-[10px] font-bold">Paid</span>
+</div>
+<span class="text-[11px] text-text-secondary">31 Days • 32.0L • Settled 02 Sep</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="text-[14px] font-bold text-on-surface">₹2,080.00</span>
+<button aria-label="Download August PDF" class="w-8 h-8 rounded-full bg-[#F8F9FA] border border-gray-100 flex items-center justify-center text-text-secondary hover:text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+</button>
+</div>
+</div>
+<!-- July -->
+<div class="invoice-item bg-white rounded-2xl p-3.5 shadow-sm border border-[#F0F1F4] flex items-center justify-between" data-category="paid">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#F8F9FA] border border-gray-100 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[14px] font-bold text-on-surface">July 2026</span>
+<span class="px-1.5 py-0.2 rounded-full bg-success-bg text-success text-[10px] font-bold">Paid</span>
+</div>
+<span class="text-[11px] text-text-secondary">28 Days • 28.0L • Settled 04 Aug</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="text-[14px] font-bold text-on-surface">₹1,820.00</span>
+<button aria-label="Download July PDF" class="w-8 h-8 rounded-full bg-[#F8F9FA] border border-gray-100 flex items-center justify-center text-text-secondary hover:text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Deposit & Policy Ledger Notes -->
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4] space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-[13px] font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">savings</span>
+            Deposit &amp; Policy Notes
+          </span>
+<span class="text-[11px] font-bold text-success">Zero-Lock Policy</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 bg-[#F8F9FA] rounded-xl border border-gray-100">
+<span class="text-[10px] uppercase font-bold text-text-muted block">Bottle &amp; Crate Deposit</span>
+<span class="text-[14px] font-bold text-on-surface mt-0.5 block">₹0.00</span>
+<span class="text-[11px] text-text-secondary">No upfront collateral</span>
+</div>
+<div class="p-2.5 bg-[#F8F9FA] rounded-xl border border-gray-100">
+<span class="text-[10px] uppercase font-bold text-text-muted block">Vacation Roll-Forward</span>
+<span class="text-[14px] font-bold text-success mt-0.5 block">₹130.00 Cr</span>
+<span class="text-[11px] text-text-secondary">Auto credited Sep run</span>
+</div>
+</div>
+<div class="p-2.5 rounded-xl bg-[#FEF3C7]/60 border border-amber-100 flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#D97706] mt-0.5">info</span>
+<p class="text-[11px] text-on-surface-variant leading-snug">
+            MilkHub applies transparent micro-billing. Paused deliveries before 10:00 PM reflect as automatic cash credits on the 1st of every month.
+          </p>
+</div>
+</div>
+<!-- Quick Support Link -->
+<div class="py-1 flex items-center justify-between text-[12px] text-text-secondary px-1">
+<span>Any billing discrepancy?</span>
+<button class="font-bold text-primary-container inline-flex items-center gap-1 active:scale-95 transition-transform" id="raiseDisputeBtn">
+<span class="material-symbols-outlined text-[16px]">contact_support</span>
+          Instant Ledger Audit
+        </button>
+</div>
+</main>
+<!-- Signature Floating Dark Navigation Dock -->
+<div class="absolute bottom-6 inset-x-0 z-40 px-5 pointer-events-none">
+<nav class="pointer-events-auto h-[66px] bg-[#121417] rounded-full px-4 shadow-[0_16px_36px_rgba(0,0,0,0.35)] flex items-center justify-between relative border border-white/10">
+<!-- Home -->
+<a class="flex-1 flex flex-col items-center justify-center text-text-muted hover:text-white transition-colors" data-path="home" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-[10px] font-medium mt-0.5">Home</span>
+</a>
+<!-- Orders -->
+<a class="flex-1 flex flex-col items-center justify-center text-text-muted hover:text-white transition-colors" data-path="orders" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+<span class="text-[10px] font-medium mt-0.5">Orders</span>
+</a>
+<!-- Elevated Center Plus Button -->
+<div class="flex-1 flex items-center justify-center relative">
+<a aria-label="Create Micro-Subscription" class="absolute -top-7 w-[50px] h-[50px] rounded-full bg-[#FF5C00] text-white shadow-[0_8px_20px_rgba(255,92,0,0.45)] flex items-center justify-center active:scale-95 transition-transform" data-path="subscription-builder" href="#">
+<span class="material-symbols-outlined text-[26px]">add</span>
+</a>
+</div>
+<!-- Wallet (Active State) -->
+<a aria-current="page" class="flex-1 flex flex-col items-center justify-center text-[#FF5C00] font-bold transition-colors" data-path="wallet" href="#">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span class="text-[10px] font-bold mt-0.5">Wallet</span>
+</a>
+<!-- Profile -->
+<a class="flex-1 flex flex-col items-center justify-center text-text-muted hover:text-white transition-colors" data-path="profile" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-[10px] font-medium mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Native iOS Home Indicator Bar -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-black/40 rounded-full z-50 pointer-events-none"></div>
+<!-- Interactive Day-wise Breakdown Drawer (Bottom Modal) -->
+<div class="absolute inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0 bg-black/60 backdrop-blur-xs flex flex-col justify-end" id="daysDrawer">
+<div class="pointer-events-auto w-full bg-[#121417] text-white rounded-t-[32px] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.5)] transform translate-y-full transition-transform duration-300 max-h-[82%] overflow-y-auto space-y-4 border-t border-white/10" id="daysDrawerContent">
+<!-- Drawer Handle -->
+<div class="w-10 h-1.5 rounded-full bg-white/20 mx-auto"></div>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-[10px] font-bold tracking-wider text-text-muted uppercase">Audit Log: October 2026</span>
+<h3 class="text-[17px] font-bold text-white">Itemized Daily Deliveries</h3>
+</div>
+<button aria-label="Close sheet" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center active:scale-90 transition-transform" id="closeDrawerBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Quick Delivery Stat Ribbon inside drawer -->
+<div class="grid grid-cols-3 gap-2 p-2.5 bg-[#1C1F24] rounded-xl border border-white/5">
+<div>
+<span class="text-[10px] text-text-muted uppercase font-bold block">Delivered</span>
+<span class="text-[14px] font-bold text-success">23 Days</span>
+</div>
+<div>
+<span class="text-[10px] text-text-muted uppercase font-bold block">Paused</span>
+<span class="text-[14px] font-bold text-error">8 Days</span>
+</div>
+<div>
+<span class="text-[10px] text-text-muted uppercase font-bold block">Avg Time</span>
+<span class="text-[14px] font-bold text-white">5:32 AM</span>
+</div>
+</div>
+<!-- Itemized Day List -->
+<div class="space-y-2">
+<div class="p-3 bg-[#1C1F24] rounded-xl flex items-center justify-between border border-white/5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-success/20 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px]">done</span>
+</div>
+<div>
+<span class="text-[12px] font-bold text-white block">31 Oct 2026 • 05:28 AM</span>
+<span class="text-[11px] text-text-muted">1.5L Farm Cow Milk (Bottle #81)</span>
+</div>
+</div>
+<span class="text-[13px] font-bold text-white">₹97.50</span>
+</div>
+<div class="p-3 bg-[#1C1F24] rounded-xl flex items-center justify-between border border-white/5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-success/20 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px]">done</span>
+</div>
+<div>
+<span class="text-[12px] font-bold text-white block">30 Oct 2026 • 05:35 AM</span>
+<span class="text-[11px] text-text-muted">1.5L Farm Cow Milk (Bottle #42)</span>
+</div>
+</div>
+<span class="text-[13px] font-bold text-white">₹97.50</span>
+</div>
+<div class="p-3 bg-[#1C1F24] rounded-xl flex items-center justify-between border border-white/5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-error/20 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px]">pause</span>
+</div>
+<div>
+<span class="text-[12px] font-bold text-error block">29 Oct 2026 • Vacation Hold</span>
+<span class="text-[11px] text-text-muted">User requested pause before cutoff</span>
+</div>
+</div>
+<span class="text-[12px] font-bold text-success">₹0.00 (Credited)</span>
+</div>
+<div class="p-3 bg-[#1C1F24] rounded-xl flex items-center justify-between border border-white/5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-success/20 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px]">done</span>
+</div>
+<div>
+<span class="text-[12px] font-bold text-white block">28 Oct 2026 • 05:30 AM</span>
+<span class="text-[11px] text-text-muted">1.5L Farm Cow Milk (Bottle #19)</span>
+</div>
+</div>
+<span class="text-[13px] font-bold text-white">₹97.50</span>
+</div>
+</div>
+<div class="pt-1">
+<button class="w-full h-11 rounded-xl bg-primary-container text-white text-[13px] font-bold flex items-center justify-center shadow-lg active:scale-98 transition-transform" id="closeDrawerBottomBtn">
+            Done Reviewing (वापस जाएं)
+          </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast -->
+<div class="absolute top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 transform -translate-y-8 opacity-0 w-[90%]" id="toastNotification">
+<div class="bg-surface-dark text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center justify-center gap-2 text-[12px] font-semibold border border-white/10">
+<span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
+<span id="toastMessage">PDF Invoice downloaded successfully</span>
+</div>
+</div>
+</div>
+<script>
+    (function initInvoicesScreen() {
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const invoiceItems = document.querySelectorAll('.invoice-item');
+      const downloadPdfBtn = document.getElementById('downloadPdfInvoice');
+      const downloadAllBtn = document.getElementById('downloadAllBtn');
+      const toast = document.getElementById('toastNotification');
+      const toastMessage = document.getElementById('toastMessage');
+      const viewDaysBtn = document.getElementById('viewDaysDrawerBtn');
+      const daysDrawer = document.getElementById('daysDrawer');
+      const daysDrawerContent = document.getElementById('daysDrawerContent');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const closeDrawerBottomBtn = document.getElementById('closeDrawerBottomBtn');
+      const raiseDisputeBtn = document.getElementById('raiseDisputeBtn');
+
+      function triggerToast(text) {
+        if (!toast) return;
+        toastMessage.textContent = text;
+        toast.classList.remove('-translate-y-8', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          toast.classList.add('-translate-y-8', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach((t) => {
+            t.classList.remove('bg-surface-dark', 'text-white');
+            t.classList.add('bg-white', 'text-text-secondary');
+          });
+          tab.classList.add('bg-surface-dark', 'text-white');
+          tab.classList.remove('bg-white', 'text-text-secondary');
+
+          const filter = tab.getAttribute('data-filter');
+          invoiceItems.forEach((item) => {
+            const category = item.getAttribute('data-category');
+            if (filter === 'all' || filter === category) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      function openDrawer() {
+        daysDrawer.classList.remove('pointer-events-none', 'opacity-0');
+        daysDrawer.classList.add('pointer-events-auto', 'opacity-100');
+        daysDrawerContent.classList.remove('translate-y-full');
+        daysDrawerContent.classList.add('translate-y-0');
+      }
+
+      function closeDrawer() {
+        daysDrawerContent.classList.remove('translate-y-0');
+        daysDrawerContent.classList.add('translate-y-full');
+        setTimeout(() => {
+          daysDrawer.classList.remove('pointer-events-auto', 'opacity-100');
+          daysDrawer.classList.add('pointer-events-none', 'opacity-0');
+        }, 300);
+      }
+
+      if (viewDaysBtn) viewDaysBtn.addEventListener('click', openDrawer);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (closeDrawerBottomBtn) closeDrawerBottomBtn.addEventListener('click', closeDrawer);
+
+      if (daysDrawer) {
+        daysDrawer.addEventListener('click', (e) => {
+          if (e.target === daysDrawer) closeDrawer();
+        });
+      }
+
+      if (downloadPdfBtn) {
+        downloadPdfBtn.addEventListener('click', () => {
+          triggerToast('Generating Oct 2026 Statement PDF...');
+        });
+      }
+
+      if (downloadAllBtn) {
+        downloadAllBtn.addEventListener('click', () => {
+          triggerToast('Exporting FY 2026-27 Khata Ledger...');
+        });
+      }
+
+      if (raiseDisputeBtn) {
+        raiseDisputeBtn.addEventListener('click', () => {
+          triggerToast('Connecting with Khata Audit desk...');
+        });
+      }
+    })();
+  </script>
+</body></html>

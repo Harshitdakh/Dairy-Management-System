@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:milk_hub/models/delivery_pause.dart';
 import 'package:milk_hub/models/milk_delivery.dart';
+import 'package:milk_hub/services/pause_repository.dart';
 import 'package:milk_hub/services/upi_payment_service.dart';
 import 'package:milk_hub/services/whatsapp_share_service.dart';
 
@@ -129,9 +130,14 @@ void main() {
     late InMemoryPauseRepository pauseRepo;
 
     setUp(() {
+      PauseRepository.clock = () => DateTime(2026, 11, 17, 3, 0);
       dataStore = InMemoryDairyDataStore();
       dataStore.seedDefaults();
       pauseRepo = InMemoryPauseRepository(dataStore);
+    });
+
+    tearDown(() {
+      PauseRepository.clock = DateTime.now;
     });
 
     test('ADV-R5.1: DeliveryPause UTC timestamp is normalized via toLocal() to prevent calendar shift', () {

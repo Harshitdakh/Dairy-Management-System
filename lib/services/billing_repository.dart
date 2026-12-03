@@ -101,6 +101,9 @@ class BillingRepository {
     String paymentMode = 'cash',
     String? notes,
   }) async {
+    if (sellerId.trim().isEmpty) {
+      throw ArgumentError('Seller ID cannot be empty');
+    }
     if (amountPaid < 0 || amountPaid.isNegative) {
       throw ArgumentError('Payment amount cannot be negative');
     }
@@ -127,7 +130,6 @@ class BillingRepository {
         .from('customer_bills')
         .select('id,total_amount,paid_amount,pending_amount,status')
         .eq('customer_id', customerId)
-        .eq('seller_id', sellerId)
         .eq('bill_month', normalizedMonth)
         .maybeSingle();
 
@@ -160,19 +162,35 @@ class BillingRepository {
     String shift = 'morning',
     String? notes,
   }) async {
-    await _client.from('milk_deliveries').insert({
-      'customer_id': customerId,
-      'seller_id': sellerId,
-      'delivery_date': (date ?? DateTime.now()).toIso8601String().split('T')[0],
-      'milk_type': milkType,
-      'quantity_liters': 0,
-      'quantity_ml': 0,
-      'rate': 0,
-      'amount': 0,
-      'status': 'skipped',
-      'shift': shift,
-      'notes': notes,
-    });
+    final dateStr =
+        (date ?? DateTime.now()).toIso8601String().split('T')[0];
+    final existing = await _client
+        .from('milk_deliveries')
+        .select('id, status')
+        .eq('customer_id', customerId)
+        .eq('delivery_date', dateStr)
+        .eq('shift', shift)
+        .maybeSingle();
+
+    if (existing == null) {
+      await _client.from('milk_deliveries').insert({
+        'customer_id': customerId,
+        'seller_id': sellerId,
+        'delivery_date': dateStr,
+        'milk_type': milkType,
+        'quantity_liters': 0,
+        'quantity_ml': 0,
+        'rate': 0,
+        'amount': 0,
+        'status': 'skipped',
+        'shift': shift,
+        'notes': notes,
+      });
+    } else if (existing['status'] == 'skipped') {
+      await _client.from('milk_deliveries').update({
+        'notes': notes,
+      }).eq('id', existing['id']);
+    }
   }
 
   Future<List<MilkDelivery>> getDeliveries({

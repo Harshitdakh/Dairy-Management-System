@@ -3,11 +3,18 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   // ── Brand Colors ──
-  static const Color primary = Color(0xFF2563EB);
-  static const Color primaryDark = Color(0xFF1D4ED8);
-  static const Color primaryLight = Color(0xFFDBEAFE);
-  static const Color background = Color(0xFFF1F5F9);
+  static const Color primary = Color(0xFFFF5C00);
+  static const Color primaryDark = Color(0xFFE04F00);
+  static const Color primaryLight = Color(0xFFFFF1EB);
+  static const Color background = Color(0xFFF8F9FA);
+  static const Color charcoal = Color(0xFF121417);
+  static const Color surfaceDark = Color(0xFF121417);
   static const Color surface = Colors.white;
+  static const Color surfaceDarkElevated = Color(0xFF1C1F24);
+  static const Color onSurface = Color(0xFF111827);
+  static const Color onSurfaceDark = Color(0xFFF9FAFB);
+  static const Color border = Color(0xFFF0F1F4);
+  static const Color borderDark = Color(0xFF2A2E35);
   static const Color textPrimary = Color(0xFF1F2937);
   static const Color textSecondary = Color(0xFF6B7280);
   static const Color textMuted = Color(0xFF9CA3AF);
@@ -28,6 +35,14 @@ class AppTheme {
   static const Color skipped = Color(0xFFEF4444); // Alert Red
   static const Color skippedBg = Color(0xFFFEE2E2);
   static const Color paused = Color(0xFFEF4444);
+
+  // ── Elevation & Shadow Helpers ──
+  static const List<BoxShadow> cardShadow = [
+    BoxShadow(color: Color(0x09000000), blurRadius: 30, offset: Offset(0, 10)),
+  ];
+  static const List<BoxShadow> floatingShadow = [
+    BoxShadow(color: Color(0x47000000), blurRadius: 40, offset: Offset(0, 16)),
+  ];
 
   /// Resolves the primary color for a given milk type
   static Color getMilkColor(String milkType) {
@@ -68,7 +83,7 @@ class AppTheme {
         color: surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
         ),
         shadowColor: primary.withValues(alpha: 0.08),
       ),
@@ -79,7 +94,7 @@ class AppTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: GoogleFonts.workSans(
             fontSize: 16,
@@ -118,7 +133,6 @@ class AppTheme {
         backgroundColor: primary,
         foregroundColor: Colors.white,
         elevation: 8,
-        shape: CircleBorder(),
       ),
     );
   }

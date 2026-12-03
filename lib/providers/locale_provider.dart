@@ -16,9 +16,9 @@ class LocaleNotifier extends StateNotifier<Locale> {
   }
 
   static Locale _sanitizeInitialLocale(Locale? locale) {
-    if (locale == null) return const Locale('hi');
+    if (locale == null) return const Locale('en');
     final code = locale.languageCode;
-    return (code == 'en' || code == 'hi') ? Locale(code) : const Locale('hi');
+    return (code == 'en' || code == 'hi') ? Locale(code) : const Locale('en');
   }
 
   /// Whether current active locale is Hindi.
@@ -49,10 +49,10 @@ class LocaleNotifier extends StateNotifier<Locale> {
   }
 
   /// Explicitly sets the active locale and persists it.
-  /// Falls back safely to Hindi for unsupported or corrupted locale codes.
+  /// Falls back safely to English for unsupported or corrupted locale codes.
   Future<void> setLocale(Locale locale) async {
     final code = locale.languageCode;
-    final validCode = (code == 'hi' || code == 'en') ? code : 'hi';
+    final validCode = (code == 'hi' || code == 'en') ? code : 'en';
 
     state = Locale(validCode);
 
@@ -71,11 +71,11 @@ class LocaleNotifier extends StateNotifier<Locale> {
       final prefs = await SharedPreferences.getInstance();
       final savedCode =
           prefs.getString(prefKey) ?? prefs.getString(fallbackPrefKey);
-      if (savedCode == 'en') {
-        return const Locale('en');
+      if (savedCode == 'hi') {
+        return const Locale('hi');
       }
     } catch (_) {}
-    return const Locale('hi');
+    return const Locale('en');
   }
 }
 

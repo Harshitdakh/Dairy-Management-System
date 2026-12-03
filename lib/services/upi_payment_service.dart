@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// NPCI-compliant UPI Payment Service for Milk HUB.
+/// NPCI-compliant UPI Payment Service for Milk Hub.
 ///
 /// Handles generation of standard NPCI UPI Intent URIs (`upi://pay`),
 /// two-decimal amount formatting, QR code string generation, and launching
@@ -43,6 +43,7 @@ class UpiPaymentService {
   /// - `am`: Amount formatted to 2 decimals
   /// - `cu`: Currency code (strictly INR)
   /// - `tn`: Transaction note / memo
+  /// - `tr`: Optional transaction reference (e.g., bill ID)
   ///
   /// Throws [ArgumentError] if [amount] is negative, non-finite (NaN/Infinity),
   /// or if [upiId] is empty or syntactically invalid.
@@ -51,6 +52,7 @@ class UpiPaymentService {
     required String payeeName,
     required double amount,
     required String transactionNote,
+    String? transactionRef,
   }) {
     if (upiId.trim().isEmpty) {
       throw ArgumentError('UPI ID cannot be empty');
@@ -65,16 +67,22 @@ class UpiPaymentService {
       throw ArgumentError('Amount cannot be negative');
     }
 
+    final params = <String, String>{
+      'pa': upiId.trim(),
+      'pn': payeeName,
+      'am': formatAmount(amount),
+      'cu': 'INR',
+      'tn': transactionNote,
+    };
+
+    if (transactionRef != null && transactionRef.trim().isNotEmpty) {
+      params['tr'] = transactionRef.trim();
+    }
+
     return Uri(
       scheme: 'upi',
       host: 'pay',
-      queryParameters: {
-        'pa': upiId.trim(),
-        'pn': payeeName,
-        'am': formatAmount(amount),
-        'cu': 'INR',
-        'tn': transactionNote,
-      },
+      queryParameters: params,
     );
   }
 
@@ -93,6 +101,7 @@ class UpiPaymentService {
     required String payeeName,
     required double amount,
     required String transactionNote,
+    String? transactionRef,
     LaunchMode launchMode = LaunchMode.externalApplication,
     Future<bool> Function(Uri uri, {LaunchMode mode})? launcher,
   }) async {
@@ -101,6 +110,7 @@ class UpiPaymentService {
       payeeName: payeeName,
       amount: amount,
       transactionNote: transactionNote,
+      transactionRef: transactionRef,
     );
 
     final fn = launcher ?? urlLauncherOverride;

@@ -20,31 +20,51 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+          color: AppTheme.textPrimary,
+          onPressed: () => context.pop(),
+        ),
         title: Text(
           l10n.settings,
-          style: GoogleFonts.workSans(fontWeight: FontWeight.w700),
+          style: GoogleFonts.workSans(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: AppTheme.textPrimary,
+          ),
         ),
+        centerTitle: true,
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          // ── Profile Header ──
+          // ── Profile Header Card ──
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               color: AppTheme.surface,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: AppTheme.border),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Row(
               children: [
                 CircleAvatar(
-                  radius: 24,
+                  radius: 26,
                   backgroundColor: AppTheme.primaryLight,
                   child: Text(
                     (profile?.fullName ?? 'U').substring(0, 1).toUpperCase(),
                     style: GoogleFonts.workSans(
                       fontSize: 20,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
                       color: AppTheme.primary,
                     ),
                   ),
@@ -57,19 +77,41 @@ class SettingsScreen extends ConsumerWidget {
                       Text(
                         profile?.fullName ?? 'User',
                         style: GoogleFonts.workSans(
-                          fontSize: 18,
+                          fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
-                      Text(
-                        profile?.role.toUpperCase() ?? 'USER',
-                        style: GoogleFonts.workSans(
-                          fontSize: 12,
-                          color: AppTheme.textSecondary,
-                          fontWeight: FontWeight.w500,
-                        ),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppTheme.primaryLight,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              profile?.role.toUpperCase() ?? 'USER',
+                              style: GoogleFonts.workSans(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.primary,
+                              ),
+                            ),
+                          ),
+                          if (profile?.phone != null) ...[
+                            const SizedBox(width: 8),
+                            Text(
+                              profile!.phone!,
+                              style: GoogleFonts.workSans(
+                                fontSize: 12,
+                                color: AppTheme.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ],
                   ),
@@ -77,170 +119,150 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
 
-          // ── Language Selector Card (Instant Toggle) ──
-          Card(
-            elevation: 0,
-            color: AppTheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+          // ── Language Selector Section ──
+          Text(
+            'LANGUAGE PREFERENCE / भाषा चयन',
+            style: GoogleFonts.workSans(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.6,
+              color: AppTheme.textSecondary,
             ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            decoration: BoxDecoration(
+              color: AppTheme.surface,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: AppTheme.border),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: RadioGroup<String>(
+              groupValue: currentLocale.languageCode,
+              onChanged: (value) async {
+                if (value != null) {
+                  await ref
+                      .read(localeProvider.notifier)
+                      .setLocale(Locale(value));
+                }
+              },
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                    child: Row(
+                  RadioListTile<String>(
+                    value: 'hi',
+                    activeColor: AppTheme.primary,
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 4),
+                    title: Row(
                       children: [
-                        const Icon(
-                          Icons.language,
-                          color: AppTheme.primary,
-                          size: 22,
-                        ),
-                        const SizedBox(width: 10),
                         Text(
-                          '${l10n.language} / Language',
+                          'हिंदी (Hindi)',
                           style: GoogleFonts.workSans(
-                            fontSize: 16,
                             fontWeight: FontWeight.w700,
+                            fontSize: 15,
                             color: AppTheme.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: AppTheme.primaryLight,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: const Text(
+                            'अ',
+                            style: TextStyle(
+                              color: AppTheme.primary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ],
                     ),
+                    subtitle: Text(
+                      'डिफ़ॉल्ट भाषा (दूध वितरण एवं हिसाब)',
+                      style: GoogleFonts.workSans(
+                        fontSize: 12,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
                   ),
                   const Divider(height: 1, color: AppTheme.divider),
-
-                  RadioGroup<String>(
-                    groupValue: currentLocale.languageCode,
-                    onChanged: (value) async {
-                      if (value != null) {
-                        await ref
-                            .read(localeProvider.notifier)
-                            .setLocale(Locale(value));
-                      }
-                    },
-                    child: Column(
+                  RadioListTile<String>(
+                    value: 'en',
+                    activeColor: AppTheme.primary,
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 4),
+                    title: Row(
                       children: [
-                        // Hindi Option (Hindi-First Default)
-                        RadioListTile<String>(
-                          value: 'hi',
-                          title: Row(
-                            children: [
-                              Text(
-                                'हिंदी (Hindi)',
-                                style: GoogleFonts.workSans(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 15,
-                                  color: AppTheme.textPrimary,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppTheme.primaryLight,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: const Text(
-                                  'अ',
-                                  style: TextStyle(
-                                    color: AppTheme.primary,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          subtitle: Text(
-                            'डिफ़ॉल्ट भाषा (दूध वितरण एवं हिसाब)',
-                            style: GoogleFonts.workSans(
-                              fontSize: 12,
-                              color: AppTheme.textSecondary,
-                            ),
-                          ),
-                          activeColor: AppTheme.primary,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
+                        Text(
+                          'English',
+                          style: GoogleFonts.workSans(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 15,
+                            color: AppTheme.textPrimary,
                           ),
                         ),
-                        const Divider(
-                          height: 1,
-                          indent: 16,
-                          endIndent: 16,
-                          color: AppTheme.divider,
-                        ),
-
-                        // English Option
-                        RadioListTile<String>(
-                          value: 'en',
-                          title: Row(
-                            children: [
-                              Text(
-                                'English',
-                                style: GoogleFonts.workSans(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 15,
-                                  color: AppTheme.textPrimary,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppTheme.background,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: const Text(
-                                  'A',
-                                  style: TextStyle(
-                                    color: AppTheme.textSecondary,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ],
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: AppTheme.background,
+                            borderRadius: BorderRadius.circular(6),
                           ),
-                          subtitle: Text(
-                            'English language interface',
-                            style: GoogleFonts.workSans(
-                              fontSize: 12,
+                          child: const Text(
+                            'A',
+                            style: TextStyle(
                               color: AppTheme.textSecondary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
                             ),
-                          ),
-                          activeColor: AppTheme.primary,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
                           ),
                         ),
                       ],
+                    ),
+                    subtitle: Text(
+                      'English language interface',
+                      style: GoogleFonts.workSans(
+                        fontSize: 12,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
 
-          // ── Logout Card ──
-          Card(
-            elevation: 0,
-            color: AppTheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+          // ── Account & Actions ──
+          Text(
+            'ACCOUNT ACTIONS',
+            style: GoogleFonts.workSans(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.6,
+              color: AppTheme.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            decoration: BoxDecoration(
+              color: AppTheme.surface,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: AppTheme.border),
             ),
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(
@@ -248,13 +270,13 @@ class SettingsScreen extends ConsumerWidget {
                 vertical: 6,
               ),
               leading: Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppTheme.error.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  color: AppTheme.skippedBg,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child:
-                    const Icon(Icons.logout, color: AppTheme.error, size: 22),
+                child: const Icon(Icons.logout_rounded,
+                    color: AppTheme.error, size: 20),
               ),
               title: Text(
                 l10n.logout,
@@ -277,6 +299,19 @@ class SettingsScreen extends ConsumerWidget {
                 ref.invalidate(profileProvider);
                 context.go('/login');
               },
+            ),
+          ),
+          const SizedBox(height: 28),
+
+          // ── App Version Footer ──
+          Center(
+            child: Text(
+              'MilkHub v2.4.0 • Neo-Logistics Edition',
+              style: GoogleFonts.workSans(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                color: AppTheme.textMuted,
+              ),
             ),
           ),
         ],

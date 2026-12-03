@@ -1,12 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../models/profile.dart';
 import '../models/queued_delivery.dart';
-import 'pause_repository.dart';
+import '../providers/auth_provider.dart';
 import '../providers/pause_provider.dart';
+import 'pause_repository.dart';
+import 'seller_repository.dart';
 
 export '../models/queued_delivery.dart';
 
@@ -28,6 +32,7 @@ abstract class OfflineDeliveryQueueService {
   Future<int> syncQueueToSupabase();
   Stream<int> get pendingCountStream;
   int get pendingCount;
+  String? get lastSyncError;
   Future<void> restoreFromPrefs();
   Future<void> clearQueue();
   void dispose();
@@ -41,6 +46,7 @@ class SupabaseOfflineDeliveryQueueService implements OfflineDeliveryQueueService
   final List<QueuedDelivery> _queue = [];
   final StreamController<int> _pendingCountController =
       StreamController<int>.broadcast();
+  String? _lastSyncError;
 
   SupabaseOfflineDeliveryQueueService({
     required SupabaseClient client,
@@ -53,6 +59,9 @@ class SupabaseOfflineDeliveryQueueService implements OfflineDeliveryQueueService
 
   @override
   int get pendingCount => _queue.length;
+
+  @override
+  String? get lastSyncError => _lastSyncError;
 
   @override
   List<QueuedDelivery> getUnsyncedDeliveries() {
@@ -122,6 +131,7 @@ class SupabaseOfflineDeliveryQueueService implements OfflineDeliveryQueueService
 
   @override
   Future<int> syncQueueToSupabase() async {
+    _lastSyncError = null;
     if (_queue.isEmpty) return 0;
 
     int syncedCount = 0;
@@ -129,72 +139,140 @@ class SupabaseOfflineDeliveryQueueService implements OfflineDeliveryQueueService
 
     for (final item in snapshot) {
       try {
-        final dateStr = item.deliveryDate.toIso8601String().split('T')[0];
+        var effectiveItem = item;
+        final currentUserId = _client.auth.currentUser?.id;
+
+        // Heal legacy/empty or user_id-instead-of-seller_id queue entries
+        if (effectiveItem.sellerId.trim().isEmpty ||
+            (currentUserId != null && effectiveItem.sellerId == currentUserId)) {
+          String resolvedId = '';
+          if (currentUserId != null && currentUserId.isNotEmpty) {
+            final profileRow = await _client
+                .from('profiles')
+                .select('role')
+                .eq('id', currentUserId)
+                .maybeSingle();
+            final role = profileRow?['role'] as String?;
+            final sellerRepo = SellerRepository(_client);
+            if (role == 'admin') {
+              resolvedId = await sellerRepo.ensureOwnerSellerProfile(
+                    userId: currentUserId,
+                  ) ??
+                  '';
+            } else {
+              resolvedId =
+                  (await sellerRepo.getSellerByUserId(currentUserId))?.id ?? '';
+            }
+          }
+          if (resolvedId.isEmpty) {
+            _lastSyncError = 'Missing valid seller ID for delivery sync.';
+            if (!_pendingCountController.isClosed) {
+              _pendingCountController.add(_queue.length);
+            }
+            break;
+          }
+          effectiveItem = item.copyWith(sellerId: resolvedId);
+          final idx = _queue.indexWhere((q) => q.id == item.id);
+          if (idx >= 0) {
+            _queue[idx] = effectiveItem;
+          }
+          await _persistToPrefs();
+        }
+
+        final dateStr =
+            effectiveItem.deliveryDate.toIso8601String().split('T')[0];
 
         // 1. Check for remote deduplication
         final existingDelivery = await _client
             .from('milk_deliveries')
-            .select('id')
-            .eq('customer_id', item.customerId)
+            .select('id, status')
+            .eq('customer_id', effectiveItem.customerId)
             .eq('delivery_date', dateStr)
-            .eq('shift', item.shift)
+            .eq('shift', effectiveItem.shift)
             .maybeSingle();
 
-        if (existingDelivery == null) {
-          if (item.status == 'delivered') {
+        final existingStatus = existingDelivery?['status'] as String?;
+        final alreadyDelivered = existingDelivery != null &&
+            existingStatus == 'delivered' &&
+            effectiveItem.status == 'delivered';
+        final alreadySkipped = existingDelivery != null &&
+            existingStatus == 'skipped' &&
+            effectiveItem.status == 'skipped';
+
+        if (!alreadyDelivered && !alreadySkipped) {
+          if (existingDelivery != null &&
+              existingStatus == 'skipped' &&
+              effectiveItem.status == 'delivered') {
+            try {
+              await _client
+                  .from('milk_deliveries')
+                  .delete()
+                  .eq('id', existingDelivery['id']);
+            } catch (_) {}
+          }
+
+          if (effectiveItem.status == 'delivered') {
             // Determine rate
-            double rate = item.rate ?? 0.0;
+            double rate = effectiveItem.rate ?? 0.0;
             if (rate <= 0) {
               final custRes = await _client
                   .from('customers')
                   .select('rate_per_liter')
-                  .eq('id', item.customerId)
+                  .eq('id', effectiveItem.customerId)
                   .maybeSingle();
               rate = (custRes?['rate_per_liter'] as num?)?.toDouble() ?? 60.0;
             }
 
-            final totalLiters = item.quantityLiters + (item.quantityMl / 1000.0);
+            final totalLiters =
+                effectiveItem.quantityLiters + (effectiveItem.quantityMl / 1000.0);
             final totalAmount = totalLiters * rate;
 
             // Inserting into milk_sales triggers apply_sale_to_inventory_and_bill()
             // which creates milk_deliveries record and updates customer_bills atomically
             await _client.from('milk_sales').insert({
-              'seller_id': item.sellerId,
-              'customer_id': item.customerId,
-              'milk_type': item.milkType,
-              'quantity_liters': item.quantityLiters,
-              'quantity_ml': item.quantityMl,
+              'seller_id': effectiveItem.sellerId,
+              'customer_id': effectiveItem.customerId,
+              'milk_type': effectiveItem.milkType,
+              'quantity_liters': effectiveItem.quantityLiters,
+              'quantity_ml': effectiveItem.quantityMl,
               'total_amount': totalAmount,
               'sale_date': dateStr,
-              'shift': item.shift,
-              if (item.notes != null) 'notes': item.notes,
+              'shift': effectiveItem.shift,
+              if (effectiveItem.notes != null) 'notes': effectiveItem.notes,
             });
-          } else {
+          } else if (existingDelivery == null) {
             // Skipped delivery: insert directly into milk_deliveries
             await _client.from('milk_deliveries').insert({
-              'seller_id': item.sellerId,
-              'customer_id': item.customerId,
+              'seller_id': effectiveItem.sellerId,
+              'customer_id': effectiveItem.customerId,
               'delivery_date': dateStr,
-              'milk_type': item.milkType,
+              'milk_type': effectiveItem.milkType,
               'quantity_liters': 0,
               'quantity_ml': 0,
               'rate': 0,
               'amount': 0,
               'status': 'skipped',
-              'shift': item.shift,
-              if (item.notes != null) 'notes': item.notes,
+              'shift': effectiveItem.shift,
+              if (effectiveItem.notes != null) 'notes': effectiveItem.notes,
             });
           }
         }
 
         // Successfully processed: remove from queue immediately for partial sync resilience
-        _queue.remove(item);
+        _queue.remove(effectiveItem);
         syncedCount++;
         await _persistToPrefs();
         if (!_pendingCountController.isClosed) {
           _pendingCountController.add(_queue.length);
         }
       } catch (e) {
+        _lastSyncError = e is PostgrestException
+            ? '${e.message} (${e.code})'
+            : e.toString();
+        debugPrint('OfflineDeliveryQueueService sync failed: $_lastSyncError');
+        if (!_pendingCountController.isClosed) {
+          _pendingCountController.add(_queue.length);
+        }
         // Halt batch on network/server error; keep remaining queue intact for future retry
         break;
       }
@@ -234,10 +312,16 @@ class SupabaseOfflineDeliveryQueueService implements OfflineDeliveryQueueService
     if (!_pendingCountController.isClosed) {
       _pendingCountController.add(_queue.length);
     }
+    try {
+      if (_client.auth.currentUser != null && _queue.isNotEmpty) {
+        unawaited(syncQueueToSupabase());
+      }
+    } catch (_) {}
   }
 
   @override
   Future<void> clearQueue() async {
+    _lastSyncError = null;
     _queue.clear();
     await _persistToPrefs();
     if (!_pendingCountController.isClosed) {
@@ -273,6 +357,14 @@ final offlineDeliveryQueueServiceProvider =
     pauseRepo: pauseRepo,
   );
   service.restoreFromPrefs();
+  ref.listen<AsyncValue<Profile?>>(profileProvider, (_, next) {
+    final profile = next.valueOrNull;
+    if (profile != null &&
+        (profile.isAdmin || profile.isSeller) &&
+        service.pendingCount > 0) {
+      unawaited(service.syncQueueToSupabase());
+    }
+  });
   ref.onDispose(() => service.dispose());
   return service;
 });

@@ -8,14 +8,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import 'package:milk_hub/providers/billing_provider.dart';
-import 'package:milk_hub/services/upi_payment_service.dart';
-import 'package:milk_hub/services/whatsapp_share_service.dart';
 import 'package:milk_hub/features/payment/upi_qr_dialog.dart';
 import 'package:milk_hub/features/payment/doorstep_cash_dialog.dart';
 
 import '../helpers/dairy_test_fixtures.dart';
 import '../helpers/in_memory_dairy_data_store.dart';
 import '../helpers/in_memory_billing_repository.dart';
+import '../helpers/upi_and_whatsapp_services.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -82,6 +81,52 @@ void main() {
         transactionNote: 'Test',
       );
       expect(launched, isTrue);
+    });
+
+    test('G1.6: Generates valid UPI URI with transaction reference (tr) for bill association', () {
+      final uri = buildUpiUriWithTr(
+        upiId: 'shreedairy@oksbi',
+        payeeName: 'Shree Krishna Dairy',
+        amount: 1250.00,
+        transactionNote: 'Milk Bill Nov 2026',
+        transactionRef: 'BILL-2026-11-001',
+      );
+
+      expect(uri.scheme, equals('upi'));
+      expect(uri.host, equals('pay'));
+      expect(uri.queryParameters['tr'], equals('BILL-2026-11-001'));
+      expect(uri.toString(), contains('tr=BILL-2026-11-001'));
+    });
+
+    test('G1.7: Omits tr query parameter when transactionRef is null or whitespace', () {
+      final uriNull = buildUpiUriWithTr(
+        upiId: 'shreedairy@oksbi',
+        payeeName: 'Shree Krishna Dairy',
+        amount: 500.00,
+        transactionNote: 'No ref bill',
+        transactionRef: null,
+      );
+      expect(uriNull.queryParameters.containsKey('tr'), isFalse);
+
+      final uriEmpty = buildUpiUriWithTr(
+        upiId: 'shreedairy@oksbi',
+        payeeName: 'Shree Krishna Dairy',
+        amount: 500.00,
+        transactionNote: 'Empty ref bill',
+        transactionRef: '   ',
+      );
+      expect(uriEmpty.queryParameters.containsKey('tr'), isFalse);
+    });
+
+    test('G1.8: Trims whitespace around transaction reference (tr) parameter', () {
+      final uri = buildUpiUriWithTr(
+        upiId: 'shreedairy@oksbi',
+        payeeName: 'Shree Krishna Dairy',
+        amount: 750.00,
+        transactionNote: 'Trim ref test',
+        transactionRef: '  TXN-987654321  ',
+      );
+      expect(uri.queryParameters['tr'], equals('TXN-987654321'));
     });
   });
 

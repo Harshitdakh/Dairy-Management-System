@@ -12,6 +12,13 @@ final _dummyClient = SupabaseClient(
 class InMemoryPauseRepository extends PauseRepository {
   final InMemoryDairyDataStore dataStore;
 
+  static const int morningCutoffHour = PauseRepository.morningCutoffHour;
+
+  /// Evaluates whether the given timestamp is past the 04:00 AM morning delivery cutoff.
+  static bool isPastMorningCutoff(DateTime now) {
+    return PauseRepository.isPastMorningCutoff(now);
+  }
+
   InMemoryPauseRepository(this.dataStore, [SupabaseClient? client])
       : super(client ?? _dummyClient);
 
@@ -21,14 +28,20 @@ class InMemoryPauseRepository extends PauseRepository {
     required DateTime startDate,
     required DateTime endDate,
     String? reason,
+    DateTime? currentTime,
+    DateTime? submissionTime,
   }) async {
-    final now = DateTime.now();
+    final now = currentTime ?? submissionTime ?? PauseRepository.clock();
     final today = DateTime(now.year, now.month, now.day);
     final startDay = DateTime(startDate.year, startDate.month, startDate.day);
     final endDay = DateTime(endDate.year, endDate.month, endDate.day);
 
     if (startDay.isBefore(today)) {
       throw ArgumentError('प्रारंभ तिथि आज या भविष्य की होनी चाहिए (Start date must be today or future)');
+    }
+
+    if (startDay.isAtSameMomentAs(today) && isPastMorningCutoff(now)) {
+      throw ArgumentError('सुबह 04:00 बजे के बाद आज का अवकाश नहीं लिया जा सकता (Same-day vacation pause cannot be requested after 04:00 AM)');
     }
 
     if (endDay.isBefore(startDay)) {

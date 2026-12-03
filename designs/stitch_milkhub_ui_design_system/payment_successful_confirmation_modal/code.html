@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Successful - MilkHub</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Work Sans & Hind for Hindi text -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5C00',
+              'orange-hover': '#e05200',
+              charcoal: '#121417',
+              gray: '#68737D',
+              border: '#E8ECF0',
+              card: '#F8FAFC',
+              emerald: '#10B981',
+              'emerald-soft': '#ECFDF5',
+              'emerald-dark': '#047857'
+            }
+          },
+          fontFamily: {
+            sans: ['"Work Sans"', 'sans-serif'],
+            hindi: ['"Hind"', '"Work Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="custom-scrollbars-and-reset">
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Hide scrollbar for clean app modal view */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="animation-effects">
+    @keyframes pulseSoft {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.3;
+      }
+    }
+    .pulse-ring {
+      animation: pulseSoft 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-[#0c0d12] flex items-center justify-center min-h-screen p-0 sm:p-4 text-brand-charcoal font-sans antialiased select-none">
+<!-- BEGIN: Phone Mockup Container -->
+<main class="relative w-full max-w-[400px] h-[864px] bg-[#1a1f2c] rounded-[48px] overflow-hidden shadow-2xl border-[5px] border-[#2d3343] flex flex-col justify-between" data-purpose="mobile-mockup-frame">
+<!-- BEGIN: Background Under Modal (Simulating App Dashboard Beneath Modal) -->
+<div aria-hidden="true" class="absolute inset-0 z-0 bg-[#0f1422] overflow-hidden filter blur-[2px] opacity-60 pointer-events-none" data-purpose="blurred-background">
+<div class="p-6 pt-16 space-y-4">
+<div class="flex justify-between items-center text-white/50">
+<div class="w-10 h-10 rounded-full bg-white/10"></div>
+<div class="w-24 h-6 rounded-full bg-white/10"></div>
+</div>
+<div class="h-32 bg-white/5 rounded-2xl border border-white/10"></div>
+<div class="h-44 bg-white/5 rounded-2xl border border-white/10"></div>
+</div>
+</div>
+<!-- END: Background Under Modal -->
+<!-- BEGIN: iOS Status Bar & Dynamic Island -->
+<header class="relative z-30 w-full pt-3 px-7 flex justify-between items-center text-white text-xs select-none" data-purpose="ios-status-bar">
+<span class="font-semibold text-[13px] tracking-tight ml-1">9:41</span>
+<!-- Dynamic Island Pill -->
+<div class="w-28 h-6 bg-black rounded-full flex items-center justify-end pr-2.5 space-x-1.5 shadow-sm" data-purpose="dynamic-island">
+<div class="w-2.5 h-2.5 bg-[#0e3b23] rounded-full flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-[#10b981] rounded-full animate-pulse"></div>
+</div>
+<div class="w-2.5 h-2.5 bg-[#1a1a1a] rounded-full"></div>
+</div>
+<!-- System Connectivity Icons -->
+<div aria-label="Signal and battery status" class="flex items-center space-x-1.5 mr-1">
+<!-- Cellular Signal -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 17 12">
+<rect height="3" rx="0.5" width="2.5" x="0" y="9"></rect>
+<rect height="5.5" rx="0.5" width="2.5" x="4" y="6.5"></rect>
+<rect height="8" rx="0.5" width="2.5" x="8" y="4"></rect>
+<rect height="11" rx="0.5" width="2.5" x="12" y="1"></rect>
+</svg>
+<!-- Wi-Fi -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 16 12">
+<path d="M8 2.8c2.8 0 5.4 1.1 7.3 3 .3.3.3.8 0 1.1l-6.8 7c-.3.3-.8.3-1.1 0l-6.7-7c-.3-.3-.3-.8 0-1.1C2.6 3.9 5.2 2.8 8 2.8z"></path>
+</svg>
+<!-- Battery -->
+<div class="w-5 h-2.5 border border-white/90 rounded-[3px] p-0.5 flex items-center">
+<div class="h-full w-full bg-white rounded-[1px]"></div>
+</div>
+</div>
+</header>
+<!-- END: iOS Status Bar -->
+<!-- BEGIN: Bottom Sheet Modal -->
+<div class="relative z-20 mt-16 w-full flex-1 bg-white rounded-t-[36px] flex flex-col shadow-[0_-12px_40px_rgba(0,0,0,0.45)] overflow-hidden" data-purpose="payment-success-modal">
+<!-- Top Modal Sheet Drag Handle -->
+<div aria-hidden="true" class="w-full flex justify-center pt-3 pb-1">
+<div class="w-10 h-1 bg-gray-300 rounded-full"></div>
+</div>
+<!-- Close Button -->
+<div class="absolute top-4 right-5 z-30">
+<button aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+</div>
+<!-- Scrollable Modal Content -->
+<div class="flex-1 overflow-y-auto px-5 pt-3 pb-3 no-scrollbar space-y-4" data-purpose="modal-content-scroll-container">
+<!-- BEGIN: Success Hero Section -->
+<section class="flex flex-col items-center text-center pt-1" data-purpose="success-animation-header">
+<!-- Animated Checkmark Emblem -->
+<div class="relative flex items-center justify-center w-16 h-16 mb-3">
+<div class="absolute inset-0 rounded-full bg-emerald-100 pulse-ring"></div>
+<div class="relative w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+</div>
+</div>
+<!-- Titles & Badge -->
+<div class="flex items-center space-x-2">
+<h1 class="text-xl font-bold tracking-tight text-brand-charcoal">Payment Successful!</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-emerald-soft text-brand-emerald-dark font-hindi">
+              भुगतान सफल
+            </span>
+</div>
+<p class="text-xs text-brand-gray mt-1 max-w-[280px]">
+            October 2026 milk bill has been settled directly with <span class="font-semibold text-slate-800">Ramesh Dairy Farm</span>.
+          </p>
+</section>
+<!-- END: Success Hero Section -->
+<!-- BEGIN: Amount & Transaction Info Card -->
+<section class="bg-brand-card border border-[#E9EFF5] rounded-2xl p-4 text-center space-y-2 relative" data-purpose="amount-transaction-card">
+<span class="text-[11px] font-semibold text-brand-gray tracking-wider uppercase">Amount Paid • कुल भुगतान राशि</span>
+<div class="flex items-baseline justify-center font-extrabold text-brand-charcoal">
+<span class="text-3xl tracking-tight">₹2,120</span>
+<span class="text-lg text-slate-500 font-medium">.00</span>
+</div>
+<div class="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-xs">
+<span class="inline-flex items-center gap-1 font-semibold text-slate-700 bg-white px-2 py-0.5 rounded-md border border-slate-200/80 shadow-xs">
+<svg class="w-3.5 h-3.5 text-brand-emerald" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+              UPI Auto-Instant
+            </span>
+<span class="text-slate-400">•</span>
+<span class="text-slate-500 text-[11px]">Today, 24 Oct 2026 • 09:42 AM</span>
+</div>
+<!-- Transaction Reference -->
+<div class="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-500">
+<span class="font-mono tracking-tight">UPI Ref: <strong class="text-slate-700 font-medium">429812938472</strong></span>
+<button class="inline-flex items-center text-brand-orange font-medium hover:underline focus:outline-none" type="button">
+<svg class="w-3 h-3 mr-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+              Copy UTR
+            </button>
+</div>
+</section>
+<!-- END: Amount & Transaction Info Card -->
+<!-- BEGIN: Khata & Settlement Summary Details -->
+<section class="border border-brand-border rounded-2xl p-3.5 space-y-2.5 bg-white text-xs" data-purpose="khata-breakdown">
+<div class="flex items-center justify-between pb-2 border-b border-dashed border-slate-200">
+<span class="font-semibold text-slate-700 flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+              Khata Ledger Summary
+            </span>
+<span class="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+              Zero Balance (शून्य बकाया)
+            </span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 pt-0.5 text-slate-600">
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Billed Period</p>
+<p class="font-medium text-slate-800">October 2026 (31 Days)</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Total Delivered</p>
+<p class="font-medium text-slate-800">42.5 Liters <span class="text-[10px] text-slate-500">(1.5L/day avg)</span></p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Applied Rate</p>
+<p class="font-medium text-slate-800">₹65 / Liter (Pure Cow Milk)</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Beneficiary Account</p>
+<p class="font-medium text-slate-800 truncate" title="ramesh.dairy@okaxis">ramesh.dairy@okaxis</p>
+</div>
+</div>
+</section>
+<!-- END: Khata & Settlement Summary Details -->
+<!-- BEGIN: Delivery Assurance & Notification Banner -->
+<section class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex flex-col space-y-1.5" data-purpose="notification-and-delivery-status">
+<div class="flex items-start space-x-2 text-[11px] text-emerald-900 leading-snug">
+<svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold">Delivery partner notified instantly.</span>
+<p class="text-emerald-800/80 text-[10px] mt-0.5">WhatsApp invoice &amp; receipt SMS dispatched to <span class="font-mono font-medium">+91 98765 43210</span>.</p>
+</div>
+</div>
+<div class="mt-1 pt-1.5 border-t border-emerald-200/60 flex items-center justify-between text-[11px] text-slate-700">
+<span class="flex items-center gap-1 text-[10px] text-slate-600 font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Tomorrow: 1.5L Cow Milk (06:00 - 07:00 AM)
+            </span>
+<span class="text-[10px] font-semibold text-emerald-700">Confirmed</span>
+</div>
+</section>
+<!-- END: Delivery Assurance & Notification Banner -->
+</div>
+<!-- END: Scrollable Modal Content -->
+<!-- BEGIN: Action Controls Footer -->
+<footer class="p-4 pt-2 pb-5 bg-white border-t border-slate-100 space-y-2 shrink-0" data-purpose="modal-actions">
+<!-- Primary Action: Back to Home -->
+<button class="w-full h-12 bg-brand-orange hover:bg-brand-orange-hover text-white font-semibold rounded-2xl flex items-center justify-center space-x-2 shadow-lg shadow-brand-orange/20 active:scale-[0.99] transition-all" type="button">
+<span>Done • होम स्क्रीन पर जाएं</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<!-- Secondary Action: Download Invoice -->
+<button class="w-full h-10 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-xs rounded-xl flex items-center justify-center space-x-1.5 border border-slate-200 transition-colors" type="button">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Download Invoice PDF (बिल डाउनलोड करें)</span>
+</button>
+<!-- iOS Bottom Indicator Bar -->
+<div aria-hidden="true" class="pt-2 flex justify-center">
+<div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+</div>
+</footer>
+<!-- END: Action Controls Footer -->
+</div>
+<!-- END: Bottom Sheet Modal -->
+</main>
+<!-- END: Phone Mockup Container -->
+</body></html>

@@ -14,14 +14,10 @@ import '../../models/delivery_route.dart';
 import '../../providers/seller_provider.dart';
 import '../../providers/customer_provider.dart';
 import '../../providers/billing_provider.dart';
+import '../../providers/milk_provider.dart';
 import '../../providers/route_provider.dart';
 import '../../providers/pause_provider.dart';
 import '../../services/offline_delivery_queue_service.dart';
-import '../../services/whatsapp_share_service.dart';
-import '../../models/customer_bill.dart';
-import '../payment/upi_qr_dialog.dart';
-import '../payment/doorstep_cash_dialog.dart';
-import 'package:intl/intl.dart';
 
 class RouteCustomersScreen extends ConsumerStatefulWidget {
   final String? routeId;
@@ -52,11 +48,11 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
   final Map<String, DateTime> _lastTapTimes = {};
 
   // Session delivery recording overrides for instant UI update
-  final Map<String, ({String status, double volume, double amount})>
+  final Map<String, ({String status, double volume, double amount, String shift})>
       _sessionOverrides = {};
 
   // Server-recorded deliveries for today
-  Map<String, ({String status, double volume, double amount})>
+  Map<String, ({String status, double volume, double amount, String shift})>
       _recordedDeliveries = {};
 
   // Set of customer IDs with approved vacation pauses today
@@ -120,14 +116,20 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
       final today = DateTime.now();
       final deliveries = await billingRepo.getDeliveries(month: today);
       if (mounted) {
-        final map = <String, ({String status, double volume, double amount})>{};
+        final map = <String,
+            ({String status, double volume, double amount, String shift})>{};
         for (final d in deliveries) {
-          if (_isSameDay(d.deliveryDate, today)) {
-            map[d.customerId] = (
-              status: d.status,
-              volume: d.totalLiters,
-              amount: d.amount.toDouble(),
-            );
+          if (_isSameDay(d.deliveryDate, today) &&
+              (_selectedShift == 'all' || d.shift == _selectedShift)) {
+            final prev = map[d.customerId];
+            if (prev == null || d.status == 'delivered') {
+              map[d.customerId] = (
+                status: d.status,
+                volume: d.totalLiters,
+                amount: d.amount.toDouble(),
+                shift: d.shift,
+              );
+            }
           }
         }
         setState(() {
@@ -144,6 +146,7 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
             status: q.status,
             volume: q.totalLiters,
             amount: q.totalLiters * (q.rate ?? 60.0),
+            shift: q.shift,
           );
         }
       }
@@ -159,6 +162,7 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
     final l10n = context.l10n;
     final currentMonth = DateTime(DateTime.now().year, DateTime.now().month);
     final sellerAsync = ref.watch(currentSellerProvider);
+    final ownerSellerId = ref.watch(ownerSellerIdProvider).valueOrNull;
     final queueService = ref.watch(offlineDeliveryQueueServiceProvider);
 
     // If routeId is provided directly (from Admin Solo Delivery or deep link)
@@ -197,13 +201,18 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                   customersAsync.when(
                     data: (customers) {
                       final filtered = _filterCustomersByShift(customers);
-                      return _buildCustomerList(
-                        filtered,
-                        billsAsync.valueOrNull ?? const [],
-                        l10n,
-                        routeAsync.valueOrNull,
-                        null,
-                        queueService,
+                      return Column(
+                        children: [
+                          _buildCustomerList(
+                            filtered,
+                            billsAsync.valueOrNull ?? const [],
+                            l10n,
+                            routeAsync.valueOrNull,
+                            ownerSellerId,
+                            queueService,
+                          ),
+                          const SizedBox(height: 110),
+                        ],
                       );
                     },
                     loading: () => const Center(
@@ -348,13 +357,18 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                         }
                         filtered = _filterCustomersByShift(filtered);
 
-                        return _buildCustomerList(
-                          filtered,
-                          billsAsync.valueOrNull ?? const [],
-                          l10n,
-                          null,
-                          seller.id,
-                          queueService,
+                        return Column(
+                          children: [
+                            _buildCustomerList(
+                              filtered,
+                              billsAsync.valueOrNull ?? const [],
+                              l10n,
+                              null,
+                              seller.id.isNotEmpty ? seller.id : ownerSellerId,
+                              queueService,
+                            ),
+                            const SizedBox(height: 110),
+                          ],
                         );
                       },
                       loading: () => const Center(
@@ -460,6 +474,78 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
           );
         }
 
+        final syncError = queueService.lastSyncError;
+        if (count > 0 && syncError != null) {
+          return Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: Colors.red.shade50,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.red.shade300),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.error_outline_rounded,
+                    color: Colors.red.shade700, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '$count ऑफ़लाइन रिकॉर्ड सिंक नहीं हो सके',
+                        style: GoogleFonts.workSans(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.red.shade900,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        syncError,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.workSans(
+                          fontSize: 11,
+                          color: Colors.red.shade800,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton.icon(
+                  onPressed: _isSyncing ? null : () => _handleSync(queueService),
+                  icon: _isSyncing
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.refresh_rounded, size: 16),
+                  label: Text(
+                    _isSyncing ? 'सिंक...' : 'Retry',
+                    style: GoogleFonts.workSans(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppTheme.error,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    minimumSize: const Size(76, 36),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -521,17 +607,32 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
     try {
       final synced = await queueService.syncQueueToSupabase();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('$synced रिकॉर्ड सिंक हो गए (Synced $synced records)'),
-          ),
-        );
+        final syncError = queueService.lastSyncError;
+        if (syncError != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Sync failed: $syncError'),
+              backgroundColor: AppTheme.error,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('$synced रिकॉर्ड सिंक हो गए (Synced $synced records)'),
+            ),
+          );
+        }
         await _loadTodayDeliveriesAndPauses();
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Sync Error: $e')),
+          SnackBar(
+            content: Text('Sync Error: $e'),
+            backgroundColor: AppTheme.error,
+            behavior: SnackBarBehavior.floating,
+          ),
         );
       }
     } finally {
@@ -551,7 +652,10 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
             label: Text(l10n.allShifts),
             selected: _selectedShift == 'all',
             onSelected: (selected) {
-              if (selected) setState(() => _selectedShift = 'all');
+              if (selected) {
+                setState(() => _selectedShift = 'all');
+                _loadTodayDeliveriesAndPauses();
+              }
             },
           ),
           const SizedBox(width: 8),
@@ -560,7 +664,10 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
             label: Text(l10n.morningShift),
             selected: _selectedShift == 'morning',
             onSelected: (selected) {
-              if (selected) setState(() => _selectedShift = 'morning');
+              if (selected) {
+                setState(() => _selectedShift = 'morning');
+                _loadTodayDeliveriesAndPauses();
+              }
             },
           ),
           const SizedBox(width: 8),
@@ -569,7 +676,10 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
             label: Text(l10n.eveningShift),
             selected: _selectedShift == 'evening',
             onSelected: (selected) {
-              if (selected) setState(() => _selectedShift = 'evening');
+              if (selected) {
+                setState(() => _selectedShift = 'evening');
+                _loadTodayDeliveriesAndPauses();
+              }
             },
           ),
         ],
@@ -614,8 +724,6 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
       );
     }
 
-    final billMap = {for (final b in bills) b.customerId: b};
-
     // Sort customers by delivery sequence (1..N first, then unassigned 0)
     final sortedCustomers = List<Customer>.from(customers);
     sortedCustomers.sort((a, b) {
@@ -634,8 +742,11 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
         final customer = sortedCustomers[index];
-        final bill = billMap[customer.id];
-        final sellerId = route?.sellerId ?? customer.sellerId ?? fallbackSellerId ?? '';
+        final sellerId = (route?.sellerId?.isNotEmpty == true)
+            ? route!.sellerId!
+            : ((customer.sellerId?.isNotEmpty == true)
+                ? customer.sellerId!
+                : (fallbackSellerId?.isNotEmpty == true ? fallbackSellerId! : ''));
 
         final isVacation = _pausedCustomerIds.contains(customer.id);
         final recorded = _sessionOverrides[customer.id] ?? _recordedDeliveries[customer.id];
@@ -655,19 +766,24 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
           customer.ratePerLiter,
         );
 
+        final isCow = customer.milkType.toLowerCase() == 'cow';
+
         return Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: isVacation ? Colors.grey.shade100 : AppTheme.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: isVacation
-                ? Border.all(color: Colors.amber.shade200, width: 1.5)
-                : null,
+            color: isVacation ? const Color(0xFFF9FAFB) : AppTheme.surface,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: isVacation
+                  ? AppTheme.paused.withValues(alpha: 0.3)
+                  : AppTheme.border,
+              width: isVacation ? 1.5 : 1,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 14,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -693,15 +809,37 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                                 : AppTheme.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${customer.milkType.toUpperCase()} • ₹${customer.ratePerLiter}/L',
-                          style: GoogleFonts.workSans(
-                            fontSize: 12,
-                            color: AppTheme.textSecondary,
-                          ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: isCow ? AppTheme.cowMilkBg : AppTheme.buffaloMilkBg,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                customer.milkType.toUpperCase(),
+                                style: GoogleFonts.workSans(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: isCow ? AppTheme.cowMilk : AppTheme.buffaloMilk,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '₹${customer.ratePerLiter}/L',
+                              style: GoogleFonts.workSans(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.textSecondary,
+                              ),
+                            ),
+                          ],
                         ),
-                        if (customer.location != null)
+                        if (customer.location != null) ...[
+                          const SizedBox(height: 2),
                           Text(
                             customer.location!,
                             style: GoogleFonts.workSans(
@@ -709,6 +847,7 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                               color: AppTheme.textMuted,
                             ),
                           ),
+                        ],
                       ],
                     ),
                   ),
@@ -717,7 +856,13 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                     tooltip: l10n.deliveryEntry,
                     onPressed: isVacation
                         ? null
-                        : () {
+                        : () async {
+                            final effectiveShift = recorded?.shift ??
+                                (_selectedShift != 'all'
+                                    ? _selectedShift
+                                    : (customer.deliveryShift == 'evening'
+                                        ? 'evening'
+                                        : 'morning'));
                             final uri = Uri(
                               path: '/seller/record-sale',
                               queryParameters: {
@@ -726,10 +871,18 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                                 'milkType': customer.milkType,
                                 'rate': customer.ratePerLiter.toString(),
                                 if (sellerId.isNotEmpty) 'sellerId': sellerId,
+                                'liters': tuple.liters.toString(),
+                                'ml': tuple.ml.toString(),
+                                'shift': effectiveShift,
                               },
                             );
                             try {
-                              context.push(uri.toString());
+                              final saved =
+                                  await context.push<bool>(uri.toString());
+                              if (saved == true && mounted) {
+                                _sessionOverrides.remove(customer.id);
+                                await _loadTodayDeliveriesAndPauses();
+                              }
                             } catch (_) {}
                           },
                   ),
@@ -771,40 +924,40 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
               if (recorded != null && !isVacation) ...[
                 const SizedBox(height: 12),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
                     color: recorded.status == 'delivered'
-                        ? AppTheme.primaryLight
-                        : Colors.grey.shade200,
-                    borderRadius: BorderRadius.circular(8),
+                        ? AppTheme.deliveredBg
+                        : Colors.grey.shade100,
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: recorded.status == 'delivered'
-                          ? AppTheme.primary.withValues(alpha: 0.3)
-                          : Colors.grey.shade400,
+                          ? AppTheme.delivered.withValues(alpha: 0.3)
+                          : Colors.grey.shade300,
                     ),
                   ),
                   child: Row(
                     children: [
                       Icon(
                         recorded.status == 'delivered'
-                            ? Icons.check_circle
-                            : Icons.cancel,
+                            ? Icons.check_circle_rounded
+                            : Icons.cancel_rounded,
                         color: recorded.status == 'delivered'
-                            ? AppTheme.primary
+                            ? AppTheme.delivered
                             : Colors.grey.shade700,
-                        size: 18,
+                        size: 20,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           recorded.status == 'delivered'
-                              ? '✔ आज दिया गया: ${recorded.volume} L • ₹${recorded.amount.toStringAsFixed(0)}'
-                              : '✕ आज नहीं लिया (₹0)',
+                              ? '✔ Delivered: ${recorded.volume} L (₹${recorded.amount.toStringAsFixed(0)}) / दूध दिया: ${recorded.volume} L (₹${recorded.amount.toStringAsFixed(0)})'
+                              : '✕ आज नहीं लिया (₹0) / Skipped',
                           style: GoogleFonts.workSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: recorded.status == 'delivered'
-                                ? AppTheme.primary
+                                ? AppTheme.delivered
                                 : Colors.grey.shade800,
                           ),
                         ),
@@ -821,7 +974,7 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                           minimumSize: const Size(48, 36),
                         ),
                         child: Text(
-                          'बदलें',
+                          'बदलें / Edit',
                           style: GoogleFonts.workSans(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -870,23 +1023,28 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                 ),
                 const SizedBox(height: 8),
 
-                // Inline Volume Steppers: [-250ml], [+250ml], [+500ml], [+1L]
+                // Inline Volume Steppers: [-0.5L], [-0.25L], [+0.25L], [+0.5L], [+1L]
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
                       _buildStepperButton(
-                        label: '-250ml',
+                        label: '-0.5L',
+                        onTap: () => _adjustVolume(customer.id, currentVolume, -0.50),
+                      ),
+                      const SizedBox(width: 8),
+                      _buildStepperButton(
+                        label: '-0.25L',
                         onTap: () => _adjustVolume(customer.id, currentVolume, -0.25),
                       ),
                       const SizedBox(width: 8),
                       _buildStepperButton(
-                        label: '+250ml',
+                        label: '+0.25L',
                         onTap: () => _adjustVolume(customer.id, currentVolume, 0.25),
                       ),
                       const SizedBox(width: 8),
                       _buildStepperButton(
-                        label: '+500ml',
+                        label: '+0.5L',
                         onTap: () => _adjustVolume(customer.id, currentVolume, 0.50),
                       ),
                       const SizedBox(width: 8),
@@ -899,7 +1057,7 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                 ),
                 const SizedBox(height: 12),
 
-                // 1-Tap Action Buttons Row: [ ✔ दिया ] and [ ✕ आज नहीं लिया ]
+                // 1-Tap Action Buttons Row: [ ✔ दूध दिया / Mark Delivered ] and [ ✕ नहीं लिया / Skip ]
                 Row(
                   children: [
                     Expanded(
@@ -921,15 +1079,16 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                             vertical: 12,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Text(
-                          '✔ दिया',
+                          '✔ दूध दिया / Mark Delivered',
                           style: GoogleFonts.workSans(
-                            fontSize: 14,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ),
@@ -953,215 +1112,22 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
                             vertical: 12,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Text(
-                          '✕ आज नहीं लिया',
+                          '✕ नहीं लिया / Skip',
                           style: GoogleFonts.workSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ),
                   ],
                 ),
               ],
-
-              const SizedBox(height: 12),
-
-              // Monthly Bill Summary
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppTheme.background,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppTheme.divider),
-                ),
-                child: Column(
-                  children: [
-                    _detailRow(
-                      l10n.monthlyBill,
-                      '₹${(bill?.totalAmount ?? 0).toStringAsFixed(0)}',
-                    ),
-                    const SizedBox(height: 6),
-                    _detailRow(
-                      l10n.collected,
-                      '₹${(bill?.paidAmount ?? 0).toStringAsFixed(0)}',
-                    ),
-                    const SizedBox(height: 6),
-                    _detailRow(
-                      l10n.pending,
-                      '₹${(bill?.pendingAmount ?? 0).toStringAsFixed(0)}',
-                    ),
-                    const SizedBox(height: 6),
-                    _detailRow(
-                      l10n.quantity,
-                      '${(bill?.totalQuantityLiters ?? 0).toStringAsFixed(1)} L',
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 10),
-
-              // Quick Action Buttons: [💵 नकद मिला], [📲 QR कोड], [💬 व्हाट्सएप]
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        final effectiveBill = bill ??
-                            CustomerBill(
-                              id: 'bill-${customer.id}',
-                              customerId: customer.id,
-                              sellerId: sellerId,
-                              billMonth: DateTime.now(),
-                              totalQuantityLiters: 0,
-                              totalAmount: 0,
-                              paidAmount: 0,
-                              pendingAmount: 0,
-                              status: 'pending',
-                              customerName: customer.fullName,
-                            );
-                        DoorstepCashDialog.show(
-                          context: context,
-                          bill: effectiveBill,
-                          customer: customer,
-                          onCollectionRecorded: () {
-                            ref.invalidate(monthlyBillsProvider);
-                          },
-                        );
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-                        minimumSize: const Size(0, 38),
-                        side: BorderSide(color: Colors.green.shade600),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Text(
-                        '💵 नकद मिला',
-                        style: GoogleFonts.workSans(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.green.shade800,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        final effectiveBill = bill ??
-                            CustomerBill(
-                              id: 'bill-${customer.id}',
-                              customerId: customer.id,
-                              sellerId: sellerId,
-                              billMonth: DateTime.now(),
-                              totalQuantityLiters: 0,
-                              totalAmount: 0,
-                              paidAmount: 0,
-                              pendingAmount: 0,
-                              status: 'pending',
-                              customerName: customer.fullName,
-                            );
-                        UpiQrDialog.show(
-                          context: context,
-                          bill: effectiveBill,
-                          sellerUpiId: (customer.phone != null && customer.phone!.isNotEmpty)
-                              ? '${customer.phone}@upi'
-                              : 'milkhub@upi',
-                          sellerName: customer.sellerName ?? 'Milk HUB Dairy',
-                          customerName: customer.fullName,
-                        );
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-                        minimumSize: const Size(0, 38),
-                        side: const BorderSide(color: AppTheme.primary),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Text(
-                        '📲 QR कोड',
-                        style: GoogleFonts.workSans(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.primary,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final effectiveBill = bill ??
-                            CustomerBill(
-                              id: 'bill-${customer.id}',
-                              customerId: customer.id,
-                              sellerId: sellerId,
-                              billMonth: DateTime.now(),
-                              totalQuantityLiters: 0,
-                              totalAmount: 0,
-                              paidAmount: 0,
-                              pendingAmount: 0,
-                              status: 'pending',
-                              customerName: customer.fullName,
-                            );
-
-                        final invoice = WhatsappShareService.formatDairyInvoice(
-                          dairyName: customer.sellerName ?? 'Milk HUB Dairy',
-                          customerName: customer.fullName ?? 'Customer',
-                          monthYear: DateFormat('MMMM yyyy').format(effectiveBill.billMonth),
-                          totalLiters: effectiveBill.totalQuantityLiters.toDouble(),
-                          milkType: customer.milkType.toUpperCase(),
-                          totalAmount: effectiveBill.totalAmount.toDouble(),
-                          paidAmount: effectiveBill.paidAmount.toDouble(),
-                          pendingAmount: effectiveBill.pendingAmount.toDouble(),
-                          upiId: (customer.phone != null && customer.phone!.isNotEmpty)
-                              ? '${customer.phone}@upi'
-                              : 'milkhub@upi',
-                        );
-
-                        try {
-                          await WhatsappShareService.shareInvoiceOnWhatsapp(
-                            phone: customer.phone ?? '',
-                            invoiceText: invoice,
-                          );
-                        } on FormatException catch (e) {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(e.message)),
-                            );
-                          }
-                        }
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-                        minimumSize: const Size(0, 38),
-                        side: BorderSide(color: Colors.teal.shade600),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Text(
-                        '💬 व्हाट्सएप',
-                        style: GoogleFonts.workSans(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.teal.shade800,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
             ],
           ),
         );
@@ -1231,6 +1197,39 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
     HapticFeedback.selectionClick();
   }
 
+  Future<String> _resolveEffectiveSellerId(String sellerId) async {
+    if (sellerId.isNotEmpty) return sellerId;
+    try {
+      final resolved = await ref.read(ownerSellerIdProvider.future);
+      return resolved ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  void _invalidateDeliveryProviders(String customerId, String sellerId) {
+    ref.invalidate(todayVolumeProvider);
+    ref.invalidate(todayRevenueProvider);
+    ref.invalidate(todayIntakeProvider);
+    ref.invalidate(todayDeliveredProvider);
+    ref.invalidate(dailyReconciliationProvider);
+    ref.invalidate(allSalesProvider);
+    ref.invalidate(allCustomersProvider);
+    ref.invalidate(allRoutesProvider);
+    ref.invalidate(collectionSummaryProvider);
+    ref.invalidate(monthlyBillsProvider);
+    ref.invalidate(salesByCustomerProvider(customerId));
+    ref.invalidate(customerBillsProvider(customerId));
+    ref.invalidate(customerDeliveriesProvider);
+    if (sellerId.isNotEmpty) {
+      ref.invalidate(salesBySellerProvider(sellerId));
+      ref.invalidate(sellerBillsProvider(sellerId));
+      ref.invalidate(sellerTodaySoldProvider(sellerId));
+      ref.invalidate(sellerDeliveredProvider(sellerId));
+      ref.invalidate(currentSellerProvider);
+    }
+  }
+
   Future<void> _handleDelivered({
     required Customer customer,
     required String sellerId,
@@ -1258,6 +1257,20 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
     setState(() {});
 
     try {
+      final effectiveSellerId = await _resolveEffectiveSellerId(sellerId);
+      if (effectiveSellerId.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Unable to resolve seller profile for delivery.'),
+              backgroundColor: AppTheme.error,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
+
       final tuple = MilkUtils.fromDecimal(volume);
       final shift = _selectedShift == 'all'
           ? (customer.deliveryShift == 'evening' ? 'evening' : 'morning')
@@ -1265,7 +1278,7 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
 
       await queueService.enqueueDelivery(
         customerId: customer.id,
-        sellerId: sellerId,
+        sellerId: effectiveSellerId,
         milkType: customer.milkType,
         quantityLiters: tuple.liters.toDouble(),
         quantityMl: tuple.ml,
@@ -1285,7 +1298,24 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
         status: 'delivered',
         volume: volume,
         amount: amount,
+        shift: shift,
       );
+
+      // Immediate Sync & Real-Time Invalidation
+      await queueService.syncQueueToSupabase();
+      if (mounted && queueService.lastSyncError != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Sync failed (queued offline): ${queueService.lastSyncError}',
+            ),
+            backgroundColor: AppTheme.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+
+      _invalidateDeliveryProviders(customer.id, effectiveSellerId);
 
       HapticFeedback.lightImpact();
     } catch (e) {
@@ -1317,13 +1347,27 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
     setState(() {});
 
     try {
+      final effectiveSellerId = await _resolveEffectiveSellerId(sellerId);
+      if (effectiveSellerId.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Unable to resolve seller profile for delivery.'),
+              backgroundColor: AppTheme.error,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
+
       final shift = _selectedShift == 'all'
           ? (customer.deliveryShift == 'evening' ? 'evening' : 'morning')
           : _selectedShift;
 
       await queueService.enqueueDelivery(
         customerId: customer.id,
-        sellerId: sellerId,
+        sellerId: effectiveSellerId,
         milkType: customer.milkType,
         quantityLiters: 0,
         quantityMl: 0,
@@ -1337,7 +1381,24 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
         status: 'skipped',
         volume: 0.0,
         amount: 0.0,
+        shift: shift,
       );
+
+      // Immediate Sync & Real-Time Invalidation
+      await queueService.syncQueueToSupabase();
+      if (mounted && queueService.lastSyncError != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Sync failed (queued offline): ${queueService.lastSyncError}',
+            ),
+            backgroundColor: AppTheme.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+
+      _invalidateDeliveryProviders(customer.id, effectiveSellerId);
 
       HapticFeedback.lightImpact();
     } catch (e) {
@@ -1350,28 +1411,5 @@ class _RouteCustomersScreenState extends ConsumerState<RouteCustomersScreen>
       _inFlightCustomerIds.remove(customer.id);
       if (mounted) setState(() {});
     }
-  }
-
-  Widget _detailRow(String label, String value) {
-    return Row(
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.workSans(
-            fontSize: 12,
-            color: AppTheme.textSecondary,
-          ),
-        ),
-        const Spacer(),
-        Text(
-          value,
-          style: GoogleFonts.workSans(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: AppTheme.textPrimary,
-          ),
-        ),
-      ],
-    );
   }
 }

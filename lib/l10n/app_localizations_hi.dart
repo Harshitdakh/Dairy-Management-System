@@ -9,7 +9,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'Milk HUB';
+  String get appTitle => 'Milk Hub';
 
   @override
   String get admin => 'व्यवस्थापक (Admin)';
@@ -394,4 +394,407 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get quickDeliver => 'तुरंत वितरण करें';
+
+  @override
+  String get appTagline => 'आपका दूध, हर सुबह ✓';
+
+  @override
+  String get signIn => 'साइन इन';
+
+  @override
+  String get email => 'ईमेल';
+
+  @override
+  String get password => 'पासवर्ड';
+
+  @override
+  String get rememberMe => 'याद रखें';
+
+  @override
+  String get forgotPassword => 'पासवर्ड भूल गए?';
+
+  @override
+  String get createAccount => 'अकाउंट बनाएं';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get passwordHint => '••••••••';
+
+  @override
+  String get chooseLanguage => 'अपनी भाषा चुनें';
+
+  @override
+  String get onboardingTitle1 => 'ताज़ा दूध, हर सुबह';
+
+  @override
+  String get onboardingDesc1 =>
+      'स्थानीय डेयरियों से सीधे आपके घर तक शुद्ध दूध।';
+
+  @override
+  String get onboardingTitle2 => 'स्मार्ट खाता और आसान दूध बंद';
+
+  @override
+  String get onboardingDesc2 =>
+      'छुट्टी पर जा रहे हैं? एक क्लिक में दूध वितरण बंद करें।';
+
+  @override
+  String get onboardingTitle3 => 'पारदर्शी मासिक बिलिंग';
+
+  @override
+  String get onboardingDesc3 =>
+      'UPI द्वारा तुरंत भुगतान और दैनिक खपत का पूरा हिसाब।';
+
+  @override
+  String get getStarted => 'शुरू करें';
+
+  @override
+  String get skip => 'छोड़ें';
+
+  @override
+  String get next => 'आगे बढ़ें';
+
+  @override
+  String get roleCustomer => 'ग्राहक';
+
+  @override
+  String get roleSeller => 'दूधवाला';
+
+  @override
+  String get roleAdmin => 'प्रशासन';
+
+  @override
+  String get goodMorning => 'शुभ प्रभात';
+
+  @override
+  String get goodAfternoon => 'नमस्कार';
+
+  @override
+  String get goodEvening => 'शुभ संध्या';
+
+  @override
+  String get todayDelivery => 'आज की डिलीवरी';
+
+  @override
+  String get todaysMorningMilk => 'आज का सुबह का दूध';
+
+  @override
+  String get morningDrop => 'सुबह की डिलीवरी';
+
+  @override
+  String get eveningDrop => 'शाम की डिलीवरी';
+
+  @override
+  String deliveredAt(String time) {
+    return 'डिलीवर हुआ $time';
+  }
+
+  @override
+  String expectedBy(String time) {
+    return 'अपेक्षित समय $time';
+  }
+
+  @override
+  String get doorstepDrop => 'दरवाजे पर डिलीवरी';
+
+  @override
+  String bottleReturned(String count) {
+    return 'बोतल वापस: $count';
+  }
+
+  @override
+  String get skipUpcomingDates => 'आने वाली तारीखें छोड़ें';
+
+  @override
+  String get requestExtra => 'अतिरिक्त दूध';
+
+  @override
+  String get addForTomorrow => 'कल के लिए जोड़ें';
+
+  @override
+  String get yourMilkman => 'आपके दूधवाले';
+
+  @override
+  String dropsCount(String count) {
+    return '$count+ डिलीवरी';
+  }
+
+  @override
+  String routeMorningTiming(String route, String startTime, String endTime) {
+    return 'रूट $route सुबह ($startTime - $endTime)';
+  }
+
+  @override
+  String monthlyBilling(String monthYear) {
+    return 'मासिक बिल: $monthYear';
+  }
+
+  @override
+  String get monthlyDues => 'मासिक बकाया';
+
+  @override
+  String get deliveredThisMonth => 'इस माह डिलीवरी';
+
+  @override
+  String get pendingBalance => 'बकाया राशि';
+
+  @override
+  String targetPlan(String target) {
+    return 'लक्ष्य: $target लीटर';
+  }
+
+  @override
+  String get statement => 'खाता विवरण';
+
+  @override
+  String payMonthlyDues(String amount) {
+    return 'मासिक बकाया ₹$amount चुकाएं';
+  }
+
+  @override
+  String get payNow => 'अभी भुगतान करें';
+
+  @override
+  String get instantSettlementNote => 'GPay, PhonePe, Paytm तुरंत भुगतान';
+
+  @override
+  String get pastDeliveries => 'पिछली डिलीवरी';
+
+  @override
+  String get navHome => 'होम';
+
+  @override
+  String get navOrders => 'ऑर्डर';
+
+  @override
+  String get navWallet => 'वॉलेट';
+
+  @override
+  String get navProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get pauseMilkDelivery => 'दूध डिलीवरी बंद करें';
+
+  @override
+  String get pauseMilkBadge => 'दूध बंद करें';
+
+  @override
+  String get activeDailySubscription => 'सक्रिय दैनिक सदस्यता';
+
+  @override
+  String get selectPauseDates => 'तारीखें चुनें';
+
+  @override
+  String get fromDate => 'प्रारंभ तिथि';
+
+  @override
+  String get toDate => 'अंतिम तिथि';
+
+  @override
+  String totalPausedSummary(String days, String liters, String amount) {
+    return '📅 कुल बंद: $days दिन • $liters L बचत • ₹$amount छूट';
+  }
+
+  @override
+  String get reasonForPause => 'बंद करने का कारण';
+
+  @override
+  String get reasonVacation => '🏖️ यात्रा / शहर से बाहर';
+
+  @override
+  String get reasonFestival => '🎉 त्योहार / पारिवारिक समारोह';
+
+  @override
+  String get reasonExcessMilk => '🥛 घर पर अतिरिक्त दूध बचा है';
+
+  @override
+  String get reasonEmergency => '✈️ आपातकालीन यात्रा';
+
+  @override
+  String get reasonOther => '📝 अन्य कारण';
+
+  @override
+  String get submitPauseRequest => 'दूध बंद अनुरोध भेजें';
+
+  @override
+  String get keepDeliveryActive => 'डिलीवरी चालू रखें • रद्द करें';
+
+  @override
+  String get requestExtraMilk => 'अतिरिक्त दूध मंगवाएं';
+
+  @override
+  String get extraMilkBadge => 'अतिरिक्त दूध';
+
+  @override
+  String get oneTimeExtraDesc => 'आगामी डिलीवरी के लिए एकमुश्त अतिरिक्त मात्रा';
+
+  @override
+  String get selectMilkVariety => 'दूध का प्रकार चुनें';
+
+  @override
+  String get freshCowMilkSub => '3.8% फैट • हल्का और देसी';
+
+  @override
+  String get thickBuffaloMilkSub => '6.8% फैट • गाढ़ी मलाई';
+
+  @override
+  String get chooseDeliveryDay => 'डिलीवरी का दिन चुनें';
+
+  @override
+  String get tomorrow => 'कल';
+
+  @override
+  String get dayAfter => 'परसों';
+
+  @override
+  String get pickDate => 'तारीख चुनें';
+
+  @override
+  String get deliveryShift => 'डिलीवरी शिफ्ट';
+
+  @override
+  String get stockGuaranteedNotice =>
+      'दूध स्टॉक गारंटी: सुबह की क्रेट के साथ डिलीवर होगा';
+
+  @override
+  String get deliverySurcharge => 'डिलीवरी शुल्क';
+
+  @override
+  String get free => 'मुफ़्त';
+
+  @override
+  String get addToMonthlyKhata => 'मासिक खाते में जोड़ें';
+
+  @override
+  String confirmExtraMilkRequest(String amount) {
+    return 'अतिरिक्त दूध की पुष्टि करें (₹$amount)';
+  }
+
+  @override
+  String get monthlyMilkLogBilling => 'मासिक दूध लॉग और बिल';
+
+  @override
+  String selectedDateLabel(String date) {
+    return 'चयनित: $date';
+  }
+
+  @override
+  String get monthlyConsumptionStatement => 'मासिक उपभोग विवरण';
+
+  @override
+  String get totalActiveDays => 'कुल सक्रिय दिन';
+
+  @override
+  String daysPaused(String count) {
+    return '$count दिन बंद';
+  }
+
+  @override
+  String deliveredVolume(String milkType) {
+    return 'डिलीवर मात्रा ($milkType)';
+  }
+
+  @override
+  String get outstandingDues => 'बकाया राशि';
+
+  @override
+  String get instantUpiPayment => 'तुरंत UPI भुगतान';
+
+  @override
+  String get settleMonthlyBill => 'मासिक बिल का भुगतान करें';
+
+  @override
+  String get settleMonthlyBillHindi => 'दूध बिल भुगतान';
+
+  @override
+  String get netAmountDue => 'कुल देय राशि';
+
+  @override
+  String dueByDate(String date) {
+    return 'अंतिम तिथि: $date';
+  }
+
+  @override
+  String get liveDairyUpiQr => 'लाइव डेयरी UPI QR';
+
+  @override
+  String get copyUpiId => 'UPI ID कॉपी करें';
+
+  @override
+  String get saveQrToGallery => 'QR गैलरी में सहेजें';
+
+  @override
+  String get fastPayViaApps => 'UPI ऐप से तुरंत भुगतान';
+
+  @override
+  String get enterUtr => 'बाहरी ऐप से भुगतान किया? UTR दर्ज करें';
+
+  @override
+  String get verifyUtr => 'UTR सत्यापित करें';
+
+  @override
+  String get downloadPdfInvoice => 'बिल डाउनलोड करें (PDF)';
+
+  @override
+  String payViaInstantUpi(String amount) {
+    return 'तुरंत UPI से ₹$amount चुकाएं';
+  }
+
+  @override
+  String get profileAndSettings => 'प्रोफ़ाइल एवं सेटिंग्स';
+
+  @override
+  String get kycVerified => 'KYC सत्यापित';
+
+  @override
+  String get activeDailyPlan => 'सक्रिय दैनिक प्लान';
+
+  @override
+  String get changeQuantity => 'मात्रा बदलें';
+
+  @override
+  String get gateInstructions => 'गेट निर्देश';
+
+  @override
+  String get assignedDeliveryPartner => 'डिलीवरी पार्टनर';
+
+  @override
+  String get bottleReturnTracking => 'बोतल वापसी ट्रैकिंग';
+
+  @override
+  String bottlesHeld(String count) {
+    return '$count आपके पास';
+  }
+
+  @override
+  String get logoutOfMilkhub => 'मिल्कहब से लॉग आउट करें';
+
+  @override
+  String get changeDailyQuantity => 'दैनिक मात्रा बदलें';
+
+  @override
+  String get changeDailyQuantityHindi => 'मात्रा बदलें';
+
+  @override
+  String get updateDefaultPlanDesc => 'अपना नियमित दैनिक दूध प्लान अपडेट करें';
+
+  @override
+  String get currentPlan => 'वर्तमान प्लान';
+
+  @override
+  String get dailyCost => 'दैनिक लागत';
+
+  @override
+  String get estimatedMonthlyBill => 'अनुमानित मासिक बिल';
+
+  @override
+  String saveUpdateDailyQuantity(String qty) {
+    return 'दैनिक मात्रा सहेजें ($qty L)';
+  }
+
+  @override
+  String keepCurrentQuantity(String qty) {
+    return 'वर्तमान मात्रा रखें ($qty L) • रद्द करें';
+  }
 }

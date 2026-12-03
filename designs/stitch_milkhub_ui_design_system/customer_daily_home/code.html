@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MilkHub - Customer Daily Home</title>
+<!-- Google Fonts: Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e2e8f8",
+            "secondary": "#00687a",
+            "on-tertiary-fixed": "#2f1500",
+            "tertiary": "#904d00",
+            "surface-container": "#e7eefe",
+            "text-secondary": "#6B7280",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "text-muted": "#9CA3AF",
+            "surface-dim": "#d3daea",
+            "background": "#F8F9FA",
+            "tertiary-fixed": "#ffdcc3",
+            "secondary-container": "#57dffe",
+            "surface-bright": "#f9f9ff",
+            "buffalo-milk-bg": "#CFFAFE",
+            "primary-light": "#FFF1EB",
+            "inverse-primary": "#ffb59a",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#ffb59a",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#004e5c",
+            "secondary-fixed-dim": "#4cd7f6",
+            "warning-bg": "#FEF3C7",
+            "on-primary-fixed": "#370e00",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "primary-dark": "#E04F00",
+            "error-bg": "#FEE2E2",
+            "surface-variant": "#dce2f3",
+            "on-primary-fixed-variant": "#802a00",
+            "cow-milk": "#D97706",
+            "surface-tint": "#a73a00",
+            "cow-milk-bg": "#FEF3C7",
+            "warning": "#F59E0B",
+            "secondary-fixed": "#acedff",
+            "success-bg": "#ECFDF5",
+            "outline-variant": "#e4beb1",
+            "success": "#10B981",
+            "outline": "#8f7065",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#5b4137",
+            "border": "#F0F1F4",
+            "surface-dark": "#121417",
+            "on-surface": "#111827",
+            "surface-dark-elevated": "#1C1F24",
+            "primary": "#a73a00",
+            "buffalo-milk": "#06B6D4",
+            "on-secondary-container": "#006172",
+            "on-tertiary-container": "#462200",
+            "surface-container-highest": "#dce2f3",
+            "error": "#EF4444",
+            "surface-container-low": "#f0f3ff",
+            "on-primary-container": "#521800",
+            "on-surface-dark": "#F9FAFB",
+            "surface": "#FFFFFF",
+            "primary-fixed": "#ffdbce",
+            "inverse-on-surface": "#ebf1ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb77d",
+            "inverse-surface": "#2a313d",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#dc790a",
+            "primary-container": "#ff5c00",
+            "border-dark": "#2A2E35",
+            "on-secondary-fixed": "#001f26",
+            "on-background": "#151c27"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "label-md": ["Work Sans", "sans-serif"],
+            "body-sm": ["Work Sans", "sans-serif"],
+            "heading-sm": ["Work Sans", "sans-serif"],
+            "heading-md": ["Work Sans", "sans-serif"],
+            "display": ["Work Sans", "sans-serif"],
+            "body-lg": ["Work Sans", "sans-serif"],
+            "body-md": ["Work Sans", "sans-serif"],
+            "heading-lg": ["Work Sans", "sans-serif"],
+            "label-sm": ["Work Sans", "sans-serif"],
+            "caption": ["Work Sans", "sans-serif"]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "17px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "heading-sm": ["15px", { "lineHeight": "20px", "fontWeight": "700" }],
+            "heading-md": ["17px", { "lineHeight": "1.3", "fontWeight": "700" }],
+            "display": ["26px", { "lineHeight": "1.2", "fontWeight": "800" }],
+            "body-lg": ["15px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["13px", { "lineHeight": "1.45", "fontWeight": "400" }],
+            "heading-lg": ["20px", { "lineHeight": "1.25", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "caption": ["11px", { "lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Hide scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-slate-900 text-on-surface flex justify-center items-center min-h-screen p-0 sm:p-4 antialiased selection:bg-primary-container selection:text-white">
+<!-- Mobile Viewport Mockup Container (iPhone 16 Pro Style) -->
+<main class="w-full max-w-[393px] min-h-[852px] h-[852px] rounded-[48px] border-[8px] border-black bg-background shadow-2xl relative overflow-hidden font-body-md flex flex-col">
+<!-- iPhone 16 Dynamic Island & Status Bar Area -->
+<header class="w-full pt-3 px-6 flex justify-between items-center z-50 shrink-0 select-none bg-background">
+<span class="font-heading-sm text-heading-sm font-bold tracking-tight text-on-surface">9:41</span>
+<!-- Dynamic Island cutout -->
+<div class="w-28 h-7 bg-black rounded-full flex items-center justify-end pr-2.5 space-x-1.5 shadow-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-dark-elevated"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container/40"></div>
+</div>
+<div class="flex items-center space-x-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</header>
+<!-- Top App Bar & Address Selector -->
+<nav class="flex justify-between items-center w-full px-space-md py-space-sm max-w-md mx-auto sticky top-0 z-40 bg-background shadow-[0_10px_30px_rgba(0,0,0,0.02)]">
+<!-- Location and Brand Cluster -->
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="text-heading-lg font-heading-lg font-bold text-primary-container tracking-tight">MilkHub</span>
+<span class="bg-primary-light text-primary-container text-[10px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">A2 Pure</span>
+</div>
+<!-- Address Selector Chip -->
+<button aria-label="Change delivery address" class="flex items-center gap-1 mt-0.5 group text-left active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-[15px]">location_on</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate max-w-[190px]">Flat 302, Green Acres</span>
+<span class="material-symbols-outlined text-text-muted text-[16px] group-hover:text-primary-container transition-colors">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- Action Trailing: Notifications Squircle -->
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-2xl bg-surface border border-border flex items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.03)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-4 h-4 bg-error text-white text-[9px] font-bold rounded-full flex items-center justify-center ring-2 ring-surface">3</span>
+</button>
+</div>
+</nav>
+<!-- Scrollable Feed Content Canvas -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-space-md pt-2 pb-32 space-y-4">
+<!-- Section 1: Today's Delivery Status Card -->
+<section class="bg-surface rounded-3xl p-5 border border-border shadow-[0_10px_30px_rgba(0,0,0,0.04)] relative overflow-hidden">
+<!-- Ambient Decorative Pattern Accent -->
+<div class="absolute -right-6 -bottom-6 w-28 h-28 bg-cow-milk-bg/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between gap-2 mb-3.5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-light flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[19px]">local_drink</span>
+</div>
+<div>
+<p class="text-caption font-caption text-text-secondary">Morning Drop</p>
+<h1 class="text-heading-md font-heading-md text-on-surface leading-tight">Today's Morning Milk</h1>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 bg-success-bg text-success border border-emerald-200 text-label-sm font-label-sm px-2.5 py-1 rounded-full whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px] fill">check_circle</span>
+            Delivered 06:25 AM
+          </span>
+</div>
+<!-- Product Row Card Area -->
+<div class="p-3 bg-surface-bright rounded-2xl border border-border flex items-center justify-between mb-3.5">
+<div class="flex flex-col">
+<span class="font-heading-md text-heading-md text-on-surface">Fresh A2 Cow Milk</span>
+<span class="text-body-sm font-body-sm text-text-secondary">Farm Pasteurised • ₹65 / Liter</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="inline-block bg-cow-milk-bg text-cow-milk font-label-md text-label-md px-2.5 py-1 rounded-full font-bold">
+              1.5 Liters Cow Milk
+            </span>
+</div>
+</div>
+<!-- Delivery Verification Chip -->
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low/70 rounded-xl text-text-secondary text-caption font-caption">
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+<span class="truncate">Doorstep Drop: Crate #4 • Bottle Returned: 1</span>
+</div>
+</section>
+<!-- Section 2: 2-Column Quick Action Bento -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Bento Card 1: Pause Milk -->
+<article class="bg-surface rounded-3xl p-4 border border-border shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col justify-between relative group hover:border-outline-variant transition-colors">
+<div>
+<div class="w-9 h-9 rounded-2xl bg-warning-bg text-tertiary flex items-center justify-center mb-2.5">
+<span class="material-symbols-outlined text-[20px]">beach_access</span>
+</div>
+<h2 class="text-heading-sm font-heading-sm text-on-surface">Pause Milk</h2>
+<p class="text-[11px] font-semibold text-tertiary-container">(दूध बंद)</p>
+<p class="text-body-sm font-body-sm text-text-secondary mt-1">Skip upcoming dates</p>
+</div>
+<!-- Interactive-looking Toggle Switch -->
+<div class="pt-4 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-text-muted">Pause</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input aria-label="Toggle pause delivery" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</article>
+<!-- Bento Card 2: Extra Milk Quick Add -->
+<article class="bg-surface rounded-3xl p-4 border border-border shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col justify-between hover:border-outline-variant transition-colors">
+<div>
+<div class="w-9 h-9 rounded-2xl bg-buffalo-milk-bg text-buffalo-milk flex items-center justify-center mb-2.5">
+<span class="material-symbols-outlined text-[20px]">water_bottle</span>
+</div>
+<h2 class="text-heading-sm font-heading-sm text-on-surface">Request Extra</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-1">Add for Tomorrow</p>
+<!-- Quick Volume Select Pills -->
+<div class="flex items-center gap-1.5 mt-3">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface text-label-sm font-label-sm font-bold border border-border hover:border-primary-container hover:text-primary-container active:scale-95 transition-all">+0.5L</button>
+<button class="px-2.5 py-1 rounded-lg bg-primary-light text-primary-container text-label-sm font-label-sm font-bold border border-primary-light active:scale-95 transition-all">+1.0L</button>
+</div>
+</div>
+<button class="mt-3 w-full py-2 bg-primary-light text-primary-container rounded-xl text-label-sm font-label-sm font-bold text-center active:scale-95 transition-transform">
+            Add for Tomorrow
+          </button>
+</article>
+</section>
+<!-- Section 3: Assigned Milkman Card -->
+<section class="bg-surface rounded-3xl p-4 border border-border shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<!-- Milkman photo with crisp container -->
+<div class="relative">
+<img class="w-12 h-12 rounded-2xl object-cover border border-border" data-alt="A warm, candid outdoor documentary portrait of a friendly Indian milk delivery runner in his early thirties with a genuine smile. High-key morning sunlight softly illuminates his face against a clean, warm background. The styling embraces the clean modern operational aesthetic with warm peach and bright white daylight tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmXnF9FY8DUxLG8Cs32FhvX1h79a4Nh4wOvS7Y6A05x2O-D80DRsgG4OiBk7RayJa9oqy_KbR6lWK2gpnXe92zKfBpCkg8NFXcMFKZLcr2h7BYj0tpKoi_hCYepJmB_VIlTGh0WQc85uoyy_hyTlngr355hFoJgTDTQJkXKWf0rQ2mZ2pkaWKa-IH4iiec7PnChur9ieW81296apIkyfJbLgxFZYbpmsybeeDJg2qkU6xrmCzmXgDUOOmWQ3_72F54-MuMDNLiAIC_"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-success rounded-full border-2 border-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white">done</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="text-heading-sm font-heading-sm text-on-surface font-bold">Ramesh Kumar</h3>
+<span class="text-caption font-caption text-text-secondary">(Your Milkman)</span>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-caption font-caption text-text-secondary">
+<span class="flex items-center text-amber-500 font-bold">★ 4.9</span>
+<span>• 420+ drops</span>
+</div>
+<p class="text-[11px] font-medium text-text-muted mt-0.5">Route 4 Morning (05:30 - 07:30 AM)</p>
+</div>
+</div>
+<!-- Quick Contacts Buttons -->
+<div class="flex items-center gap-2">
+<!-- WhatsApp Chat Button -->
+<a aria-label="WhatsApp Ramesh" class="w-10 h-10 rounded-full bg-white border border-border shadow-sm flex items-center justify-center text-emerald-600 active:scale-90 transition-transform" href="https://wa.me/">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</a>
+<!-- Call Button -->
+<a aria-label="Call Ramesh" class="w-10 h-10 rounded-full bg-primary-container text-white shadow-sm flex items-center justify-center active:scale-90 transition-transform" href="tel:1234567890">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+</div>
+</section>
+<!-- Section 4: Monthly Dues & Payment Card -->
+<section class="bg-surface rounded-3xl p-5 border border-border shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">calendar_month</span>
+<h3 class="text-heading-md font-heading-md text-on-surface">Monthly Billing: October 2026</h3>
+</div>
+<button class="text-label-sm font-label-sm text-primary-container hover:underline">Statement</button>
+</div>
+<!-- 2-column metrics -->
+<div class="grid grid-cols-2 gap-3 mb-4">
+<!-- Metric 1: Monthly consumption -->
+<div class="p-3 bg-surface-bright rounded-2xl border border-border">
+<p class="text-caption font-caption text-text-secondary mb-1">Delivered This Month</p>
+<p class="text-heading-md font-heading-md text-on-surface">42.5 L</p>
+<!-- Progress bar -->
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-cow-milk h-full rounded-full" style="width: 94%;"></div>
+</div>
+<p class="text-[10px] text-text-muted mt-1">Target: 45 L plan</p>
+</div>
+<!-- Metric 2: Pending Balance -->
+<div class="p-3 bg-surface-bright rounded-2xl border border-border flex flex-col justify-between">
+<div>
+<p class="text-caption font-caption text-text-secondary mb-1">Pending Balance</p>
+<p class="text-heading-md font-heading-md text-on-surface">₹2,120</p>
+</div>
+<span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-warning-bg text-tertiary text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+              Due in 3 days
+            </span>
+</div>
+</div>
+<!-- Full-Width UPI Pay Action -->
+<button class="w-full bg-primary-container hover:bg-primary-dark text-white rounded-2xl py-3 px-4 shadow-md flex flex-col items-center justify-center active:scale-[0.98] transition-all">
+<span class="text-heading-sm font-heading-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+            Pay Monthly Bill via UPI
+          </span>
+<span class="text-[10px] text-white/80 font-normal tracking-wide mt-0.5">GPay, PhonePe, Paytm Instant Settlement</span>
+</button>
+</section>
+<!-- Section 5: Recent 7 Days Delivery Feed -->
+<section class="space-y-3 pt-1">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-heading-md font-heading-md text-on-surface">Past Deliveries</h3>
+<button class="text-label-sm font-label-sm text-primary-container font-semibold flex items-center hover:underline">
+            View Monthly Calendar
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="space-y-2">
+<!-- Item 1: Today -->
+<div class="bg-surface rounded-2xl p-3 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-text-secondary uppercase">Sun</span>
+<span class="text-heading-sm font-heading-sm text-on-surface leading-none">20</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">Today</span>
+<span class="bg-cow-milk-bg text-cow-milk text-[11px] font-bold px-2 py-0.5 rounded-full">1.5L Cow Milk</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-0.5">06:25 AM • Doorstep</p>
+</div>
+</div>
+<span class="bg-success-bg text-success font-label-sm text-label-sm px-2.5 py-1 rounded-full border border-emerald-100 font-bold">
+              Delivered
+            </span>
+</div>
+<!-- Item 2: Yesterday -->
+<div class="bg-surface rounded-2xl p-3 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-text-secondary uppercase">Sat</span>
+<span class="text-heading-sm font-heading-sm text-on-surface leading-none">19</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">Yesterday</span>
+<span class="bg-cow-milk-bg text-cow-milk text-[11px] font-bold px-2 py-0.5 rounded-full">1.5L Cow Milk</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-0.5">06:28 AM • Doorstep</p>
+</div>
+</div>
+<span class="bg-success-bg text-success font-label-sm text-label-sm px-2.5 py-1 rounded-full border border-emerald-100 font-bold">
+              Delivered
+            </span>
+</div>
+<!-- Item 3: 18 Oct -->
+<div class="bg-surface rounded-2xl p-3 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-text-secondary uppercase">Fri</span>
+<span class="text-heading-sm font-heading-sm text-on-surface leading-none">18</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">18 Oct</span>
+<span class="bg-buffalo-milk-bg text-buffalo-milk text-[11px] font-bold px-2 py-0.5 rounded-full">2.0L Buffalo Milk</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-0.5">06:30 AM • Doorstep</p>
+</div>
+</div>
+<span class="bg-success-bg text-success font-label-sm text-label-sm px-2.5 py-1 rounded-full border border-emerald-100 font-bold">
+              Delivered
+            </span>
+</div>
+<!-- Item 4: 17 Oct -->
+<div class="bg-surface rounded-2xl p-3 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-text-secondary uppercase">Thu</span>
+<span class="text-heading-sm font-heading-sm text-on-surface leading-none">17</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">17 Oct</span>
+<span class="bg-buffalo-milk-bg text-buffalo-milk text-[11px] font-bold px-2 py-0.5 rounded-full">2.0L Buffalo Milk</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-0.5">06:22 AM • Doorstep</p>
+</div>
+</div>
+<span class="bg-success-bg text-success font-label-sm text-label-sm px-2.5 py-1 rounded-full border border-emerald-100 font-bold">
+              Delivered
+            </span>
+</div>
+<!-- Item 5: 16 Oct (Paused) -->
+<div class="bg-surface rounded-2xl p-3 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between opacity-85">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-error-bg/50 flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-error uppercase">Wed</span>
+<span class="text-heading-sm font-heading-sm text-error leading-none">16</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">16 Oct</span>
+<span class="bg-error-bg text-error text-[11px] font-bold px-2 py-0.5 rounded-full">Paused (दूध बंद)</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-0.5">Vacation Pause Mode</p>
+</div>
+</div>
+<span class="bg-error-bg text-error font-label-sm text-label-sm px-2.5 py-1 rounded-full border border-red-200 font-bold">
+              Skipped
+            </span>
+</div>
+<!-- Item 6: 15 Oct -->
+<div class="bg-surface rounded-2xl p-3 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-text-secondary uppercase">Tue</span>
+<span class="text-heading-sm font-heading-sm text-on-surface leading-none">15</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">15 Oct</span>
+<span class="bg-cow-milk-bg text-cow-milk text-[11px] font-bold px-2 py-0.5 rounded-full">1.5L Cow Milk</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-0.5">06:31 AM • Doorstep</p>
+</div>
+</div>
+<span class="bg-success-bg text-success font-label-sm text-label-sm px-2.5 py-1 rounded-full border border-emerald-100 font-bold">
+              Delivered
+            </span>
+</div>
+</div>
+</section>
+</div>
+<!-- Floating Dark Nav Dock (Deep Charcoal #121417) -->
+<nav aria-label="Main Navigation" class="fixed bottom-space-md left-space-md right-space-md max-w-[361px] mx-auto z-50 flex justify-between items-center h-16 bg-surface-dark rounded-full px-5 shadow-[0_16px_40px_rgba(0,0,0,0.32)] border border-border-dark">
+<!-- Nav Item 1: Home (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center text-primary-container font-bold py-1 active:scale-95 transition-transform" href="#home">
+<span class="material-symbols-outlined text-[22px] fill">home</span>
+<span class="text-label-sm font-label-sm text-primary-container leading-none mt-1">Home</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary-container mt-0.5"></div>
+</a>
+<!-- Nav Item 2: Calendar -->
+<a class="flex flex-col items-center justify-center text-text-muted hover:text-white py-1 active:scale-95 transition-transform" href="#orders">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+<span class="text-label-sm font-label-sm leading-none mt-1">Orders</span>
+<div class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></div>
+</a>
+<!-- Elevated Center Circular Orange '+' Button for rapid daily adjustment -->
+<div class="relative -top-4 flex items-center justify-center">
+<button aria-label="Quick daily milk adjustment" class="w-13 h-13 w-12 h-12 rounded-full bg-primary-container hover:bg-primary-dark text-white flex items-center justify-center shadow-[0_10px_20px_rgba(255,92,0,0.4)] border-2 border-surface-dark active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[26px]">add</span>
+</button>
+</div>
+<!-- Nav Item 3: Wallet -->
+<a class="flex flex-col items-center justify-center text-text-muted hover:text-white py-1 active:scale-95 transition-transform" href="#wallet">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm leading-none mt-1">Wallet</span>
+<div class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></div>
+</a>
+<!-- Nav Item 4: Profile -->
+<a class="flex flex-col items-center justify-center text-text-muted hover:text-white py-1 active:scale-95 transition-transform" href="#profile">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-label-sm font-label-sm leading-none mt-1">Profile</span>
+<div class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></div>
+</a>
+</nav>
+<!-- Home Indicator Bar for iPhone Frame -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-on-surface/20 rounded-full pointer-events-none z-50"></div>
+</main>
+</body></html>

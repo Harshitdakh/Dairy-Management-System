@@ -18,6 +18,7 @@ class Customer {
   final String? fullName;
   final String? phone;
   final String? sellerName;
+  final String? sellerPhone;
 
   Customer({
     required this.id,
@@ -37,14 +38,18 @@ class Customer {
     this.fullName,
     this.phone,
     this.sellerName,
+    this.sellerPhone,
   });
 
   factory Customer.fromJson(Map<String, dynamic> json) {
     final profile = json['profiles'] as Map<String, dynamic>?;
     final seller = json['sellers'] as Map<String, dynamic>?;
     String? sellerName;
+    String? sellerPhone;
     if (seller != null && seller['profiles'] != null) {
-      sellerName = (seller['profiles'] as Map<String, dynamic>)['full_name'] as String?;
+      final sellerProfile = seller['profiles'] as Map<String, dynamic>;
+      sellerName = sellerProfile['full_name'] as String?;
+      sellerPhone = sellerProfile['phone'] as String?;
     }
 
     String? routeName = json['route_name'] as String?;
@@ -73,6 +78,7 @@ class Customer {
       fullName: profile?['full_name'] as String?,
       phone: profile?['phone'] as String?,
       sellerName: sellerName,
+      sellerPhone: sellerPhone,
     );
   }
 
@@ -112,6 +118,7 @@ class Customer {
     String? fullName,
     String? phone,
     String? sellerName,
+    String? sellerPhone,
   }) {
     return Customer(
       id: id ?? this.id,
@@ -131,6 +138,7 @@ class Customer {
       fullName: fullName ?? this.fullName,
       phone: phone ?? this.phone,
       sellerName: sellerName ?? this.sellerName,
+      sellerPhone: sellerPhone ?? this.sellerPhone,
     );
   }
 }

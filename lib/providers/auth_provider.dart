@@ -10,7 +10,11 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 /// Auth state stream (Session changes)
 final authStateProvider = StreamProvider<AuthState>((ref) {
-  return Supabase.instance.client.auth.onAuthStateChange;
+  try {
+    return Supabase.instance.client.auth.onAuthStateChange;
+  } catch (_) {
+    return const Stream.empty();
+  }
 });
 
 /// Current user profile — refetches on auth state change

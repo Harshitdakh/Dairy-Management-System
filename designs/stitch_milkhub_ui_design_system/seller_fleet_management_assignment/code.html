@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ba1a1a", "on-secondary-fixed": "#1a1c1f", "on-error": "#ffffff", "primary-light": "#FFF1EB", "cow-amber-tint": "#FEF3C7", "primary-container": "#ff5c00", "inverse-on-surface": "#ebf1ff", "secondary-container": "#dfdfe3", "outline": "#8f7065", "surface-dark-elevated": "#1C1F24", "on-error-container": "#93000a", "surface-variant": "#dce2f3", "on-surface": "#151c27", "border-dark": "#2A2E35", "delivered-mint-tint": "#ECFDF5", "primary-dark": "#E04F00", "text-secondary": "#6B7280", "border-subtle": "#F0F1F4", "inverse-primary": "#ffb59a", "pause-coral-tint": "#FEE2E2", "on-background": "#151c27", "on-primary-fixed": "#370e00", "surface-white": "#FFFFFF", "inverse-surface": "#2a313d", "surface-dim": "#d3daea", "cow-amber": "#D97706", "pause-coral": "#EF4444", "outline-variant": "#e4beb1", "on-tertiary-fixed": "#001f26", "surface-container-highest": "#dce2f3", "on-primary-fixed-variant": "#802a00", "surface-container-lowest": "#ffffff", "buffalo-cyan": "#06B6D4", "primary-fixed": "#ffdbce", "background": "#f9f9ff", "primary": "#a73a00", "on-primary": "#ffffff", "tertiary-fixed": "#acedff", "delivered-mint": "#10B981", "on-tertiary": "#ffffff", "surface-container": "#e7eefe", "on-secondary-container": "#616266", "on-tertiary-fixed-variant": "#004e5c", "surface-container-high": "#e2e8f8", "primary-fixed-dim": "#ffb59a", "surface-bright": "#f9f9ff", "on-surface-variant": "#5b4137", "surface-tint": "#a73a00", "buffalo-cyan-tint": "#CFFAFE", "secondary-fixed-dim": "#c6c6ca", "tertiary": "#00687a", "secondary": "#5d5e62", "surface-container-low": "#f0f3ff", "surface": "#f9f9ff", "surface-dark": "#121417", "on-secondary": "#ffffff", "tertiary-container": "#00a0bb", "text-inverse": "#F9FAFB", "on-primary-container": "#521800", "secondary-fixed": "#e2e2e6", "text-muted": "#9CA3AF", "text-primary": "#111827", "on-secondary-fixed-variant": "#45474a", "canvas-bg": "#F8F9FA", "error-container": "#ffdad6", "on-tertiary-container": "#003039", "tertiary-fixed-dim": "#4cd7f6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "1.5rem", "space-sm": "0.5rem", "margin": "1.25rem", "gutter-compact": "0.75rem", "space-2xl": "2rem", "margin-mobile": "1rem", "space-lg": "1.25rem", "space-xs": "0.25rem", "gutter": "1rem", "space-md": "1rem" }, "fontFamily": { "label-sm": ["Work Sans"], "label-md": ["Work Sans"], "headline-md": ["Work Sans"], "body-lg": ["Work Sans"], "display": ["Work Sans"], "title-sm": ["Work Sans"], "body-sm": ["Work Sans"], "body-md": ["Work Sans"], "label-lg": ["Work Sans"], "headline-lg": ["Work Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.2px", "fontWeight": "600" }], "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.2px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "display": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.5px", "fontWeight": "800" }], "title-sm": ["15px", { "lineHeight": "20px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.3px", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-canvas-bg font-body-md text-body-md text-text-primary min-h-screen flex flex-col antialiased selection:bg-primary-light selection:text-primary-dark"><header class="fixed top-0 inset-x-0 z-50 bg-surface-white/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="logo.png" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb6onxaXzI9b6deKxy_OxK80JD9S8Qsm5a3uaq--Vrl3-rOGj5JlWVXCOMrMllmn05q3YPjsmWMQqG2RHZzn6MvFcIREXbTmF7zHloob31nwv4l1tLglpg9NbkFVyRvJncL2ZeD98l_cLMu6t-2-6_HBPUC_tT0r6kVJ9rDKc1Mw9qQSl8VDTElwQ4sqOerv-AaLaq7UxzRanLzBm4aWl_Cr3CPrnCKLjmahGEcx-3"/><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5"><span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">MilkHub</span><span class="w-1.5 h-1.5 rounded-full bg-delivered-mint"></span></div><h1 class="font-headline-md text-headline-md text-text-primary truncate leading-tight">Dashboard</h1></div></div><div class="flex items-center gap-space-xs"><button aria-label="Search records" class="w-11 h-11 flex items-center justify-center rounded-full text-text-secondary hover:text-text-primary hover:bg-canvas-bg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Scan crate barcode" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-dark text-text-inverse hover:bg-surface-dark-elevated transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-canvas-bg"><div class="flex flex-col w-full">
+<!-- Top Stats Strip / Morning Fleet Context -->
+<div class="px-margin pt-space-sm pb-space-xs">
+<div class="bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">two_wheeler</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-headline-md text-text-primary">12 Active Riders</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-delivered-mint mr-1 animate-pulse"></span>
+              Live Run
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">6 Morning Routes • Indirapuram Hub</p>
+</div>
+</div>
+<button class="h-9 px-space-sm rounded-lg bg-surface-dark hover:bg-surface-dark-elevated text-text-inverse font-label-md text-label-md flex items-center gap-1 transition-transform active:scale-95 shadow-sm" id="toggle-add-btn" onclick="toggleAddForm()" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>नया जोड़ें</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Add/Edit Seller Card (Toggled View / Collapsible Drawer) -->
+<div class="px-margin py-space-xs" id="add-seller-container">
+<div class="bg-surface-white rounded-xl p-space-lg shadow-[0_10px_30px_rgba(0,0,0,0.04)] relative overflow-hidden transition-all duration-300">
+<!-- Decorative Accent Bar -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-container via-cow-amber to-buffalo-cyan"></div>
+<div class="flex items-start justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<div class="w-14 h-14 rounded-full bg-surface-container-low overflow-hidden flex items-center justify-center shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of an energetic North Indian delivery rider wearing a high-visibility orange utility jacket, warm morning lighting, pleasant genuine smile, clean logistics warehouse backdrop with dairy crates in subtle soft focus, crisp commercial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYOWYNb3fm5b3p_MnjTSwQbIYwHtCmJ-w73YASyopdLsdQb3xPDT0tlPxjG5ZghPGGjeF6Ut5gYDnbxrx649-uQJB5eCkenAcIGq3SlXIP2-OVZYKV4mOHcW9nzl9tQibLLq1MpoxBn_3aN__S6_-xYbLZJ8S-ia9DJ_QCYsz-nVaaZdjeNZvgNFOsaHTZMErE1JInBnpNeWf4zNMuySke8OS00oLX1m_VhhklW1uF"/>
+</div>
+<button aria-label="Upload rider photo" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[13px]">photo_camera</span>
+</button>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-md text-headline-md text-text-primary">पार्टनर विवरण (Seller Profile)</h2>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-delivered-mint bg-delivered-mint-tint px-2 py-0.5 rounded-full mt-0.5">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Aadhaar &amp; KYC Verified
+            </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors" onclick="toggleAddForm()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Form Inputs Grid -->
+<div class="space-y-space-sm">
+<!-- Name & ID -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">पूरा नाम (Full Name)</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-canvas-bg text-text-primary font-body-md text-body-md focus:bg-surface-white focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-all placeholder:text-text-muted" placeholder="e.g. Ramesh Kumar" type="text" value="Ramesh Kumar"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">पार्टनर आईडी (ID)</label>
+<div class="w-full h-11 px-space-sm rounded-lg bg-surface-container-low text-text-primary font-label-md text-label-md flex items-center justify-between">
+<span>DLV-4092</span>
+<span class="material-symbols-outlined text-text-secondary text-[16px]">badge</span>
+</div>
+</div>
+</div>
+<!-- Phone & Shift -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">मोबाइल नंबर (Mobile)</label>
+<div class="relative">
+<span class="absolute left-2.5 top-3 font-label-sm text-label-sm text-text-muted">+91</span>
+<input class="w-full h-11 pl-9 pr-space-sm rounded-lg bg-canvas-bg text-text-primary font-body-md text-body-md focus:bg-surface-white focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-all placeholder:text-text-muted" placeholder="Phone number" type="tel" value="98102 34812"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">शिफ्ट (Shift Timing)</label>
+<div class="w-full h-11 px-space-sm rounded-lg bg-canvas-bg text-text-primary font-body-md text-body-md flex items-center justify-between">
+<span class="truncate">प्रातः 04:30 AM (Depot)</span>
+<span class="material-symbols-outlined text-cow-amber text-[16px]">wb_twilight</span>
+</div>
+</div>
+</div>
+<!-- Route Assignment Selector -->
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">रूट आवंटन (Assigned Route)</label>
+<div class="w-full p-2.5 rounded-lg bg-primary-light flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-7 h-7 rounded-md bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center flex-shrink-0">
+                #4
+              </span>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-text-primary truncate">Indirapuram North (Sector 4, 12)</p>
+<p class="font-body-sm text-body-sm text-primary-dark">32 Active Drops • 130 Liters quota</p>
+</div>
+</div>
+<button class="px-2 py-1 bg-surface-white rounded text-primary-dark font-label-sm text-label-sm shadow-sm flex items-center gap-0.5" type="button">
+<span>बदलें</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Vehicle Type & Rate Commission -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">वाहन (Vehicle Type)</label>
+<div class="w-full h-11 px-space-sm rounded-lg bg-canvas-bg text-text-primary font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-buffalo-cyan text-[18px]">electric_moped</span>
+<div class="min-w-0">
+<span class="block truncate font-label-sm text-label-sm">E-Trike #UP-16-D</span>
+<span class="block text-[10px] text-text-muted leading-tight">200L insulated tub</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">कमीशन दर (Rate/L)</label>
+<div class="w-full h-11 px-space-sm rounded-lg bg-canvas-bg text-text-primary font-body-sm text-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-delivered-mint text-[18px]">payments</span>
+<div class="min-w-0">
+<span class="block font-label-sm text-label-sm text-text-primary">₹3.50 / Liter</span>
+<span class="block text-[10px] text-text-muted leading-tight">+₹100 Khata Bonus</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-space-xs">
+<button class="w-full h-12 rounded-xl bg-primary-container hover:bg-primary-dark active:scale-[0.98] text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(255,92,0,0.30)] transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span>Register &amp; Assign Route (पार्टनर जोड़ें)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Filter Pills -->
+<div class="px-margin py-space-xs flex items-center justify-between gap-space-xs overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5">
+<button class="h-8 px-3 rounded-full bg-surface-dark text-text-inverse font-label-sm text-label-sm flex items-center gap-1 shadow-sm" type="button">
+<span>सभी (12)</span>
+</button>
+<button class="h-8 px-3 rounded-full bg-surface-white text-text-secondary hover:text-text-primary font-label-sm text-label-sm flex items-center gap-1 shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-delivered-mint"></span>
+<span>रास्ते में (8)</span>
+</button>
+<button class="h-8 px-3 rounded-full bg-surface-white text-text-secondary hover:text-text-primary font-label-sm text-label-sm flex items-center gap-1 shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-cow-amber"></span>
+<span>सम्पन्न (4)</span>
+</button>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-white text-text-secondary flex items-center justify-center flex-shrink-0 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Active Sellers Bento Feed -->
+<div class="px-margin py-space-xs space-y-space-sm">
+<!-- Section Title -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-lg text-label-lg text-text-primary">Morning Field Agents (वितरण कर्मी)</span>
+<span class="font-body-sm text-body-sm text-text-muted">Live sync • 05:42 AM</span>
+</div>
+<!-- Rider Card 1: Ramesh Kumar (Active Star Rider) -->
+<div class="bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] relative overflow-hidden">
+<!-- Top Row: Avatar, Name, Status Badge -->
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-primary-light flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Square portrait avatar of Indian delivery hero Ramesh Kumar, mid-thirties, smiling confidently against clean morning warehouse backdrop with warm natural sunrise backlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkrybWwxd9y6mY29U5qckjKVAb9uAbuJw3J_CfyHUC5XBeHXHNtLW7TNu34yEoIm0YANfYOxrHt9A2cEpyM3mhLMa9Y-Uu1GOgcTKF39Hu8q3UHTVS42RqK7WBjAnB8HYY_JlEBi4FoR7McrhiVwoyrK0Go3GjZS5vp51VozBxg1J4LhToS6taW_fDF8-aHSyVljFIZzzpURGtDKYdmZMF8oEUWfKoNKgSUpbAFuCQ"/>
+</div>
+<div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-delivered-mint ring-2 ring-surface-white flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[10px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-md text-headline-md text-text-primary">Ramesh Kumar</h3>
+<span class="font-label-sm text-label-sm text-cow-amber bg-cow-amber-tint px-1.5 py-0.2 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.9
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">ID: DLV-4092 • +91 98102 34812</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-delivered-mint animate-ping"></span>
+          Active on Road
+        </span>
+</div>
+<!-- Route & Logistics Specs Bento Tile -->
+<div class="grid grid-cols-3 gap-2 bg-canvas-bg rounded-lg p-2.5 mb-3">
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Route</span>
+<span class="font-label-md text-label-md text-primary truncate block">Route #4 North</span>
+</div>
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Volume Today</span>
+<span class="font-label-md text-label-md text-text-primary">128L / 130L</span>
+</div>
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">On-Time</span>
+<span class="font-label-md text-label-md text-delivered-mint">99.4% SLA</span>
+</div>
+</div>
+<!-- Progress Line & Quick Metric -->
+<div class="mb-3">
+<div class="flex items-center justify-between text-[11px] font-label-sm mb-1 text-text-secondary">
+<span>27 of 32 Drops Completed</span>
+<span class="text-text-primary font-bold">84%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- Action Footer: Call, Reassign, Edit -->
+<div class="flex items-center justify-between gap-space-xs pt-1">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-low text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-buffalo-cyan">electric_moped</span>
+            E-Trike #16D
+          </span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm">
+            Cow &amp; Buff Mix
+          </span>
+</div>
+<div class="flex items-center gap-2">
+<!-- Direct Call Trigger -->
+<a aria-label="Call Ramesh Kumar" class="w-9 h-9 rounded-full bg-primary-container hover:bg-primary-dark text-on-primary flex items-center justify-center shadow-sm active:scale-95 transition-transform" href="tel:+919810234812">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+<!-- Reassign Route -->
+<button class="h-9 px-2.5 rounded-lg bg-surface-dark hover:bg-surface-dark-elevated text-text-inverse font-label-sm text-label-sm flex items-center gap-1 active:scale-95 transition-transform" title="Reassign Route" type="button">
+<span class="material-symbols-outlined text-[16px]">alt_route</span>
+<span>रूट बदलें</span>
+</button>
+<!-- Edit Details -->
+<button aria-label="Edit seller details" class="w-9 h-9 rounded-full bg-surface-container-low text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors" onclick="toggleAddForm()" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Rider Card 2: Suresh Yadav (In Transit) -->
+<div class="bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] relative overflow-hidden">
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional profile headshot of delivery rider Suresh Yadav in a navy blue collared uniform shirt, warm approachable expression, soft morning ambient light inside a dairy distribution terminal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6cI786JinWbKkNCrTQwiql3G7wRFz2P7bVGMOm34VuXAOwOrfmJuc-_HygLIXisw1HPbMTD4DhWSYEi7Y-g9Jav2p0FMTjqMSDT4wS0QQRxzJIaiVp0CgwZzHRYFDJ5ySYdZjAMPNC9PNuswpWMxDK21msJWAU3tQg2OumbGGBNYsoszaFBsuKAe4VisDt7of55__bT7HqStaFusMCNn8eAz81e41g9ufDRFSnBHW"/>
+</div>
+<div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-buffalo-cyan ring-2 ring-surface-white flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[10px]">near_me</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-md text-headline-md text-text-primary">Suresh Yadav</h3>
+<span class="font-label-sm text-label-sm text-cow-amber bg-cow-amber-tint px-1.5 py-0.2 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.8
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">ID: DLV-3810 • +91 97110 59231</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-buffalo-cyan-tint text-buffalo-cyan font-label-sm text-label-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[13px]">navigation</span>
+          In Transit
+        </span>
+</div>
+<!-- Specs Tile -->
+<div class="grid grid-cols-3 gap-2 bg-canvas-bg rounded-lg p-2.5 mb-3">
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Route</span>
+<span class="font-label-md text-label-md text-buffalo-cyan truncate block">Route #2 Sec-62</span>
+</div>
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Volume Today</span>
+<span class="font-label-md text-label-md text-text-primary">95L / 100L</span>
+</div>
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Remaining</span>
+<span class="font-label-md text-label-md text-text-secondary">7 Drops (15L)</span>
+</div>
+</div>
+<!-- Progress Line -->
+<div class="mb-3">
+<div class="flex items-center justify-between text-[11px] font-label-sm mb-1 text-text-secondary">
+<span>18 of 25 Drops Completed</span>
+<span class="text-text-primary font-bold">72%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-buffalo-cyan rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="flex items-center justify-between gap-space-xs pt-1">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-low text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">pedal_bike</span>
+            Heavy Crate Carrier
+          </span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-buffalo-cyan-tint text-buffalo-cyan font-label-sm text-label-sm">
+            Pure Buffalo
+          </span>
+</div>
+<div class="flex items-center gap-2">
+<a aria-label="Call Suresh Yadav" class="w-9 h-9 rounded-full bg-primary-container hover:bg-primary-dark text-on-primary flex items-center justify-center shadow-sm active:scale-95 transition-transform" href="tel:+919711059231">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+<button class="h-9 px-2.5 rounded-lg bg-surface-dark hover:bg-surface-dark-elevated text-text-inverse font-label-sm text-label-sm flex items-center gap-1 active:scale-95 transition-transform" title="Reassign Route" type="button">
+<span class="material-symbols-outlined text-[16px]">alt_route</span>
+<span>रूट बदलें</span>
+</button>
+<button aria-label="Edit seller details" class="w-9 h-9 rounded-full bg-surface-container-low text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Rider Card 3: Manoj Pal (Delivered / Run Completed) -->
+<div class="bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] relative overflow-hidden">
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Friendly mature dairy delivery vendor Manoj Pal standing by a clean insulated delivery van in Delhi NCR, morning mist, warm gentle sunrise, reliable logistics worker portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_WqMbFyCO-AIFNJW2rzwwM5GIFPn4K5HCLwh78ylGwwwuWTjgWGzwc9cofBN0JkuQ5mq1WUDTxbjh5tXTbpuYFflnI1iNfFi0IH8WDQAiHT7ibSMI-3y-V_UwqmqdWeYWEED_hGDQQVvShce8_MF1ZRSmZKFOu_AkqBh0JkxoGQgQVZt00LjebwJP38iIlyPu04E6i2o7eF2tYpz18Xpo497PoddvD1f3XlRJ8_P6"/>
+</div>
+<div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-delivered-mint ring-2 ring-surface-white flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[10px]" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-md text-headline-md text-text-primary">Manoj Pal</h3>
+<span class="font-label-sm text-label-sm text-cow-amber bg-cow-amber-tint px-1.5 py-0.2 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.95
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">ID: DLV-2901 • +91 99581 20491</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[13px]">task_alt</span>
+          Delivered 100%
+        </span>
+</div>
+<!-- Specs Tile -->
+<div class="grid grid-cols-3 gap-2 bg-canvas-bg rounded-lg p-2.5 mb-3">
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Route</span>
+<span class="font-label-md text-label-md text-text-primary truncate block">Route #7 Vaibhav</span>
+</div>
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Dispatched</span>
+<span class="font-label-md text-label-md text-text-primary">110L Complete</span>
+</div>
+<div>
+<span class="block text-[11px] font-label-sm text-text-muted uppercase tracking-wider">Cash Khata</span>
+<span class="font-label-md text-label-md text-delivered-mint">₹4,250 Deposited</span>
+</div>
+</div>
+<!-- Progress Line -->
+<div class="mb-3">
+<div class="flex items-center justify-between text-[11px] font-label-sm mb-1 text-text-secondary">
+<span>All 28 Drops Cleared at 05:38 AM</span>
+<span class="text-delivered-mint font-bold">Finished</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-delivered-mint"></div>
+</div>
+<!-- Action Footer -->
+<div class="flex items-center justify-between gap-space-xs pt-1">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-low text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+            Van #UP-14-BT
+          </span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm">
+            Gir Cow A2
+          </span>
+</div>
+<div class="flex items-center gap-2">
+<a aria-label="Call Manoj Pal" class="w-9 h-9 rounded-full bg-canvas-bg hover:bg-surface-container-low text-text-secondary hover:text-text-primary flex items-center justify-center active:scale-95 transition-transform" href="tel:+919958120491">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+<button class="h-9 px-3 rounded-lg bg-surface-container-low text-text-primary font-label-sm text-label-sm flex items-center gap-1 hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[16px]">receipt</span>
+<span>खाता रसीद</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Route Dispatch Health Sticky Banner / Bento Micro Metric -->
+<div class="px-margin pt-space-xs pb-space-lg">
+<div class="bg-surface-dark rounded-xl p-space-md text-text-inverse flex items-center justify-between shadow-[0_16px_40px_rgba(0,0,0,0.20)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 shadow-[0_4px_12px_rgba(255,92,0,0.4)]">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg leading-tight">Hub Morning Dispatch: 94.2%</p>
+<p class="font-body-sm text-body-sm text-text-muted">712 of 756 Liters safely delivered</p>
+</div>
+</div>
+<button class="h-9 px-3 rounded-full bg-surface-dark-elevated text-surface-white font-label-sm text-label-sm flex items-center gap-1 hover:bg-border-dark transition-colors" type="button">
+<span>लाइव मैप</span>
+<span class="material-symbols-outlined text-[16px]">map</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function toggleAddForm() {
+    const container = document.getElementById('add-seller-container');
+    const btn = document.getElementById('toggle-add-btn');
+    if (!container) return;
+    
+    if (container.classList.contains('hidden')) {
+      container.classList.remove('hidden');
+      if (btn) {
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('bg-surface-dark', 'text-text-inverse');
+      }
+    } else {
+      container.classList.add('hidden');
+      if (btn) {
+        btn.classList.remove('bg-primary-container', 'text-on-primary');
+        btn.classList.add('bg-surface-dark', 'text-text-inverse');
+      }
+    }
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none flex justify-center px-margin-mobile mb-3" data-active-classes="text-surface-white font-bold"><div class="pointer-events-auto w-full max-w-md h-[68px] bg-surface-dark rounded-full shadow-[0_16px_40px_rgba(0,0,0,0.28)] flex items-center justify-between px-space-md relative"><a aria-current="page" class="flex-1 h-full flex flex-col items-center justify-center gap-0.5 transition-colors text-surface-white font-bold" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">space_dashboard</span><span class="font-label-sm text-label-sm">Dashboard</span></a><a class="flex-1 h-full flex flex-col items-center justify-center gap-0.5 text-text-muted hover:text-surface-white transition-colors" data-path="routes" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span class="font-label-sm text-label-sm">Routes</span></a><div class="flex-shrink-0 px-1 -mt-5"><a aria-label="Create dispatch entry" class="w-[52px] h-[52px] rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_8px_20px_rgba(255,92,0,0.35)] active:scale-95 transition-transform" data-path="new-dispatch" href="#"><span class="material-symbols-outlined text-[28px]">add</span></a></div><a class="flex-1 h-full flex flex-col items-center justify-center gap-0.5 text-text-muted hover:text-surface-white transition-colors" data-path="ledger" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm">Ledger</span></a><a class="flex-1 h-full flex flex-col items-center justify-center gap-0.5 text-text-muted hover:text-surface-white transition-colors" data-path="admin-profile" href="#"><span class="material-symbols-outlined text-[22px]">manage_accounts</span><span class="font-label-sm text-label-sm">Admin</span></a></div></nav></body></html>

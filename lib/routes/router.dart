@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../features/auth/splash_screen.dart';
+import '../features/auth/onboarding_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/admin/admin_shell.dart';
@@ -48,11 +50,31 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
+    redirect: (context, state) {
+      const publicRoutes = {'/', '/onboarding', '/login', '/signup'};
+      if (publicRoutes.contains(state.uri.path)) {
+        return null;
+      }
+      try {
+        if (Supabase.instance.client.auth.currentUser == null) {
+          return '/login';
+        }
+      } catch (_) {
+        // Supabase not initialized (e.g., widget tests)
+      }
+      return null;
+    },
     routes: [
       // Splash
       GoRoute(
         path: '/',
         builder: (context, state) => const SplashScreen(),
+      ),
+      // Onboarding
+      GoRoute(
+        path: '/onboarding',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const OnboardingScreen(),
       ),
       // Auth
       GoRoute(
@@ -72,6 +94,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/admin',
             builder: (context, state) => const AdminDashboardScreen(),
+          ),
+          GoRoute(
+            path: '/admin/routes',
+            builder: (context, state) => const RouteManagementScreen(),
           ),
           GoRoute(
             path: '/admin/sellers',
@@ -103,7 +129,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/admin/add-customer',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const AddCustomerScreen(),
+        builder: (context, state) => AddCustomerScreen(
+          initialRouteId: state.uri.queryParameters['routeId'],
+        ),
       ),
       GoRoute(
         path: '/admin/edit-customer',
@@ -135,11 +163,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/admin/customers',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const CustomerManagementScreen(),
-      ),
-      GoRoute(
-        path: '/admin/routes',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const RouteManagementScreen(),
       ),
       GoRoute(
         path: '/admin/route-delivery',
@@ -187,6 +210,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           ratePerLiter: double.tryParse(
                   state.uri.queryParameters['rate'] ?? '0') ??
               0,
+          sellerId: state.uri.queryParameters['sellerId'],
+          initialLiters: int.tryParse(
+              state.uri.queryParameters['liters'] ?? ''),
+          initialMl: int.tryParse(
+              state.uri.queryParameters['ml'] ?? ''),
+          initialShift: state.uri.queryParameters['shift'],
         ),
       ),
 
@@ -243,7 +272,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/calendar',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const MonthlyCalendarScreen(),
+        builder: (context, state) => MonthlyCalendarScreen(
+          customerId: state.uri.queryParameters['customerId'],
+        ),
       ),
       GoRoute(
         path: '/payment/fake',

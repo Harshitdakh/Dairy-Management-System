@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>MilkHub - Fresh Morning Onboarding</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5416',
+              coral: '#FF6B35',
+              dark: '#121417',
+              muted: '#68737D',
+              lightBlue: '#E8F3FF',
+              accentBlue: '#2563EB',
+              cream: '#FFF9F5'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2.5rem',
+            '5xl': '3rem',
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -4px rgba(18, 20, 23, 0.08), 0 4px 12px -2px rgba(18, 20, 23, 0.04)',
+            'floating': '0 16px 36px -6px rgba(255, 84, 22, 0.28)',
+            'icon-badge': '0 10px 25px -3px rgba(0, 0, 0, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.1)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- Style: Layout and Global Micro-styles -->
+<style data-purpose="layout">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    
+    /* Device frame mock helper for standalone view */
+    .iphone-screen {
+      width: 100%;
+      max-width: 412px;
+      min-height: 844px;
+      height: 100vh;
+      max-height: 890px;
+    }
+    
+    /* Arched boundary curve mimicking the reference photo */
+    .curved-dome {
+      border-top-left-radius: 50% 36px;
+      border-top-right-radius: 50% 36px;
+    }
+  </style>
+<!-- Style: Animations & Micro-Interactions -->
+<style data-purpose="interactions">
+    .btn-press:active {
+      transform: scale(0.92);
+    }
+    .badge-float {
+      animation: gentleFloat 4s ease-in-out infinite alternate;
+    }
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-4px); }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-0 sm:p-4 overflow-hidden antialiased">
+<!-- BEGIN: PhoneContainer -->
+<!-- Outer container styled as an iPhone 14/15 Pro viewport frame -->
+<div class="iphone-screen relative bg-[#FF5416] flex flex-col justify-between overflow-hidden shadow-2xl sm:rounded-[48px] border-0 sm:border-[8px] sm:border-slate-800" data-purpose="mobile-viewport">
+<!-- BEGIN: TopBarAndDynamicIsland -->
+<header class="relative z-30 pt-3 px-7 flex items-center justify-between text-white text-xs font-semibold select-none">
+<!-- Time -->
+<span class="tracking-tight text-sm font-bold">9:41</span>
+<!-- Dynamic Island pill cutout -->
+<div class="absolute left-1/2 -translate-x-1/2 top-2.5 w-28 h-[26px] bg-black rounded-full flex items-center justify-between px-3 shadow-inner" data-purpose="dynamic-island">
+<div class="w-2.5 h-2.5 rounded-full bg-[#10141e]/80 border border-white/10"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-500/20 flex items-center justify-center">
+<div class="w-1 h-1 rounded-full bg-emerald-400"></div>
+</div>
+</div>
+<!-- Right status icons: Cellular, WiFi, Battery -->
+<div class="flex items-center space-x-1.5 opacity-90">
+<!-- Cellular Signal -->
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<rect height="6" rx="1" width="3" x="2" y="16"></rect>
+<rect height="10" rx="1" width="3" x="7" y="12"></rect>
+<rect height="14" rx="1" width="3" x="12" y="8"></rect>
+<rect height="18" rx="1" width="3" x="17" y="4"></rect>
+</svg>
+<!-- WiFi -->
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.32c3.84 0 7.33 1.54 9.87 4.04L12 18.25 2.13 11.36C4.67 8.86 8.16 7.32 12 7.32z"></path>
+</svg>
+<!-- Battery with outline and fill -->
+<div class="w-5 h-2.5 border border-white rounded-[3px] p-0.5 flex items-center">
+<div class="h-full w-full bg-white rounded-[1.5px]"></div>
+</div>
+</div>
+</header>
+<!-- END: TopBarAndDynamicIsland -->
+<!-- BEGIN: UpperIllustrationCard -->
+<!-- Top ~55% region in energetic tangerine orange featuring illustrated dairy delivery artwork -->
+<section class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-2 pb-8" data-purpose="hero-illustration-section"><div class="w-full flex justify-end items-center px-2 mb-2 relative z-20" data-purpose="language-selector"><button type="button" aria-label="Switch language between English and Hindi" class="btn-press inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 active:scale-95 backdrop-blur-md border border-white/30 rounded-full px-2.5 py-1 text-white shadow-sm transition-all cursor-pointer select-none"><svg class="w-3.5 h-3.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><div class="flex items-center space-x-1 text-[11px] font-bold"><span class="bg-white text-stone-800 px-1.5 py-0.5 rounded-full shadow-sm leading-none">EN</span><span class="opacity-40 text-[9px]">/</span><span class="text-white/90 hover:text-white px-1 leading-none font-medium text-xs">हि</span></div></button></div>
+<!-- Decorative background stars and sparkle doodles -->
+<div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+<!-- Floating dairy star top-left -->
+<svg class="absolute top-12 left-8 w-6 h-6 text-white/30" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path>
+</svg>
+<!-- Floating sparkle top-right -->
+<svg class="absolute top-8 right-10 w-7 h-7 text-white/35" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10L12 0Z"></path>
+</svg>
+<!-- Stippled dot cluster bottom-left -->
+<div class="absolute bottom-16 left-6 grid grid-cols-3 gap-1 opacity-25">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+</div>
+<!-- Framed Editorial Artwork Card (matches the framed visual card in IMAGE_3) -->
+<div class="relative w-full max-w-[286px] aspect-square rounded-[32px] p-2.5 bg-white/20 backdrop-blur-md shadow-2xl border border-white/30 transition-transform duration-300 hover:scale-[1.02]" data-purpose="framed-artwork">
+<!-- Inner Card Frame -->
+<div class="w-full h-full rounded-[24px] bg-[#FFF8F3] overflow-hidden relative flex items-center justify-center border-2 border-white/80 shadow-inner">
+<!-- Vector Art: Sunrise Farm & Delivery Morning -->
+<svg class="w-full h-full" fill="none" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="skyGrad" x1="130" x2="130" y1="0" y2="260">
+<stop stop-color="#FFEADF"></stop>
+<stop offset="0.6" stop-color="#FFF5EE"></stop>
+<stop offset="1" stop-color="#E2F1FF"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="sunGrad" x1="130" x2="130" y1="65" y2="145">
+<stop stop-color="#FFB300"></stop>
+<stop offset="1" stop-color="#FF5416"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="milkWhiteGrad" x1="130" x2="130" y1="120" y2="220">
+<stop stop-color="#FFFFFF"></stop>
+<stop offset="1" stop-color="#F0F7FF"></stop>
+</linearGradient>
+</defs>
+<!-- Sky Background -->
+<rect fill="url(#skyGrad)" height="260" width="260"></rect>
+<!-- Morning Sun -->
+<circle cx="130" cy="98" fill="url(#sunGrad)" opacity="0.9" r="46"></circle>
+<!-- Soft Hill Contours -->
+<path d="M-20 220 C40 180, 90 200, 150 185 C200 172, 240 190, 280 178 L280 260 L-20 260 Z" fill="#60A5FA" opacity="0.18"></path>
+<path d="M-10 215 C60 195, 120 205, 180 190 C220 180, 250 198, 280 192 L280 260 L-10 260 Z" fill="#3B82F6" opacity="0.25"></path>
+<!-- Botanical Flourishes (Matching the leafy flourishes around the card in IMAGE_3) -->
+<!-- Left Flourish -->
+<path d="M42 90 C32 108 30 135 48 152 M36 104 C25 106 20 114 26 122 M41 122 C30 126 28 138 35 144" stroke="#FF5416" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Right Flourish -->
+<path d="M218 90 C228 108 230 135 212 152 M224 104 C235 106 240 114 234 122 M219 122 C230 126 232 138 225 144" stroke="#FF5416" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Stylized Happy Farm Delivery Character & Glass Milk Bottles -->
+<!-- Character Cap / Head -->
+<circle cx="130" cy="112" fill="#FFC9A5" r="18" stroke="#121417" stroke-width="2"></circle>
+<!-- Hair / Cap -->
+<path d="M112 110 C114 96 146 96 148 110 C143 103 133 104 130 106 C124 104 116 105 112 110 Z" fill="#121417"></path>
+<path d="M112 105 L150 102" stroke="#FF5416" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Eyes & Smiling Face -->
+<circle cx="125" cy="113" fill="#121417" r="1.8"></circle>
+<circle cx="135" cy="113" fill="#121417" r="1.8"></circle>
+<path d="M127 120 C129 123 132 123 134 120" stroke="#121417" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Cheerful Coral Delivery Vest -->
+<path d="M110 130 C115 125 145 125 150 130 L158 178 C158 184 102 184 102 178 Z" fill="#FF5416" stroke="#121417" stroke-width="2"></path>
+<path d="M125 130 L125 178" stroke="#FFFFFF" stroke-dasharray="3 2" stroke-width="2"></path>
+<!-- Fresh Milk Bottle Centerstage -->
+<!-- Milk Bottle Body (White Glass with Fresh Milk) -->
+<rect fill="url(#milkWhiteGrad)" height="58" rx="8" stroke="#121417" stroke-width="2" width="32" x="114" y="146"></rect>
+<!-- Milk Level Wave -->
+<path d="M115 166 C122 163 126 168 133 165 C139 162 142 166 145 164 L145 198 C145 201 143 203 140 203 L120 203 C117 203 115 201 115 198 Z" fill="#4FACFE" fill-opacity="0.18"></path>
+<!-- Bottle Neck & Cap -->
+<path d="M122 146 L122 138 C122 136 124 134 126 134 L134 134 C136 134 138 136 138 138 L138 146 Z" fill="#FFFFFF" stroke="#121417" stroke-width="2"></path>
+<rect fill="#FF5416" height="4.5" rx="2" stroke="#121417" stroke-width="1.5" width="20" x="120" y="132"></rect>
+<!-- Milk Splash Crown Drops -->
+<circle cx="106" cy="144" fill="#FFFFFF" r="3.5" stroke="#121417" stroke-width="1.2"></circle>
+<circle cx="154" cy="142" fill="#FFFFFF" r="3" stroke="#121417" stroke-width="1.2"></circle>
+<circle cx="130" cy="126" fill="#FFFFFF" r="2.2"></circle>
+<!-- Hands holding delivery tray/crate -->
+<circle cx="105" cy="166" fill="#FFC9A5" r="6" stroke="#121417" stroke-width="1.8"></circle>
+<circle cx="155" cy="166" fill="#FFC9A5" r="6" stroke="#121417" stroke-width="1.8"></circle>
+<!-- Farm morning delivery crate / banner -->
+<rect fill="#FFE5D4" height="15" rx="4" stroke="#121417" stroke-width="1.8" width="72" x="94" y="172"></rect>
+<line stroke="#FF5416" stroke-dasharray="3 3" stroke-width="1.8" x1="102" x2="158" y1="179.5" y2="179.5"></line>
+</svg>
+<!-- Floating badge: 100% Farm Fresh tag in corner -->
+<div class="absolute bottom-2.5 right-2.5 bg-white/95 px-2.5 py-0.5 rounded-full border border-orange-200 shadow-sm flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-[9px] font-extrabold uppercase tracking-wider text-stone-800">100% Pure</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: UpperIllustrationCard -->
+<!-- BEGIN: LowerCurvedContentCard -->
+<!-- Bottom ~45% white domed area with overlapping badge and onboarding copy -->
+<main class="relative z-20 bg-white curved-dome px-6 pt-11 pb-7 flex flex-col items-center text-center shadow-2xl" data-purpose="onboarding-content-card">
+<!-- BEGIN: OverlappingFloatingBadge -->
+<!-- Floating squircle badge positioned precisely at the dome's top apex -->
+<div class="badge-float absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-brand-dark rounded-2xl p-1 shadow-icon-badge flex items-center justify-center border-[3.5px] border-white transition-transform active:rotate-6" data-purpose="brand-center-badge">
+<!-- MilkHub Bottle + Four-Point Sparkle Icon (Representing https://lh3.googleusercontent.com/aida-public/AB6AXuBByqBGXAXkjx2Sld1vWSNOuxWU45MQ6QHiu0ggqAQk0rVfDouSySbXBWlH067Dll8PQ162QyynuAq79kD5zH87ARS9Y-vSHU0WZQ86Svqc__lXJFwTxHzJLv9-DGEsEEif-aI2PA0cu-xn6UkPVyBqbApuADr-P8_kroN0XZubAGWAklqqbdCrZwmY4fnitcLWLRKbXP6nSgujoNKpK-hGdqu1-WQxsr1n3JwZskbbibEFRz6nZIYHzg) -->
+<div class="relative w-full h-full flex items-center justify-center">
+<svg class="w-8 h-8 text-white drop-shadow" fill="none" viewBox="0 0 24 24">
+<!-- Central Four-Point Star Mark matching the reference badge -->
+<path d="M12 2C12.5 6.8 15.2 9.5 20 10C15.2 10.5 12.5 13.2 12 18C11.5 13.2 8.8 10.5 4 10C8.8 9.5 11.5 6.8 12 2Z" fill="white"></path>
+<!-- Tiny Milk Drop Dot -->
+<circle cx="18" cy="5" fill="#FF5416" r="1.5"></circle>
+</svg>
+</div>
+</div>
+<!-- END: OverlappingFloatingBadge -->
+<!-- Step Indicator Micro Pill -->
+<div class="mt-1 mb-3" data-purpose="step-pill">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-brand-lightBlue text-brand-accentBlue border border-blue-100">
+          Step 01
+        </span>
+</div>
+<!-- Headline (Dual / English bold modern typography) -->
+<h1 class="text-[25px] leading-[1.2] font-extrabold text-brand-dark tracking-tight max-w-[280px]" data-purpose="headline">
+        Your Fresh Morning<br>Begins Here
+      </h1>
+<!-- Subtitle Description -->
+<p class="mt-2.5 text-xs text-brand-muted leading-relaxed font-medium max-w-[260px]" data-purpose="description">
+        100% pure, farm-sourced pasteurized milk delivered straight to your door by 6:30 AM every day.
+      </p>
+<!-- BEGIN: ActionButtonAndIndicators -->
+<div class="w-full mt-7 mb-2 flex flex-col items-center justify-center" data-purpose="action-group">
+<!-- Circular Blue Arrow CTA Button matching IMAGE_3 -->
+<button aria-label="Continue to next onboarding step" class="btn-press w-[52px] h-[52px] rounded-full bg-[#2B7FF7] hover:bg-blue-600 active:bg-blue-700 text-white flex items-center justify-center shadow-lg shadow-blue-500/35 transition-all duration-200 outline-none focus:ring-4 focus:ring-blue-200 cursor-pointer" type="button">
+<!-- Forward Arrow Icon -->
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Pager Dots (Active elongated pill + 2 soft gray dots) -->
+<div class="flex items-center space-x-1.5 mt-5" data-purpose="pagination-dots">
+<!-- Active bar -->
+<span class="w-5 h-1 bg-brand-dark rounded-full transition-all"></span>
+<!-- Inactive dot 1 -->
+<span class="w-1.5 h-1 bg-stone-300 rounded-full"></span>
+<!-- Inactive dot 2 -->
+<span class="w-1.5 h-1 bg-stone-300 rounded-full"></span>
+</div>
+</div>
+<!-- END: ActionButtonAndIndicators -->
+<!-- iOS Home Indicator bar -->
+<div class="w-32 h-1 bg-stone-300/80 rounded-full mt-4"></div>
+</main>
+<!-- END: LowerCurvedContentCard -->
+</div>
+<!-- END: PhoneContainer -->
+
+
+</body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MilkHub - Customer Vacation Pause Request Modal</title>
+<!-- Google Fonts: Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Work Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#FF5C00',
+              'orange-dark': '#E04F00',
+              'orange-soft': '#FFF7F2',
+              'orange-tint': '#FFF0E6',
+              amber: '#D97706',
+              'amber-light': '#FEF3C7',
+              mint: '#10B981',
+              'mint-light': '#ECFDF5',
+              dark: '#1E293B',
+              gray: '#64748B',
+            }
+          },
+          boxShadow: {
+            'modal': '0 -10px 40px -15px rgba(0, 0, 0, 0.3)',
+            'btn': '0 8px 20px -4px rgba(255, 92, 0, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scrollbars">
+    /* Hide scrollbar for clean app experience */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="interactive-states">
+    .tap-active:active {
+      transform: scale(0.98);
+      transition: transform 0.1s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-6 font-sans antialiased text-slate-800 selection:bg-orange-100 selection:text-brand-orange">
+<!-- BEGIN: MobileDeviceFrame -->
+<div class="relative w-full max-w-[412px] h-[915px] max-h-screen bg-slate-950 sm:rounded-[52px] shadow-2xl overflow-hidden border-[6px] border-slate-800 flex flex-col justify-between" data-purpose="device-frame">
+<!-- BEGIN: iOSStatusBar -->
+<div class="absolute top-0 left-0 right-0 z-30 flex justify-between items-center px-7 pt-3 pb-2 text-white" data-purpose="ios-status-bar">
+<!-- Time -->
+<span class="text-[14px] font-semibold tracking-tight">9:41</span>
+<!-- Dynamic Island Mock -->
+<div class="h-6 w-28 bg-black rounded-full absolute left-1/2 -translate-x-1/2 top-2.5 flex items-center justify-end px-2.5 space-x-1">
+<div class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-800"></div>
+</div>
+<!-- Status Icons (Cellular, Wifi, Battery) -->
+<div class="flex items-center space-x-1.5 text-white">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9zm0 2c3.87 0 7 3.13 7 7 0 1.55-.51 2.99-1.38 4.16L12 19.61l-5.62-3.45C5.51 14.99 5 13.55 5 12c0-3.87 3.13-7 7-7z"></path>
+</svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.18c3.83 0 7.33 1.48 10 3.91L12 19.23 2 11.09c2.67-2.43 6.17-3.91 10-3.91z"></path>
+</svg>
+<div class="w-5 h-2.5 border border-white rounded-[3px] p-0.5 flex items-center">
+<div class="h-full w-full bg-white rounded-[1px]"></div>
+</div>
+</div>
+</div>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: BackgroundScreenContext (Blurred MilkHub Home Dashboard) -->
+<div class="relative w-full h-full overflow-hidden filter blur-[4px] opacity-40 select-none pointer-events-none scale-[0.98] bg-[#F8FAFC]" data-purpose="background-screen-dashboard">
+<!-- Header Replica -->
+<div class="pt-14 px-5 pb-3 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-xs">MH</div>
+<div>
+<div class="flex items-center space-x-1">
+<span class="font-extrabold text-base tracking-tight">MILKHUB</span>
+<span class="text-[10px] bg-brand-orange text-white font-bold px-1.5 py-0.5 rounded">FRESH</span>
+</div>
+<p class="text-xs text-slate-500">📍 Green Acres, Flat 302</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
+          🔔
+        </div>
+</div>
+<!-- Greeting Replica -->
+<div class="px-5 pt-2 pb-3">
+<h1 class="text-xl font-bold text-slate-800">Good Morning, Rahul 👋</h1>
+<p class="text-xs text-slate-500">Friday, 24 Oct 2026 • Route 4</p>
+</div>
+<!-- Today's Drop Card Replica -->
+<div class="mx-5 bg-white rounded-3xl p-4 border border-emerald-100 shadow-sm space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-[11px] font-semibold bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full border border-emerald-200">✓ Delivered at 06:25 AM</span>
+<span class="text-[10px] tracking-wider uppercase text-slate-400 font-semibold">Morning Drop</span>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold text-slate-900">1.5 L Pure Cow Milk</h3>
+<p class="text-xs text-slate-500">Farm Fresh A2 Desi Cow Milk</p>
+</div>
+<div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl">🥛</div>
+</div>
+</div>
+<!-- Quick Services Grid Replica -->
+<div class="grid grid-cols-2 gap-3 mx-5 mt-4">
+<div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+<div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-500 text-sm">⏸</div>
+<div class="font-bold text-sm mt-2">Pause Milk</div>
+<div class="text-[11px] text-red-500 font-medium">दूध बंद (Vacation)</div>
+</div>
+<div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+<div class="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 text-sm">+</div>
+<div class="font-bold text-sm mt-2">Extra Milk</div>
+<div class="text-[11px] text-slate-400">+0.5L or +1.0L today</div>
+</div>
+</div>
+</div>
+<!-- END: BackgroundScreenContext -->
+<!-- BEGIN: BackdropDimOverlay -->
+<div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-30 transition-opacity" data-purpose="modal-overlay"></div>
+<!-- END: BackdropDimOverlay -->
+<!-- BEGIN: VacationPauseBottomSheetModal -->
+<section class="absolute bottom-0 left-0 right-0 z-40 bg-white rounded-t-[36px] shadow-modal flex flex-col max-h-[88%] border-t border-slate-100 overflow-hidden animate-in slide-in-from-bottom duration-300" data-purpose="vacation-pause-bottom-sheet">
+<!-- Top Curved Drag Handle -->
+<div class="w-full flex justify-center pt-3 pb-1 cursor-grab">
+<div class="w-12 h-1.5 bg-slate-300 rounded-full"></div>
+</div>
+<!-- Modal Header -->
+<header class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center space-x-3">
+<!-- Vacation Icon Box -->
+<div class="w-11 h-11 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-brand-orange shadow-sm">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<h2 class="text-lg font-bold text-slate-900 tracking-tight">Pause Milk Delivery</h2>
+</div>
+<span class="text-xs font-semibold text-brand-orange bg-orange-50 px-2 py-0.5 rounded-full inline-block mt-0.5">दूध बंद करें</span>
+</div>
+</div>
+<!-- Subtle Close Button -->
+<button aria-label="Close Modal" class="tap-active w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</header>
+<!-- Scrollable Modal Content Container -->
+<div class="overflow-y-auto px-5 py-4 space-y-4 no-scrollbar flex-1 pb-24" data-purpose="sheet-content-scroller">
+<!-- BEGIN: ActiveSubscriptionSummaryCard -->
+<div class="bg-[#FFF8F5] border border-orange-100 rounded-2xl p-3.5 space-y-2.5" data-purpose="subscription-summary-card">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Active Daily Subscription</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">
+              COW MILK
+            </span>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<div class="text-[15px] font-bold text-slate-900">1.5L Farm Fresh Cow Milk Daily</div>
+<p class="text-xs text-slate-500 mt-0.5 flex items-center">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                Morning Shift (06:00 - 07:00 AM) • Flat 302, Green Acres
+              </p>
+</div>
+</div>
+<!-- Milkman Micro Card -->
+<div class="pt-2 border-t border-orange-100/70 flex items-center justify-between text-xs">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-amber-500 text-white font-bold text-[10px] flex items-center justify-center">
+                RK
+              </div>
+<span class="text-slate-700 font-medium">Assigned Milkman: <strong class="text-slate-900 font-semibold">Ramesh Kumar</strong></span>
+</div>
+<span class="text-slate-400 text-[11px]">Route #4</span>
+</div>
+</div>
+<!-- END: ActiveSubscriptionSummaryCard -->
+<!-- BEGIN: DateRangePickerSection -->
+<div class="space-y-2.5" data-purpose="date-range-selector">
+<div class="flex items-center justify-between">
+<label class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+              Select Pause Dates
+            </label>
+<span class="text-[11px] text-slate-400 font-medium">Tap dates to alter</span>
+</div>
+<!-- Dual Date Cards -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- FROM Date Card -->
+<button class="tap-active text-left p-3 rounded-2xl bg-white border-2 border-brand-orange/40 hover:border-brand-orange shadow-sm focus:outline-none transition-all" type="button">
+<span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block">FROM DATE</span>
+<span class="text-base font-bold text-slate-900 block mt-0.5">24 Oct 2026</span>
+<span class="text-[11px] font-medium text-slate-500 flex items-center mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-orange mr-1"></span>
+                Saturday (Morning)
+              </span>
+</button>
+<!-- TO Date Card -->
+<button class="tap-active text-left p-3 rounded-2xl bg-white border-2 border-brand-orange/40 hover:border-brand-orange shadow-sm focus:outline-none transition-all" type="button">
+<span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block">TO DATE</span>
+<span class="text-base font-bold text-slate-900 block mt-0.5">28 Oct 2026</span>
+<span class="text-[11px] font-medium text-slate-500 flex items-center mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1"></span>
+                Wed (Resume 29th)
+              </span>
+</button>
+</div>
+<!-- Total Calculation Pill -->
+<div class="bg-gradient-to-r from-amber-50 via-emerald-50 to-amber-50 border border-emerald-200/70 rounded-xl p-2.5 text-center shadow-xs">
+<p class="text-xs font-semibold text-slate-800">
+              📅 Total Paused: <span class="font-bold text-brand-orange">5 Days</span>
+<span class="text-slate-400 mx-1">•</span>
+<span class="text-emerald-700 font-bold">7.5 Liters Saved</span>
+<span class="text-slate-400 mx-1">•</span>
+<span class="text-emerald-700 font-bold">₹487.50 credited</span>
+</p>
+</div>
+</div>
+<!-- END: DateRangePickerSection -->
+<!-- BEGIN: ReasonSelectionChips -->
+<div class="space-y-2" data-purpose="pause-reason-selection">
+<label class="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+            Reason for Pause <span class="text-slate-400 font-normal lowercase">(notifies Ramesh)</span>
+</label>
+<div class="flex flex-wrap gap-2 pt-0.5">
+<!-- Active Option -->
+<button class="tap-active flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-orange-50 border-2 border-brand-orange text-brand-orange shadow-sm" type="button">
+<span class="mr-1.5">🏖️</span> Going on Vacation / Out of Town
+            </button>
+<!-- Standard Options -->
+<button class="tap-active flex items-center px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors" type="button">
+<span class="mr-1.5">🎉</span> Festival / Family Function
+            </button>
+<button class="tap-active flex items-center px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors" type="button">
+<span class="mr-1.5">🥛</span> Excess Milk Stock at Home
+            </button>
+<button class="tap-active flex items-center px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors" type="button">
+<span class="mr-1.5">✈️</span> Emergency Travel
+            </button>
+<button class="tap-active flex items-center px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors" type="button">
+<span class="mr-1.5">📝</span> Other Reason
+            </button>
+</div>
+</div>
+<!-- END: ReasonSelectionChips -->
+<!-- BEGIN: RecentPendingStatusMiniCard -->
+<div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3" data-purpose="recent-pause-history">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="font-bold text-slate-700 uppercase tracking-tight text-[11px]">Recent Request History</span>
+<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center">
+              APPROVED ✓
+            </span>
+</div>
+<div class="flex items-center justify-between">
+<div class="text-xs font-semibold text-slate-800">
+              Diwali Holidays (26 - 28 Oct)
+            </div>
+<span class="text-[11px] text-slate-400 font-medium">3 Days</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center">
+<svg class="w-3 h-3 text-emerald-600 mr-1" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+            Acknowledged by Ramesh Kumar at 07:15 PM
+          </div>
+</div>
+<!-- END: RecentPendingStatusMiniCard -->
+<!-- BEGIN: DepotCutOffNotice -->
+<div class="bg-[#FEF3C7]/60 border border-[#F59E0B]/30 rounded-2xl p-3 flex gap-2.5 items-start" data-purpose="cutoff-notice">
+<div class="text-base leading-none pt-0.5">⚠️</div>
+<div class="text-[11px] leading-relaxed text-slate-700">
+<strong class="font-semibold text-amber-900 block mb-0.5">Depot Cut-off Policy</strong>
+            Please submit pause requests at least <span class="font-bold text-slate-900">12 hours before morning shift (05:00 AM dispatch)</span> so dairy collection centers can adjust daily cattle procurement.
+          </div>
+</div>
+<!-- END: DepotCutOffNotice -->
+</div>
+<!-- BEGIN: StickyActionFooter -->
+<footer class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md px-5 pt-3 pb-6 border-t border-slate-100 flex flex-col items-center space-y-2" data-purpose="modal-actions">
+<!-- Main CTA Button -->
+<button class="tap-active w-full h-13 py-3.5 px-6 rounded-2xl bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-sm shadow-btn flex items-center justify-center space-x-2 transition-all" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+</svg>
+<span class="tracking-wide">Submit Pause Request (दूध बंद)</span>
+</button>
+<!-- Secondary Cancel Action -->
+<button class="tap-active text-xs font-semibold text-slate-500 hover:text-slate-800 py-1 transition-colors" type="button">
+          Keep Delivery Active • Cancel
+        </button>
+<!-- Native iOS Home Indicator Bar -->
+<div class="w-36 h-1 bg-slate-900/30 rounded-full mt-2"></div>
+</footer>
+<!-- END: StickyActionFooter -->
+</section>
+<!-- END: VacationPauseBottomSheetModal -->
+</div>
+<!-- END: MobileDeviceFrame -->
+</body></html>

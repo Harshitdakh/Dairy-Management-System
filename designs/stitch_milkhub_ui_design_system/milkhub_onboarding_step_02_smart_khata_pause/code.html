@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>MilkHub Onboarding - Step 02</title>
+<!-- Tailwind CSS v3 CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- BEGIN: Custom Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            milkhub: {
+              orange: '#FF5416',
+              coral: '#FF4500',
+              deepOrange: '#E8470E',
+              blue: '#2563EB',
+              accentBlue: '#3B82F6',
+              charcoal: '#111418',
+              surface: '#FFFFFF',
+              subtext: '#64748B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Work Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            'card-glow': '0 20px 40px -15px rgba(235, 75, 15, 0.35)',
+            'btn-glow': '0 10px 25px -4px rgba(37, 99, 235, 0.45)',
+            'badge-depth': '0 12px 24px -6px rgba(17, 20, 24, 0.38)'
+          }
+        }
+      }
+    };
+  </script>
+<!-- END: Custom Tailwind Configuration -->
+<!-- BEGIN: Structural Layout CSS -->
+<style data-purpose="layout-styles">
+    /* Convex curve for the lower card matching reference architecture */
+    .convex-bottom-sheet {
+      border-top-left-radius: 52% 28px;
+      border-top-right-radius: 52% 28px;
+    }
+    
+    /* Device frame constraints for crisp iOS preview */
+    .mobile-frame {
+      max-width: 414px;
+      min-height: 870px;
+    }
+  </style>
+<!-- END: Structural Layout CSS -->
+<!-- BEGIN: Decorative Elements CSS -->
+<style data-purpose="decorative-styles">
+    .sparkle-cross {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      opacity: 0.38;
+    }
+    .sparkle-cross::before, .sparkle-cross::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 9999px;
+    }
+    .sparkle-cross::before {
+      top: 0; left: 6px; width: 2px; height: 14px;
+    }
+    .sparkle-cross::after {
+      top: 6px; left: 0; width: 14px; height: 2px;
+    }
+  </style>
+<!-- END: Decorative Elements CSS -->
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-0 sm:p-4 font-sans antialiased text-slate-800">
+<!-- BEGIN: Mobile Device Canvas -->
+<main class="mobile-frame w-full h-[100dvh] sm:h-[870px] bg-milkhub-orange relative overflow-hidden flex flex-col justify-between shadow-2xl sm:rounded-[48px] border-0 sm:border-[8px] sm:border-slate-800/10" data-purpose="app-screen-container">
+<!-- BEGIN: Top Graphic Ambience & Sparkles -->
+<div class="absolute inset-0 pointer-events-none select-none overflow-hidden" data-purpose="ambient-decorations">
+<!-- Floating ambient sparkles -->
+<div class="sparkle-cross top-20 left-7"></div>
+<div class="sparkle-cross top-14 right-28 scale-75 opacity-25"></div>
+<div class="sparkle-cross top-72 left-5 scale-90 opacity-30"></div>
+<div class="sparkle-cross top-60 right-6 scale-125 opacity-40"></div>
+<!-- Subtle dot matrix pattern left side -->
+<div class="absolute top-96 left-4 grid grid-cols-3 gap-1.5 opacity-25">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+</div>
+</div>
+<!-- END: Top Graphic Ambience & Sparkles -->
+<!-- BEGIN: Top Section With Header & Card -->
+<div class="relative z-10 flex flex-col w-full pt-2">
+<!-- BEGIN: iOS Status Bar Area -->
+<header class="w-full px-7 pt-2 flex justify-between items-center text-white" data-purpose="status-bar">
+<!-- Time -->
+<span class="text-[15px] font-semibold tracking-tight">9:41</span>
+<!-- Dynamic Island Placeholder -->
+<div aria-hidden="true" class="w-24 h-6 bg-black rounded-full mx-auto -mt-1 hidden sm:flex items-center justify-end px-2">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+</div>
+<!-- System Icons -->
+<div class="flex items-center space-x-2 text-sm">
+<!-- Cellular signal -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 16 12">
+<rect height="4" rx="0.5" width="2.5" x="0" y="8"></rect>
+<rect height="6" rx="0.5" width="2.5" x="4" y="6"></rect>
+<rect height="9" rx="0.5" width="2.5" x="8" y="3"></rect>
+<rect height="12" rx="0.5" width="2.5" x="12" y="0"></rect>
+</svg>
+<!-- Wifi -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 16 12">
+<path d="M8 2.5C11.5 2.5 14.5 4 16 6.3L8 14.5 0 6.3C1.5 4 4.5 2.5 8 2.5Z"></path>
+</svg>
+<!-- Battery -->
+<div class="w-6 h-3 border border-white/90 rounded-sm p-0.5 flex items-center">
+<div class="h-full w-4 bg-white rounded-2xs"></div>
+</div>
+</div>
+</header>
+<!-- END: iOS Status Bar Area -->
+<!-- BEGIN: Language Switcher Pill -->
+<div class="w-full flex justify-end px-7 mt-3" data-purpose="language-selector">
+<button class="flex items-center space-x-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/30 text-white shadow-sm transition hover:bg-white/30 focus:outline-none" type="button">
+<!-- Globe Icon -->
+<svg class="w-3.5 h-3.5 text-white/90" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+<!-- Active Lang EN / Inactive Lang HI -->
+<div class="flex items-center text-[11px] font-semibold tracking-wide">
+<span class="bg-white text-milkhub-orange px-1.5 py-0.5 rounded-full text-[10px] leading-none shadow-xs font-bold mr-1">EN</span>
+<span class="opacity-80">/</span>
+<span class="opacity-90 ml-1 font-medium">हि</span>
+</div>
+</button>
+</div>
+<!-- END: Language Switcher Pill -->
+<!-- BEGIN: Hero Vector Illustration Card -->
+<div class="px-7 mt-3" data-purpose="hero-illustration-wrapper">
+<div class="relative w-full aspect-[1/0.92] bg-gradient-to-b from-[#FFFDF9] to-[#FFF3E8] rounded-[34px] border-[5px] border-white/70 shadow-card-glow p-5 flex flex-col items-center justify-between overflow-hidden">
+<!-- Background glow halo inside illustration -->
+<div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-amber-200/50 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-orange-200/40 blur-xl pointer-events-none"></div>
+<!-- Top status pill inside illustration -->
+<div class="w-full flex items-center justify-between z-10">
+<!-- Calendar tag -->
+<span class="inline-flex items-center space-x-1 bg-white/90 border border-amber-100 px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-700 shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>DAILY DELIVERIES</span>
+</span>
+<!-- Vacation pause badge -->
+<span class="inline-flex items-center space-x-1 bg-milkhub-orange/10 border border-milkhub-orange/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-milkhub-orange">
+<span>दूध बंद • 1-TAP</span>
+</span>
+</div>
+<!-- Center Vector: Calendar Khata + Milk Bottle + Vacation Switch -->
+<div class="relative flex items-center justify-center my-auto w-full" data-purpose="vector-graphic">
+<!-- Graphic Background Ring -->
+<div class="w-36 h-36 rounded-full bg-gradient-to-tr from-amber-400 to-orange-400 opacity-90 absolute flex items-center justify-center shadow-inner">
+<div class="w-28 h-28 rounded-full bg-[#FFFBF5]/90"></div>
+</div>
+<!-- Stylized Khata Tablet & Bottle Assembly -->
+<div class="relative z-10 flex items-center space-x-3">
+<!-- Floating Calendar / Khata mini-card -->
+<div class="w-24 bg-white rounded-2xl p-2.5 shadow-lg border border-slate-100 flex flex-col space-y-1.5 -rotate-6 transform">
+<div class="flex items-center justify-between pb-1 border-b border-slate-100">
+<span class="text-[9px] font-bold text-slate-400">OCTOBER</span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+</div>
+<!-- 3 Mini calendar row check items -->
+<div class="flex items-center justify-between text-[8px] text-slate-600 font-semibold">
+<span>14 Mon</span>
+<span class="text-emerald-600">✓ 1.5L</span>
+</div>
+<div class="flex items-center justify-between text-[8px] text-slate-600 font-semibold">
+<span>15 Tue</span>
+<span class="text-emerald-600">✓ 1.5L</span>
+</div>
+<!-- Paused Day Demonstration -->
+<div class="flex items-center justify-between text-[8px] bg-red-50 text-red-600 px-1 py-0.5 rounded font-bold">
+<span>16 Wed</span>
+<span>PAUSED</span>
+</div>
+</div>
+<!-- Premium Milk Bottle Vector -->
+<div class="relative flex flex-col items-center rotate-3 transform">
+<!-- Bottle Top Cap -->
+<div class="w-8 h-3.5 bg-sky-100 rounded-t-md border-2 border-slate-800 border-b-0"></div>
+<!-- Bottle Neck -->
+<div class="w-6 h-3 bg-white border-x-2 border-slate-800"></div>
+<!-- Bottle Main Body -->
+<div class="w-16 h-28 bg-white border-2 border-slate-800 rounded-2xl relative overflow-hidden flex flex-col items-center justify-between py-2 shadow-md">
+<!-- Milk Wave Fill -->
+<div class="absolute bottom-0 inset-x-0 h-20 bg-sky-50 border-t border-sky-100 flex flex-col justify-end">
+<div class="w-full h-2 bg-blue-100/50 rounded-full mb-1"></div>
+</div>
+<!-- Quality Stamp -->
+<div class="relative z-10 w-9 h-9 rounded-full bg-amber-400/20 border border-amber-300 flex items-center justify-center flex-col">
+<span class="text-[7px] font-black text-amber-800 leading-none">A2</span>
+<span class="text-[6px] font-bold text-amber-700 leading-none">PURE</span>
+</div>
+<!-- Volume Bar -->
+<div class="relative z-10 w-10 h-1.5 bg-emerald-500 rounded-full"></div>
+</div>
+<!-- Green Checked Indicator Badge -->
+<div class="absolute -top-1 -right-2 bg-emerald-500 text-white rounded-full p-1 border-2 border-white shadow">
+<svg class="w-3 h-3 stroke-current" fill="none" stroke-width="3" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Vacation Mode Interactive Toggle Mockup Overlay -->
+<div class="absolute -bottom-3 bg-white/95 backdrop-blur-sm border border-orange-200/80 shadow-md rounded-full px-3 py-1 flex items-center space-x-2 z-20">
+<span class="text-[10px] font-bold text-slate-800 tracking-tight">Vacation Pause</span>
+<!-- Toggle switch on state -->
+<div class="w-7 h-4 bg-milkhub-orange rounded-full flex items-center justify-end px-0.5">
+<div class="w-3 h-3 bg-white rounded-full shadow-xs"></div>
+</div>
+</div>
+</div>
+<!-- Bottom card pill badge -->
+<div class="w-full flex justify-end z-10">
+<div class="bg-white/90 backdrop-blur-md rounded-full px-3 py-1 border border-slate-100 text-[10px] font-semibold text-slate-700 flex items-center space-x-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="tracking-wide">100% TRANSPARENT BILL</span>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Hero Vector Illustration Card -->
+</div>
+<!-- END: Top Section -->
+<!-- BEGIN: Convex Curved Bottom Sheet -->
+<div class="relative w-full bg-white convex-bottom-sheet pt-8 pb-7 px-7 flex flex-col items-center shadow-2xl" data-purpose="curved-content-sheet">
+<!-- BEGIN: Center Floating Squircle Badge -->
+<div class="absolute -top-7 left-1/2 transform -translate-x-1/2" data-purpose="floating-center-badge">
+<div class="w-14 h-14 bg-milkhub-charcoal rounded-[22px] shadow-badge-depth border-[3px] border-white flex items-center justify-center p-2.5">
+<!-- MilkHub 4-Point Sparkling Star Icon -->
+<svg class="w-full h-full text-white fill-current" viewbox="0 0 24 24">
+<path d="M12 0C12 7.5 13.5 10.5 24 12C13.5 13.5 12 16.5 12 24C12 16.5 10.5 13.5 0 12C10.5 10.5 12 7.5 12 0Z"></path>
+<!-- Optional subtle warm orange center dot accent from logo theme -->
+<circle class="fill-[#FF5416]" cx="16" cy="7" r="1.5"></circle>
+</svg>
+</div>
+</div>
+<!-- END: Center Floating Squircle Badge -->
+<!-- BEGIN: Step Pill Badge -->
+<div class="mt-2.5" data-purpose="step-indicator-badge">
+<span class="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-blue-50 text-blue-600 border border-blue-100">
+          STEP 02
+        </span>
+</div>
+<!-- END: Step Pill Badge -->
+<!-- BEGIN: Headline & Description -->
+<div class="text-center mt-3.5 flex flex-col items-center max-w-[320px]" data-purpose="text-block">
+<h1 class="text-[25px] sm:text-[27px] font-extrabold text-slate-900 tracking-tight leading-[1.2]">
+          Flexible Daily Khata &amp; 1-Tap Pause
+        </h1>
+<p class="mt-2.5 text-[13px] leading-relaxed text-slate-500 font-normal px-2">
+          Going out of town? Pause deliveries with a single tap before 10 PM. Track every morning drop and monthly bill seamlessly.
+        </p>
+</div>
+<!-- END: Headline & Description -->
+<!-- BEGIN: Action Navigation Button -->
+<div class="mt-5" data-purpose="action-button-container">
+<button aria-label="Proceed to Next Step" class="w-14 h-14 bg-milkhub-blue hover:bg-blue-700 active:scale-95 transition transform rounded-full flex items-center justify-center text-white shadow-btn-glow focus:outline-none focus:ring-4 focus:ring-blue-200" type="button">
+<!-- Right Arrow -->
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</button>
+</div>
+<!-- END: Action Navigation Button -->
+<!-- BEGIN: Carousel Pagination (Step 2 Active) -->
+<div aria-label="Carousel Pagination" class="flex items-center justify-center space-x-1.5 mt-5" data-purpose="carousel-dots">
+<!-- Step 1 Dot (Completed/Inactive) -->
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<!-- Step 2 Bar (Active) -->
+<span class="w-6 h-2 rounded-full bg-slate-900 transition-all duration-300"></span>
+<!-- Step 3 Dot (Next) -->
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+</div>
+<!-- END: Carousel Pagination -->
+<!-- BEGIN: iOS Home Bar Indicator -->
+<div class="mt-4 pt-1 w-full flex justify-center" data-purpose="ios-home-bar">
+<div class="w-32 h-1 bg-slate-300/80 rounded-full"></div>
+</div>
+<!-- END: iOS Home Bar Indicator -->
+</div>
+<!-- END: Convex Curved Bottom Sheet -->
+</main>
+<!-- END: Mobile Device Canvas -->
+</body></html>

@@ -7,6 +7,7 @@ class MilkSale {
   final num quantityMl;
   final num totalAmount;
   final DateTime saleDate;
+  final String shift;
   final String? notes;
   final DateTime? createdAt;
 
@@ -23,6 +24,7 @@ class MilkSale {
     this.quantityMl = 0,
     this.totalAmount = 0,
     required this.saleDate,
+    this.shift = 'morning',
     this.notes,
     this.createdAt,
     this.customerName,
@@ -45,7 +47,8 @@ class MilkSale {
       quantityMl: json['quantity_ml'] ?? 0,
       totalAmount: json['total_amount'] ?? 0,
       saleDate: DateTime.parse(json['sale_date'] as String),
-        notes: json['notes'] as String?,
+      shift: (json['shift'] as String?) ?? 'morning',
+      notes: json['notes'] as String?,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'] as String)
           : null,
@@ -61,9 +64,45 @@ class MilkSale {
         'quantity_ml': quantityMl,
         'total_amount': totalAmount,
         'sale_date': saleDate.toIso8601String().split('T')[0],
+        'shift': shift,
         'notes': notes,
       };
 
   double get totalLiters =>
       quantityLiters.toDouble() + (quantityMl.toDouble() / 1000);
+
+  double get rate =>
+      totalLiters > 0 ? totalAmount.toDouble() / totalLiters : 0.0;
+
+  MilkSale copyWith({
+    String? id,
+    String? sellerId,
+    String? customerId,
+    String? milkType,
+    num? quantityLiters,
+    num? quantityMl,
+    num? totalAmount,
+    DateTime? saleDate,
+    String? shift,
+    String? notes,
+    DateTime? createdAt,
+    String? customerName,
+    String? sellerName,
+  }) {
+    return MilkSale(
+      id: id ?? this.id,
+      sellerId: sellerId ?? this.sellerId,
+      customerId: customerId ?? this.customerId,
+      milkType: milkType ?? this.milkType,
+      quantityLiters: quantityLiters ?? this.quantityLiters,
+      quantityMl: quantityMl ?? this.quantityMl,
+      totalAmount: totalAmount ?? this.totalAmount,
+      saleDate: saleDate ?? this.saleDate,
+      shift: shift ?? this.shift,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      customerName: customerName ?? this.customerName,
+      sellerName: sellerName ?? this.sellerName,
+    );
+  }
 }

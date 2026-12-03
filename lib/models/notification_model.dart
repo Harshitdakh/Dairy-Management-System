@@ -7,6 +7,7 @@ class NotificationModel {
   final String type;
   final bool isRead;
   final DateTime? createdAt;
+  final String? route;
 
   NotificationModel({
     required this.id,
@@ -17,10 +18,28 @@ class NotificationModel {
     this.type = 'info',
     this.isRead = false,
     this.createdAt,
+    this.route,
   });
 
   /// Alias for message, used in the UI
   String get body => message;
+
+  NotificationModel copyWith({
+    bool? isRead,
+    String? route,
+  }) {
+    return NotificationModel(
+      id: id,
+      title: title,
+      message: message,
+      createdBy: createdBy,
+      targetRole: targetRole,
+      type: type,
+      isRead: isRead ?? this.isRead,
+      createdAt: createdAt,
+      route: route ?? this.route,
+    );
+  }
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
     return NotificationModel(
@@ -34,6 +53,7 @@ class NotificationModel {
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'] as String)
           : null,
+      route: json['route'] as String?,
     );
   }
 
@@ -44,5 +64,6 @@ class NotificationModel {
         'target_role': targetRole,
         'type': type,
         'is_read': isRead,
+        if (route != null) 'route': route,
       };
 }

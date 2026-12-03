@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ba1a1a", "on-secondary-fixed": "#1a1c1f", "on-error": "#ffffff", "primary-light": "#FFF1EB", "cow-amber-tint": "#FEF3C7", "primary-container": "#ff5c00", "inverse-on-surface": "#ebf1ff", "secondary-container": "#dfdfe3", "outline": "#8f7065", "surface-dark-elevated": "#1C1F24", "on-error-container": "#93000a", "surface-variant": "#dce2f3", "on-surface": "#151c27", "border-dark": "#2A2E35", "delivered-mint-tint": "#ECFDF5", "primary-dark": "#E04F00", "text-secondary": "#6B7280", "border-subtle": "#F0F1F4", "inverse-primary": "#ffb59a", "pause-coral-tint": "#FEE2E2", "on-background": "#151c27", "on-primary-fixed": "#370e00", "surface-white": "#FFFFFF", "inverse-surface": "#2a313d", "surface-dim": "#d3daea", "cow-amber": "#D97706", "pause-coral": "#EF4444", "outline-variant": "#e4beb1", "on-tertiary-fixed": "#001f26", "surface-container-highest": "#dce2f3", "on-primary-fixed-variant": "#802a00", "surface-container-lowest": "#ffffff", "buffalo-cyan": "#06B6D4", "primary-fixed": "#ffdbce", "background": "#f9f9ff", "primary": "#a73a00", "on-primary": "#ffffff", "tertiary-fixed": "#acedff", "delivered-mint": "#10B981", "on-tertiary": "#ffffff", "surface-container": "#e7eefe", "on-secondary-container": "#616266", "on-tertiary-fixed-variant": "#004e5c", "surface-container-high": "#e2e8f8", "primary-fixed-dim": "#ffb59a", "surface-bright": "#f9f9ff", "on-surface-variant": "#5b4137", "surface-tint": "#a73a00", "buffalo-cyan-tint": "#CFFAFE", "secondary-fixed-dim": "#c6c6ca", "tertiary": "#00687a", "secondary": "#5d5e62", "surface-container-low": "#f0f3ff", "surface": "#f9f9ff", "surface-dark": "#121417", "on-secondary": "#ffffff", "tertiary-container": "#00a0bb", "text-inverse": "#F9FAFB", "on-primary-container": "#521800", "secondary-fixed": "#e2e2e6", "text-muted": "#9CA3AF", "text-primary": "#111827", "on-secondary-fixed-variant": "#45474a", "canvas-bg": "#F8F9FA", "error-container": "#ffdad6", "on-tertiary-container": "#003039", "tertiary-fixed-dim": "#4cd7f6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "1.5rem", "space-sm": "0.5rem", "margin": "1.25rem", "gutter-compact": "0.75rem", "space-2xl": "2rem", "margin-mobile": "1rem", "space-lg": "1.25rem", "space-xs": "0.25rem", "gutter": "1rem", "space-md": "1rem" }, "fontFamily": { "label-sm": ["Work Sans"], "label-md": ["Work Sans"], "headline-md": ["Work Sans"], "body-lg": ["Work Sans"], "display": ["Work Sans"], "title-sm": ["Work Sans"], "body-sm": ["Work Sans"], "body-md": ["Work Sans"], "label-lg": ["Work Sans"], "headline-lg": ["Work Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.2px", "fontWeight": "600" }], "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.2px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "display": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.5px", "fontWeight": "800" }], "title-sm": ["15px", { "lineHeight": "20px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.3px", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-canvas-bg font-body-md text-body-md text-text-primary min-h-screen flex flex-col antialiased selection:bg-primary-light selection:text-primary-dark"><header class="fixed top-0 inset-x-0 z-50 bg-surface-white/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-text-primary hover:bg-canvas-bg transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="logo.png" class="h-7 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6h3qvBhjpUL_y2iznFMHad578ddFsEhy3bTJFLRIb-TMRfZygN2s9sTtihXszb8zfIJ5BeFcBD9pJ6sf6FthGCcFE0Za3Vh8b0sPigELinVGSCjrU8YG527dfXvLlHC1peiDZ-_aGj4n92reAhl12J_70BJ61FtijAI6yvW0hHePnqNoJuteT3zLSNf_7-l1jXC2aArSegipNCB8DOAC26Lb1u59MuaxUN_46yMnz"/><h1 class="font-headline-md text-headline-md text-text-primary truncate">Route Details</h1></div><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 bg-canvas-bg"><div class="flex flex-col w-full pb-32">
+<!-- Top Route Overview Hero Bento Card -->
+<section class="px-margin pt-space-md">
+<div class="bg-surface-white rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Subtle Ambient Glow -->
+<div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-primary-light/50 pointer-events-none blur-2xl"></div>
+<!-- Route Header Meta -->
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-dark text-text-inverse font-label-sm text-label-sm">
+              ROUTE #04
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-delivered-mint animate-pulse"></span>
+              Live Run
+            </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
+            Indirapuram North Express
+          </h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">
+            मार्ग एवं डिलीवरी क्रम प्रबंधन
+          </p>
+</div>
+<button aria-label="Route options" class="w-10 h-10 rounded-full bg-canvas-bg text-text-primary flex items-center justify-center hover:bg-surface-variant transition-colors flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<!-- Rider Profile Pill & Assignment -->
+<div class="flex items-center justify-between bg-canvas-bg p-space-sm rounded-lg mb-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-9 h-9 rounded-full overflow-hidden bg-secondary-fixed flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up warm portrait of an Indian male delivery courier Ramesh wearing a professional polo t-shirt against a clean morning ambient warehouse setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVLfJK6841P_luuIgaoaVZccEeoEkY00YiFCqS_6Pb-DWteSlrySsFBshjyhIb7yR58_adafyykiRxVo0Q_7Y8MG4jUpc_UCVJverKw6KtemlBXl5atardJa5EafliF02AaQp9ePiCImVWTE7Ans2WjCkIm8TOJciTFsZkNtO-h-OGRKollL4W3lK0obPTmVa9oBkJipwJV_5A6rKuCxq5phFKfwyWox-sIh1newwy"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Ramesh Kumar</p>
+<p class="font-body-sm text-body-sm text-text-secondary text-[11px] leading-tight">Master Dispatcher • DL-07-EA</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Call Rider" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">call</span>
+</button>
+<button aria-label="Chat Rider" class="w-8 h-8 rounded-full bg-surface-dark text-text-inverse flex items-center justify-center shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+</button>
+</div>
+</div>
+<!-- Metric Grid Bento -->
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="p-space-xs rounded-lg bg-surface-container-low flex flex-col justify-center py-2.5">
+<span class="font-headline-md text-headline-md text-text-primary">32</span>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Stops</span>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-low flex flex-col justify-center py-2.5">
+<span class="font-headline-md text-headline-md text-text-primary">4.8 <span class="font-body-sm text-body-sm text-text-muted">km</span></span>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Loop Dist</span>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-low flex flex-col justify-center py-2.5">
+<span class="font-headline-md text-headline-md text-text-primary">85 <span class="font-body-sm text-body-sm text-text-muted">min</span></span>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Avg Time</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Optimization Suggestion Banner -->
+<section class="px-margin pt-space-sm">
+<div class="bg-primary-light rounded-xl p-space-md flex flex-col gap-space-xs shadow-sm relative overflow-hidden">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-title-sm text-title-sm text-on-primary-container font-bold">
+              AI Route Optimizer
+            </h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-container/15 text-primary-dark font-semibold">
+              Save 12m
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 leading-snug">
+            3 holiday vacation pauses removed automatically. Waypoint order smoothed to avoid Shipra underpass bottleneck.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-xs mt-1 pt-space-xs">
+<button class="px-3 py-1.5 rounded-full text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors" type="button">
+          Dismiss
+        </button>
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform flex items-center gap-1.5" id="reoptimize-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+          Apply Optimized Order
+        </button>
+</div>
+</div>
+</section>
+<!-- Route Sequence Management Section -->
+<section class="px-margin pt-space-md">
+<!-- Header with Quick Action Bar -->
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-text-primary">
+          Doorstep Sequence
+        </h3>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+          6 of 32 shown
+        </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg bg-surface-white hover:bg-canvas-bg text-text-secondary shadow-sm active:scale-90 transition-transform" id="reverse-btn" title="Reverse Sequence" type="button">
+<span class="material-symbols-outlined text-[18px]">swap_vert</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-white hover:bg-canvas-bg text-text-secondary shadow-sm active:scale-90 transition-transform" title="Split Route" type="button">
+<span class="material-symbols-outlined text-[18px]">call_split</span>
+</button>
+</div>
+</div>
+<!-- Drag & Drop Stops List Container -->
+<div class="flex flex-col gap-2.5" id="stops-list">
+<!-- Stop #01 -->
+<div class="stop-card group bg-surface-white rounded-xl p-space-sm sm:p-space-md shadow-sm transition-all duration-200 cursor-grab active:cursor-grabbing flex items-center gap-space-sm select-none" data-id="1">
+<div class="drag-handle flex items-center justify-center text-text-muted hover:text-text-primary py-2 px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-canvas-bg text-text-primary font-label-sm text-label-sm flex-shrink-0">
+          01
+        </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="font-title-sm text-title-sm text-text-primary truncate">Flat 101, Shipra Sun City</h4>
+<span class="font-label-sm text-label-sm text-delivered-mint bg-delivered-mint-tint px-2 py-0.5 rounded-full flex-shrink-0">
+              05:40 AM
+            </span>
+</div>
+<div class="flex items-center justify-between mt-1 gap-2">
+<p class="font-body-sm text-body-sm text-text-secondary truncate">Rakesh Sen • Tower 4</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm font-semibold flex-shrink-0">
+              1.0L Cow
+            </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-canvas-bg" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Stop #02 -->
+<div class="stop-card group bg-surface-white rounded-xl p-space-sm sm:p-space-md shadow-sm transition-all duration-200 cursor-grab active:cursor-grabbing flex items-center gap-space-sm select-none" data-id="2">
+<div class="drag-handle flex items-center justify-center text-text-muted hover:text-text-primary py-2 px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-canvas-bg text-text-primary font-label-sm text-label-sm flex-shrink-0">
+          02
+        </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="font-title-sm text-title-sm text-text-primary truncate">Flat 204, Shipra Sun City</h4>
+<span class="font-label-sm text-label-sm text-text-secondary bg-canvas-bg px-2 py-0.5 rounded-full flex-shrink-0">
+              05:46 AM
+            </span>
+</div>
+<div class="flex items-center justify-between mt-1 gap-2">
+<p class="font-body-sm text-body-sm text-text-secondary truncate">Ananya Verma • Tower 4</p>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm font-semibold">
+                2.0L Cow
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-buffalo-cyan-tint text-buffalo-cyan font-label-sm text-label-sm font-semibold">
+                1.0L Buf
+              </span>
+</div>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-canvas-bg" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Stop #03: Active/Next Immediate Delivery -->
+<div class="stop-card group bg-surface-white rounded-xl p-space-sm sm:p-space-md shadow-md ring-2 ring-primary-container/20 transition-all duration-200 cursor-grab active:cursor-grabbing flex items-center gap-space-sm select-none relative overflow-hidden" data-id="3">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="drag-handle flex items-center justify-center text-primary-container py-2 px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex-shrink-0 shadow-sm">
+          03
+        </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<div class="flex items-center gap-1.5 truncate">
+<h4 class="font-title-sm text-title-sm text-text-primary truncate">Flat 302, Green Acres</h4>
+<span class="inline-flex items-center px-1.5 py-0.2 bg-primary-light text-primary-dark rounded font-label-sm text-[10px] tracking-wide uppercase font-bold">
+                Next
+              </span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-dark bg-primary-light px-2 py-0.5 rounded-full font-bold flex-shrink-0">
+              05:54 AM
+            </span>
+</div>
+<div class="flex items-center justify-between mt-1 gap-2">
+<p class="font-body-sm text-body-sm text-text-secondary truncate">Rahul Sharma • Ring Bell Softly</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm font-semibold flex-shrink-0">
+              1.5L Cow
+            </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-canvas-bg" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Stop #04: Vacation Pause (Skipped Today) -->
+<div class="stop-card group bg-canvas-bg/80 opacity-75 rounded-xl p-space-sm sm:p-space-md shadow-none transition-all duration-200 cursor-grab active:cursor-grabbing flex items-center gap-space-sm select-none" data-id="4">
+<div class="drag-handle flex items-center justify-center text-text-muted py-2 px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-container font-label-sm text-label-sm flex-shrink-0">
+          --
+        </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="font-title-sm text-title-sm text-text-muted line-through truncate">Flat 504, Tower B</h4>
+<span class="font-label-sm text-label-sm text-pause-coral bg-pause-coral-tint px-2 py-0.5 rounded-full font-semibold flex-shrink-0">
+              Paused
+            </span>
+</div>
+<div class="flex items-center justify-between mt-1 gap-2">
+<p class="font-body-sm text-body-sm text-text-muted truncate">Sunita Verma • Resume Oct 28</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary-fixed text-text-muted font-label-sm text-label-sm">
+              0.0L Skipped
+            </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary" type="button">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</button>
+</div>
+<!-- Stop #05 -->
+<div class="stop-card group bg-surface-white rounded-xl p-space-sm sm:p-space-md shadow-sm transition-all duration-200 cursor-grab active:cursor-grabbing flex items-center gap-space-sm select-none" data-id="5">
+<div class="drag-handle flex items-center justify-center text-text-muted hover:text-text-primary py-2 px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-canvas-bg text-text-primary font-label-sm text-label-sm flex-shrink-0">
+          04
+        </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="font-title-sm text-title-sm text-text-primary truncate">Flat 601, Tower C</h4>
+<span class="font-label-sm text-label-sm text-text-secondary bg-canvas-bg px-2 py-0.5 rounded-full flex-shrink-0">
+              06:02 AM
+            </span>
+</div>
+<div class="flex items-center justify-between mt-1 gap-2">
+<p class="font-body-sm text-body-sm text-text-secondary truncate">Karan Johar • Milk Bag on Knob</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm font-semibold flex-shrink-0">
+              1.0L Cow
+            </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-canvas-bg" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Stop #06 -->
+<div class="stop-card group bg-surface-white rounded-xl p-space-sm sm:p-space-md shadow-sm transition-all duration-200 cursor-grab active:cursor-grabbing flex items-center gap-space-sm select-none" data-id="6">
+<div class="drag-handle flex items-center justify-center text-text-muted hover:text-text-primary py-2 px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-canvas-bg text-text-primary font-label-sm text-label-sm flex-shrink-0">
+          05
+        </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="font-title-sm text-title-sm text-text-primary truncate">Villa 12, Palm Grove</h4>
+<span class="font-label-sm text-label-sm text-text-secondary bg-canvas-bg px-2 py-0.5 rounded-full flex-shrink-0">
+              06:14 AM
+            </span>
+</div>
+<div class="flex items-center justify-between mt-1 gap-2">
+<p class="font-body-sm text-body-sm text-text-secondary truncate">Vikram M. • Gate code #4019</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-buffalo-cyan-tint text-buffalo-cyan font-label-sm text-label-sm font-semibold flex-shrink-0">
+              2.0L Buffalo
+            </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-canvas-bg" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Quick Add Auxiliary Button -->
+<div class="mt-space-sm">
+<button class="w-full py-3 rounded-xl bg-surface-white hover:bg-surface-variant text-text-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-colors active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">add_location_alt</span>
+        Add Custom Stop or Society Wing
+      </button>
+</div>
+</section>
+<!-- Sticky Confirmation Action Bar -->
+<div class="fixed bottom-0 inset-x-0 bg-surface-white/95 backdrop-blur-xl p-space-md shadow-[0_-8px_30px_rgba(0,0,0,0.08)] z-40">
+<div class="max-w-md mx-auto flex flex-col gap-2">
+<button class="w-full h-12 rounded-xl bg-primary-container hover:bg-primary-dark text-on-primary font-headline-md text-headline-md tracking-tight flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(255,92,0,0.3)] active:scale-[0.98] transition-all" id="save-order-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">send_and_archive</span>
+<span>Save Sequence &amp; Push to Rider App</span>
+</button>
+<div class="flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-text-muted">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary text-[11px]">Last synced to Ramesh Kumar's handheld 2 mins ago</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initRouteOrdering() {
+    const list = document.getElementById('stops-list');
+    if (!list) return;
+
+    let draggedItem = null;
+
+    function refreshNumbers() {
+      const cards = list.querySelectorAll('.stop-card');
+      let counter = 1;
+      cards.forEach((card) => {
+        const badge = card.querySelector('.font-label-sm.w-7');
+        if (!badge) return;
+        if (card.dataset.id === '4') {
+          badge.textContent = '--';
+        } else {
+          badge.textContent = counter < 10 ? '0' + counter : counter;
+          counter++;
+        }
+      });
+    }
+
+    const cards = list.querySelectorAll('.stop-card');
+    cards.forEach((card) => {
+      card.setAttribute('draggable', 'true');
+
+      card.addEventListener('dragstart', (e) => {
+        draggedItem = card;
+        card.classList.add('opacity-40', 'scale-[0.98]');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+
+      card.addEventListener('dragend', () => {
+        card.classList.remove('opacity-40', 'scale-[0.98]');
+        draggedItem = null;
+        refreshNumbers();
+      });
+
+      card.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        const rect = card.getBoundingClientRect();
+        const midpoint = rect.top + rect.height / 2;
+        if (e.clientY < midpoint) {
+          list.insertBefore(draggedItem, card);
+        } else {
+          list.insertBefore(draggedItem, card.nextSibling);
+        }
+      });
+    });
+
+    const reverseBtn = document.getElementById('reverse-btn');
+    if (reverseBtn) {
+      reverseBtn.addEventListener('click', () => {
+        const items = Array.from(list.children);
+        items.reverse().forEach((item) => list.appendChild(item));
+        refreshNumbers();
+      });
+    }
+
+    const reoptimizeBtn = document.getElementById('reoptimize-btn');
+    if (reoptimizeBtn) {
+      reoptimizeBtn.addEventListener('click', () => {
+        reoptimizeBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span> Optimizing...';
+        setTimeout(() => {
+          reoptimizeBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Optimized';
+          refreshNumbers();
+        }, 600);
+      });
+    }
+
+    const saveBtn = document.getElementById('save-order-btn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const originalContent = saveBtn.innerHTML;
+        saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">sync</span> <span>Pushing to DL-07 Handheld...</span>';
+        setTimeout(() => {
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> <span>Sequence Dispatched!</span>';
+          setTimeout(() => {
+            saveBtn.innerHTML = originalContent;
+          }, 2000);
+        }, 900);
+      });
+    }
+  })();
+</script></main></body></html>

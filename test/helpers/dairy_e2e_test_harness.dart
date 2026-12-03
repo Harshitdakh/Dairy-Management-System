@@ -16,6 +16,7 @@ import 'package:wakelock_plus_platform_interface/wakelock_plus_platform_interfac
 import 'in_memory_billing_repository.dart';
 import 'in_memory_customer_repository.dart';
 import 'in_memory_dairy_data_store.dart';
+import 'in_memory_milk_repository.dart';
 import 'in_memory_offline_queue_service.dart';
 import 'in_memory_pause_repository.dart';
 import 'in_memory_route_repository.dart';
@@ -53,6 +54,7 @@ class DairyE2ETestHarness {
   late InMemoryPauseRepository pauseRepo;
   late InMemoryCustomerRepository customerRepo;
   late InMemoryBillingRepository billingRepo;
+  late InMemoryMilkRepository milkRepo;
   late InMemoryOfflineDeliveryQueueService offlineQueue;
   late LocaleNotifier localeNotifier;
   late FakeWakelockPlusPlatform fakeWakelock;
@@ -89,6 +91,7 @@ class DairyE2ETestHarness {
     pauseRepo = InMemoryPauseRepository(dataStore);
     customerRepo = InMemoryCustomerRepository(dataStore);
     billingRepo = InMemoryBillingRepository(dataStore);
+    milkRepo = InMemoryMilkRepository(dataStore);
     offlineQueue = InMemoryOfflineDeliveryQueueService(dataStore, billingRepo);
     localeNotifier = LocaleNotifier();
   }

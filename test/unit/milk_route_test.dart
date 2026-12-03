@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:milk_hub/models/customer.dart';
+import 'package:milk_hub/models/profile.dart';
+import 'package:milk_hub/providers/auth_provider.dart';
 import 'package:milk_hub/providers/route_provider.dart';
 import 'package:milk_hub/providers/customer_provider.dart';
 
@@ -469,11 +471,19 @@ void main() {
     test('allRoutesProvider resolves list from RouteRepository override', () async {
       final container = ProviderContainer(
         overrides: [
+          profileProvider.overrideWith(
+            (ref) async => Profile(
+              id: 'test-admin-1',
+              role: 'admin',
+              fullName: 'Test Admin',
+            ),
+          ),
           routeRepositoryProvider.overrideWithValue(routeRepo),
         ],
       );
       addTearDown(container.dispose);
 
+      await container.read(profileProvider.future);
       final routes = await container.read(allRoutesProvider.future);
       expect(routes, isNotEmpty);
       expect(routes.length, equals(dataStore.routes.length));
@@ -482,6 +492,13 @@ void main() {
     test('routesBySellerProvider filters by seller ID correctly', () async {
       final container = ProviderContainer(
         overrides: [
+          profileProvider.overrideWith(
+            (ref) async => Profile(
+              id: 'test-admin-1',
+              role: 'admin',
+              fullName: 'Test Admin',
+            ),
+          ),
           routeRepositoryProvider.overrideWithValue(routeRepo),
         ],
       );
@@ -515,6 +532,13 @@ void main() {
     test('routeByIdProvider returns correct route or null if nonexistent', () async {
       final container = ProviderContainer(
         overrides: [
+          profileProvider.overrideWith(
+            (ref) async => Profile(
+              id: 'test-admin-1',
+              role: 'admin',
+              fullName: 'Test Admin',
+            ),
+          ),
           routeRepositoryProvider.overrideWithValue(routeRepo),
         ],
       );

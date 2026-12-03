@@ -61,6 +61,41 @@ class SellerRepository {
     }).eq('id', sellerId);
   }
 
+  /// Ensure an owner/admin has a corresponding `sellers` row for solo delivery attribution.
+  Future<String?> ensureOwnerSellerProfile({required String userId}) async {
+    final existing = await _client
+        .from('sellers')
+        .select('id')
+        .eq('user_id', userId)
+        .maybeSingle();
+    if (existing != null) {
+      return existing['id'] as String?;
+    }
+
+    try {
+      final inserted = await _client
+          .from('sellers')
+          .insert({
+            'user_id': userId,
+            'route_name': 'Owner Direct',
+            'status': 'active',
+          })
+          .select('id')
+          .single();
+      return inserted['id'] as String?;
+    } on PostgrestException catch (e) {
+      if (e.code == '23505') {
+        final retry = await _client
+            .from('sellers')
+            .select('id')
+            .eq('user_id', userId)
+            .maybeSingle();
+        return retry?['id'] as String?;
+      }
+      rethrow;
+    }
+  }
+
   /// Create a new seller record (admin).
   Future<Seller> createSeller({
     required String userId,

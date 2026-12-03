@@ -21,3 +21,6 @@ keystore_base64.txt
 *.jks
 *.keystore
 key.properties
+
+# University PBL documentation deliverables (excluded from repo)
+University_PBL_Documentation/

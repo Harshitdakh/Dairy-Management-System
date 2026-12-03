@@ -12,6 +12,7 @@ import 'package:milk_hub/providers/auth_provider.dart';
 import 'package:milk_hub/providers/billing_provider.dart';
 import 'package:milk_hub/providers/customer_provider.dart';
 import 'package:milk_hub/providers/pause_provider.dart';
+import 'package:milk_hub/services/pause_repository.dart';
 import 'package:milk_hub/providers/route_provider.dart';
 import 'package:milk_hub/providers/seller_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -44,6 +45,7 @@ void main() {
   });
 
   setUp(() async {
+    PauseRepository.clock = () => DateTime(2026, 11, 17, 3, 0);
     SharedPreferences.setMockInitialValues({});
     fakeWakelock = FakeWakelockPlusPlatform();
     WakelockPlusPlatformInterface.instance = fakeWakelock;
@@ -60,6 +62,7 @@ void main() {
   });
 
   tearDown(() {
+    PauseRepository.clock = DateTime.now;
     fakeWakelock = FakeWakelockPlusPlatform();
     queueService.dispose();
   });
@@ -495,7 +498,8 @@ void main() {
   // =========================================================================
   group('Group 4: Vacation Pause Guardrails', () {
     test('G4.1: Approved vacation blocks delivery on target date with StateError', () async {
-      final today = DateTime(2026, 11, 16);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
       final pause = await pauseRepo.createPauseRequest(
         customerId: 'cust-101',
         startDate: today,
@@ -520,7 +524,8 @@ void main() {
     });
 
     test('G4.2: Pending vacation pause does NOT block delivery', () async {
-      final today = DateTime(2026, 11, 16);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
       await pauseRepo.createPauseRequest(
         customerId: 'cust-101',
         startDate: today,
@@ -543,7 +548,8 @@ void main() {
     });
 
     test('G4.3: Deliveries on dates outside approved range succeed', () async {
-      final today = DateTime(2026, 11, 16);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
       final pause = await pauseRepo.createPauseRequest(
         customerId: 'cust-101',
         startDate: today.add(const Duration(days: 2)),
@@ -567,7 +573,8 @@ void main() {
     });
 
     test('G4.4: 1-Tap skip is allowed even during vacation', () async {
-      final today = DateTime(2026, 11, 16);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
       final pause = await pauseRepo.createPauseRequest(
         customerId: 'cust-101',
         startDate: today,
@@ -646,65 +653,65 @@ void main() {
       expect(find.text('[3]'), findsOneWidget);
     });
 
-    testWidgets('G6.2: Renders 1-Tap "✔ दिया" button; tapping enqueues delivery with customer default quota', (tester) async {
+    testWidgets('G6.2: Renders 1-Tap "✔ दूध दिया / Mark Delivered" button; tapping enqueues delivery with customer default quota', (tester) async {
       await pumpScreen(tester);
 
-      expect(find.text('✔ दिया'), findsWidgets);
+      expect(find.text('✔ दूध दिया / Mark Delivered'), findsWidgets);
 
-      // Tap "✔ दिया" for customer 1 (Amit Sharma: 1L cow)
-      await tester.tap(find.text('✔ दिया').first);
+      // Tap "✔ दूध दिया / Mark Delivered" for customer 1 (Amit Sharma: 1L cow)
+      await tester.tap(find.text('✔ दूध दिया / Mark Delivered').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(queueService.getUnsyncedDeliveries().length, equals(1));
-      final enqueued = queueService.getUnsyncedDeliveries().first;
-      expect(enqueued.customerId, equals('cust-101'));
-      expect(enqueued.status, equals('delivered'));
-      expect(enqueued.quantityLiters, equals(1.0));
+      final synced = dataStore.deliveries.where((d) => d.customerId == 'cust-101').firstOrNull;
+      expect(synced, isNotNull);
+      expect(synced!.customerId, equals('cust-101'));
+      expect(synced.status, equals('delivered'));
+      expect(synced.quantityLiters, equals(1));
     });
 
-    testWidgets('G6.3: Stepper buttons [-250ml], [+250ml], [+500ml], [+1L] update volume before tapping delivered', (tester) async {
+    testWidgets('G6.3: Stepper buttons [-0.25L], [+0.25L], [+0.5L], [+1L] update volume before tapping delivered', (tester) async {
       await pumpScreen(tester);
 
-      expect(find.text('+250ml'), findsWidgets);
-      expect(find.text('-250ml'), findsWidgets);
+      expect(find.text('+0.25L'), findsWidgets);
+      expect(find.text('-0.25L'), findsWidgets);
 
-      // Tap +500ml on first customer card
-      await tester.tap(find.text('+500ml').first);
+      // Tap +0.5L on first customer card
+      await tester.tap(find.text('+0.5L').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
       // Volume should update from 1 L to 1 L 500 ml
       expect(find.textContaining('1 L 500 ml'), findsWidgets);
 
-      // Tap "✔ दिया"
-      await tester.tap(find.text('✔ दिया').first);
+      // Tap "✔ दूध दिया / Mark Delivered"
+      await tester.tap(find.text('✔ दूध दिया / Mark Delivered').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(queueService.getUnsyncedDeliveries().length, equals(1));
-      final enqueued = queueService.getUnsyncedDeliveries().first;
-      expect(enqueued.customerId, equals('cust-101'));
-      expect(enqueued.quantityLiters, equals(1.0));
-      expect(enqueued.quantityMl, equals(500));
+      final synced = dataStore.deliveries.where((d) => d.customerId == 'cust-101').lastOrNull;
+      expect(synced, isNotNull);
+      expect(synced!.customerId, equals('cust-101'));
+      expect(synced.quantityLiters, equals(1));
+      expect(synced.quantityMl, equals(500));
     });
 
-    testWidgets('G6.4: Renders 1-Tap "✕ आज नहीं लिया" button; tapping records skip with ₹0 billed', (tester) async {
+    testWidgets('G6.4: Renders 1-Tap "✕ नहीं लिया / Skip" button; tapping records skip with ₹0 billed', (tester) async {
       await pumpScreen(tester);
 
-      expect(find.text('✕ आज नहीं लिया'), findsWidgets);
+      expect(find.text('✕ नहीं लिया / Skip'), findsWidgets);
 
       // Tap skip on first customer
-      await tester.tap(find.text('✕ आज नहीं लिया').first);
+      await tester.tap(find.text('✕ नहीं लिया / Skip').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(queueService.getUnsyncedDeliveries().length, equals(1));
-      final enqueued = queueService.getUnsyncedDeliveries().first;
-      expect(enqueued.customerId, equals('cust-101'));
-      expect(enqueued.status, equals('skipped'));
-      expect(enqueued.quantityLiters, equals(0.0));
-      expect(enqueued.quantityMl, equals(0));
+      final synced = dataStore.deliveries.where((d) => d.customerId == 'cust-101').lastOrNull;
+      expect(synced, isNotNull);
+      expect(synced!.customerId, equals('cust-101'));
+      expect(synced.status, equals('skipped'));
+      expect(synced.quantityLiters, equals(0));
+      expect(synced.quantityMl, equals(0));
     });
 
     testWidgets('G6.5: Approved vacation stop displays "⛔ आज दूध बंद (छुट्टी)" badge', (tester) async {

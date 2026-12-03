@@ -106,7 +106,9 @@ class RouteRepository {
       'delivery_sequence': sequence,
     };
     if (shift != null && shift.isNotEmpty) {
-      updates['delivery_shift'] = shift;
+      final s = shift.toLowerCase().trim();
+      final cleanShift = s.contains('even') ? 'evening' : (s.contains('both') ? 'both' : 'morning');
+      updates['delivery_shift'] = cleanShift;
     }
 
     await _client.from('customers').update(updates).eq('id', customerId);

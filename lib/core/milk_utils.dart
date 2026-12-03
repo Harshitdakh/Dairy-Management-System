@@ -45,9 +45,8 @@ class MilkUtils {
 
   /// Convert a decimal total liters back to (liters, ml) tuple.
   static ({int liters, int ml}) fromDecimal(double totalLiters) {
-    final liters = totalLiters.truncate();
-    final ml = ((totalLiters - liters) * 1000).round();
-    return (liters: liters, ml: ml);
+    final totalMl = (totalLiters * 1000).round();
+    return (liters: totalMl ~/ 1000, ml: totalMl % 1000);
   }
 
   /// Format a quantity for display: "50 L 500 ml" or "50 L" if no ml.

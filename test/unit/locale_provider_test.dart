@@ -17,107 +17,107 @@ void main() {
   });
 
   group('LocaleNotifier Unit Tests', () {
-    test('Initial state defaults to Hindi (hi) and isHindi is true', () {
+    test('Initial state defaults to English (en) and isHindi is false', () {
       final notifier = LocaleNotifier();
-      expect(notifier.state, equals(const Locale('hi')));
-      expect(notifier.isHindi, isTrue);
-      expect(notifier.state.languageCode, equals('hi'));
+      expect(notifier.state, equals(const Locale('en')));
+      expect(notifier.isHindi, isFalse);
+      expect(notifier.state.languageCode, equals('en'));
     });
 
     test('Initial state respects explicit initialLocale constructor argument', () {
-      final notifier = LocaleNotifier(const Locale('en'));
-      expect(notifier.state, equals(const Locale('en')));
-      expect(notifier.isHindi, isFalse);
+      final notifier = LocaleNotifier(const Locale('hi'));
+      expect(notifier.state, equals(const Locale('hi')));
+      expect(notifier.isHindi, isTrue);
     });
 
-    test('toggleLocale() alternates cleanly between hi and en with persistence', () async {
+    test('toggleLocale() alternates cleanly between en and hi with persistence', () async {
       SharedPreferences.setMockInitialValues({});
       final notifier = LocaleNotifier();
-      expect(notifier.state, equals(const Locale('hi')));
-
-      // First toggle: hi -> en
-      await notifier.toggleLocale();
       expect(notifier.state, equals(const Locale('en')));
-      expect(notifier.isHindi, isFalse);
 
-      final prefs1 = await SharedPreferences.getInstance();
-      expect(prefs1.getString(LocaleNotifier.prefKey), equals('en'));
-      expect(prefs1.getString(LocaleNotifier.fallbackPrefKey), equals('en'));
-
-      // Second toggle: en -> hi
+      // First toggle: en -> hi
       await notifier.toggleLocale();
       expect(notifier.state, equals(const Locale('hi')));
       expect(notifier.isHindi, isTrue);
 
+      final prefs1 = await SharedPreferences.getInstance();
+      expect(prefs1.getString(LocaleNotifier.prefKey), equals('hi'));
+      expect(prefs1.getString(LocaleNotifier.fallbackPrefKey), equals('hi'));
+
+      // Second toggle: hi -> en
+      await notifier.toggleLocale();
+      expect(notifier.state, equals(const Locale('en')));
+      expect(notifier.isHindi, isFalse);
+
       final prefs2 = await SharedPreferences.getInstance();
-      expect(prefs2.getString(LocaleNotifier.prefKey), equals('hi'));
-      expect(prefs2.getString(LocaleNotifier.fallbackPrefKey), equals('hi'));
+      expect(prefs2.getString(LocaleNotifier.prefKey), equals('en'));
+      expect(prefs2.getString(LocaleNotifier.fallbackPrefKey), equals('en'));
     });
 
     test('setLocale() updates state and persists valid codes to SharedPreferences', () async {
       SharedPreferences.setMockInitialValues({});
       final notifier = LocaleNotifier();
 
+      await notifier.setLocale(const Locale('hi'));
+      expect(notifier.state, equals(const Locale('hi')));
+      expect(notifier.isHindi, isTrue);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('selected_locale_code'), equals('hi'));
+      expect(prefs.getString('app_locale'), equals('hi'));
+
       await notifier.setLocale(const Locale('en'));
+      expect(notifier.state, equals(const Locale('en')));
+      expect(notifier.isHindi, isFalse);
+      expect(prefs.getString('selected_locale_code'), equals('en'));
+    });
+
+    test('setLocale() safely falls back to English on invalid or corrupted codes', () async {
+      SharedPreferences.setMockInitialValues({'selected_locale_code': 'hi'});
+      final notifier = LocaleNotifier(const Locale('hi'));
+      expect(notifier.state, equals(const Locale('hi')));
+
+      // Unsupported foreign language
+      await notifier.setLocale(const Locale('fr_FR'));
+      expect(notifier.state, equals(const Locale('en')));
+      expect(notifier.isHindi, isFalse);
+
+      // Corrupted characters
+      await notifier.setLocale(const Locale('!@#\$%'));
+      expect(notifier.state, equals(const Locale('en')));
+      expect(notifier.isHindi, isFalse);
+
+      // Random string
+      await notifier.setLocale(const Locale('unknown'));
       expect(notifier.state, equals(const Locale('en')));
       expect(notifier.isHindi, isFalse);
 
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('selected_locale_code'), equals('en'));
-      expect(prefs.getString('app_locale'), equals('en'));
-
-      await notifier.setLocale(const Locale('hi'));
-      expect(notifier.state, equals(const Locale('hi')));
-      expect(notifier.isHindi, isTrue);
-      expect(prefs.getString('selected_locale_code'), equals('hi'));
     });
 
-    test('setLocale() safely falls back to Hindi on invalid or corrupted codes', () async {
-      SharedPreferences.setMockInitialValues({'selected_locale_code': 'en'});
-      final notifier = LocaleNotifier(const Locale('en'));
-      expect(notifier.state, equals(const Locale('en')));
-
-      // Unsupported foreign language
-      await notifier.setLocale(const Locale('fr_FR'));
-      expect(notifier.state, equals(const Locale('hi')));
-      expect(notifier.isHindi, isTrue);
-
-      // Corrupted characters
-      await notifier.setLocale(const Locale('!@#\$%'));
-      expect(notifier.state, equals(const Locale('hi')));
-      expect(notifier.isHindi, isTrue);
-
-      // Random string
-      await notifier.setLocale(const Locale('unknown'));
-      expect(notifier.state, equals(const Locale('hi')));
-      expect(notifier.isHindi, isTrue);
-
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('selected_locale_code'), equals('hi'));
-    });
-
-    test('loadInitialLocale() returns Hindi on empty storage (cold start)', () async {
+    test('loadInitialLocale() returns English on empty storage (cold start)', () async {
       SharedPreferences.setMockInitialValues({});
       final locale = await LocaleNotifier.loadInitialLocale();
+      expect(locale, equals(const Locale('en')));
+    });
+
+    test('loadInitialLocale() loads Hindi when selected_locale_code is hi', () async {
+      SharedPreferences.setMockInitialValues({'selected_locale_code': 'hi'});
+      final locale = await LocaleNotifier.loadInitialLocale();
       expect(locale, equals(const Locale('hi')));
     });
 
-    test('loadInitialLocale() loads English when selected_locale_code is en', () async {
-      SharedPreferences.setMockInitialValues({'selected_locale_code': 'en'});
+    test('loadInitialLocale() loads Hindi when fallback app_locale is hi', () async {
+      SharedPreferences.setMockInitialValues({'app_locale': 'hi'});
       final locale = await LocaleNotifier.loadInitialLocale();
-      expect(locale, equals(const Locale('en')));
+      expect(locale, equals(const Locale('hi')));
     });
 
-    test('loadInitialLocale() loads English when fallback app_locale is en', () async {
-      SharedPreferences.setMockInitialValues({'app_locale': 'en'});
-      final locale = await LocaleNotifier.loadInitialLocale();
-      expect(locale, equals(const Locale('en')));
-    });
-
-    test('loadInitialLocale() falls back to Hindi on unsupported or corrupted codes', () async {
+    test('loadInitialLocale() falls back to English on unsupported or corrupted codes', () async {
       SharedPreferences.setMockInitialValues({'selected_locale_code': 'de_DE'});
       final locale = await LocaleNotifier.loadInitialLocale();
-      expect(locale, equals(const Locale('hi')));
+      expect(locale, equals(const Locale('en')));
     });
 
     test('Riverpod container correctly binds localeProvider and reacts to state changes', () async {
@@ -126,15 +126,15 @@ void main() {
       addTearDown(container.dispose);
 
       // Initial read
-      expect(container.read(localeProvider), equals(const Locale('hi')));
+      expect(container.read(localeProvider), equals(const Locale('en')));
 
       // Mutate via notifier
-      await container.read(localeProvider.notifier).setLocale(const Locale('en'));
-      expect(container.read(localeProvider), equals(const Locale('en')));
+      await container.read(localeProvider.notifier).setLocale(const Locale('hi'));
+      expect(container.read(localeProvider), equals(const Locale('hi')));
 
       // Toggle back
       await container.read(localeProvider.notifier).toggleLocale();
-      expect(container.read(localeProvider), equals(const Locale('hi')));
+      expect(container.read(localeProvider), equals(const Locale('en')));
     });
   });
 
@@ -311,30 +311,30 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // In Hindi default
-      expect(find.text('सेटिंग्स'), findsOneWidget);
+      // In English default
+      expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Rajesh Sharma'), findsOneWidget);
       expect(find.text('ADMIN'), findsOneWidget);
       expect(find.text('हिंदी (Hindi)'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
-      expect(find.text('लॉगआउट'), findsOneWidget);
-
-      // Tap English option
-      await tester.tap(find.text('English'));
-      await tester.pumpAndSettle();
-
-      // UI updates to English
-      expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Logout'), findsOneWidget);
-      expect(find.text('Ends session and clears Remember Me'), findsOneWidget);
 
-      // Tap Hindi option back
+      // Tap Hindi option
       await tester.tap(find.text('हिंदी (Hindi)'));
       await tester.pumpAndSettle();
 
-      // UI updates back to Hindi
+      // UI updates to Hindi
       expect(find.text('सेटिंग्स'), findsOneWidget);
       expect(find.text('लॉगआउट'), findsOneWidget);
+      expect(find.text('सत्र समाप्त करें और पासवर्ड याद रखना हटाएं'), findsOneWidget);
+
+      // Tap English option back
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+
+      // UI updates back to English
+      expect(find.text('Settings'), findsOneWidget);
+      expect(find.text('Logout'), findsOneWidget);
     });
   });
 }

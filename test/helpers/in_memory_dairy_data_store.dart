@@ -3,7 +3,9 @@ import 'package:milk_hub/models/customer.dart';
 import 'package:milk_hub/models/customer_bill.dart';
 import 'package:milk_hub/models/delivery_pause.dart';
 import 'package:milk_hub/models/delivery_route.dart';
+import 'package:milk_hub/models/milk_assignment.dart';
 import 'package:milk_hub/models/milk_delivery.dart';
+import 'package:milk_hub/models/milk_sale.dart';
 
 import 'dairy_test_fixtures.dart';
 
@@ -14,6 +16,8 @@ class InMemoryDairyDataStore {
   final Map<String, Customer> customers = {};
   final Map<String, DeliveryPause> pauses = {};
   final List<MilkDelivery> deliveries = [];
+  final List<MilkAssignment> assignments = [];
+  final List<MilkSale> sales = [];
   final Map<String, CustomerBill> bills = {};
   final List<CollectionEntry> collections = [];
 
@@ -22,6 +26,8 @@ class InMemoryDairyDataStore {
     customers.clear();
     pauses.clear();
     deliveries.clear();
+    assignments.clear();
+    sales.clear();
     bills.clear();
     collections.clear();
   }

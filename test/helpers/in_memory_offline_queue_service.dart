@@ -16,6 +16,7 @@ class InMemoryOfflineDeliveryQueueService implements OfflineDeliveryQueueService
   final List<QueuedDelivery> _queue = [];
   final StreamController<int> _pendingCountController =
       StreamController<int>.broadcast();
+  String? _lastSyncError;
 
   InMemoryOfflineDeliveryQueueService(this.dataStore, [this.billingRepo]);
 
@@ -24,6 +25,16 @@ class InMemoryOfflineDeliveryQueueService implements OfflineDeliveryQueueService
 
   @override
   int get pendingCount => _queue.length;
+
+  @override
+  String? get lastSyncError => _lastSyncError;
+
+  void setLastSyncErrorForTest(String? error) {
+    _lastSyncError = error;
+    if (!_pendingCountController.isClosed) {
+      _pendingCountController.add(_queue.length);
+    }
+  }
 
   @override
   List<QueuedDelivery> getUnsyncedDeliveries() {
@@ -99,35 +110,51 @@ class InMemoryOfflineDeliveryQueueService implements OfflineDeliveryQueueService
 
   @override
   Future<int> syncQueueToSupabase() async {
+    _lastSyncError = null;
     final count = _queue.length;
     if (count == 0) return 0;
 
-    for (final item in _queue) {
-      final cust = dataStore.customers[item.customerId];
-      final rate = item.rate ?? cust?.ratePerLiter ?? 60.0;
+    try {
+      for (final item in _queue) {
+        if (item.sellerId.trim().isEmpty) {
+          _lastSyncError = 'Missing valid seller ID for delivery sync.';
+          if (!_pendingCountController.isClosed) {
+            _pendingCountController.add(_queue.length);
+          }
+          return 0;
+        }
+        final cust = dataStore.customers[item.customerId];
+        final rate = item.rate ?? cust?.ratePerLiter ?? 60.0;
 
-      if (billingRepo != null) {
-        await billingRepo!.recordDelivery(
-          customerId: item.customerId,
-          sellerId: item.sellerId,
-          milkType: item.milkType,
-          quantityLiters: item.quantityLiters,
-          quantityMl: item.quantityMl,
-          rate: rate,
-          date: item.deliveryDate,
-          shift: item.shift,
-          status: item.status,
-          notes: item.notes,
-        );
+        if (billingRepo != null) {
+          await billingRepo!.recordDelivery(
+            customerId: item.customerId,
+            sellerId: item.sellerId,
+            milkType: item.milkType,
+            quantityLiters: item.quantityLiters,
+            quantityMl: item.quantityMl,
+            rate: rate,
+            date: item.deliveryDate,
+            shift: item.shift,
+            status: item.status,
+            notes: item.notes,
+          );
+        }
       }
-    }
 
-    _queue.clear();
-    await _persistToPrefs();
-    if (!_pendingCountController.isClosed) {
-      _pendingCountController.add(0);
+      _queue.clear();
+      await _persistToPrefs();
+      if (!_pendingCountController.isClosed) {
+        _pendingCountController.add(0);
+      }
+      return count;
+    } catch (e) {
+      _lastSyncError = e.toString();
+      if (!_pendingCountController.isClosed) {
+        _pendingCountController.add(_queue.length);
+      }
+      return 0;
     }
-    return count;
   }
 
   Future<void> _persistToPrefs() async {
@@ -171,6 +198,7 @@ class InMemoryOfflineDeliveryQueueService implements OfflineDeliveryQueueService
 
   @override
   Future<void> clearQueue() async {
+    _lastSyncError = null;
     _queue.clear();
     await _persistToPrefs();
     if (!_pendingCountController.isClosed) {

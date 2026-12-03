@@ -10,7 +10,7 @@ class CustomerRepository {
   Future<List<Customer>> getAllCustomers() async {
     final data = await _client
         .from('customers')
-        .select('*, profiles!customers_user_id_fkey(full_name, phone), sellers(profiles(full_name)), delivery_routes(name)')
+        .select('*, profiles!customers_user_id_fkey(full_name, phone), sellers(profiles(full_name, phone)), delivery_routes(name)')
         .order('delivery_sequence', ascending: true);
 
     return (data as List).map((e) => Customer.fromJson(e)).toList();
@@ -56,7 +56,7 @@ class CustomerRepository {
   Future<Customer?> getCustomerByUserId(String userId) async {
     final data = await _client
         .from('customers')
-        .select('*, profiles!customers_user_id_fkey(full_name, phone), sellers(profiles(full_name)), delivery_routes(name)')
+        .select('*, profiles!customers_user_id_fkey(full_name, phone), sellers(profiles(full_name, phone)), delivery_routes(name)')
         .eq('user_id', userId)
         .maybeSingle();
 
@@ -68,7 +68,7 @@ class CustomerRepository {
   Future<Customer?> getCustomerById(String id) async {
     final data = await _client
         .from('customers')
-        .select('*, profiles!customers_user_id_fkey(full_name, phone), sellers(profiles(full_name)), delivery_routes(name)')
+        .select('*, profiles!customers_user_id_fkey(full_name, phone), sellers(profiles(full_name, phone)), delivery_routes(name)')
         .eq('id', id)
         .maybeSingle();
 

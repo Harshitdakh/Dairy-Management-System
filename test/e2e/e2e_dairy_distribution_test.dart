@@ -528,6 +528,21 @@ void main() {
 
       expect(webUri.toString(), startsWith('https://wa.me/919876543210?text=Test%20Bill'));
     });
+
+    test('T1.4.6: UPI Intent & QR code payload includes transaction reference (tr) for bill tracking', () {
+      final uri = buildUpiUriWithTr(
+        upiId: 'shreedairy@oksbi',
+        payeeName: 'Shree Krishna Dairy',
+        amount: 1250.00,
+        transactionNote: 'Milk Bill Nov 2026',
+        transactionRef: 'BILL-NOV-2026-101',
+      );
+
+      expect(uri.scheme, equals('upi'));
+      expect(uri.host, equals('pay'));
+      expect(uri.queryParameters['tr'], equals('BILL-NOV-2026-101'));
+      expect(uri.toString(), contains('tr=BILL-NOV-2026-101'));
+    });
   });
 
   group('Tier 1: Feature Coverage (R5 - Customer Vacation / Pause Guardrails)', () {
@@ -628,6 +643,273 @@ void main() {
 
       expect(rejected.status, equals('rejected'));
       expect(await harness.pauseRepo.isCustomerPausedOnDate('cust-201', DateTime.now().add(const Duration(days: 6))), isFalse);
+    });
+
+    test('T1.5.7: Morning cutoff (04:00 AM) vacation pause enforcement across same-day and future dates', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final tomorrow = today.add(const Duration(days: 1));
+
+      // Same-day before 04:00 AM (03:30 AM) -> Allowed
+      final beforeCutoff = DateTime(today.year, today.month, today.day, 3, 30);
+      final earlyPause = await harness.pauseRepo.createPauseRequest(
+        customerId: 'cust-201',
+        startDate: today,
+        endDate: today.add(const Duration(days: 2)),
+        reason: 'Early bird same-day pause',
+        submissionTime: beforeCutoff,
+      );
+      expect(earlyPause.id, isNotEmpty);
+      expect(earlyPause.status, equals('pending'));
+
+      // Same-day at or after 04:00 AM (04:30 AM) -> Disallowed with vernacular exception
+      final afterCutoff = DateTime(today.year, today.month, today.day, 4, 30);
+      expect(
+        () => harness.pauseRepo.createPauseRequest(
+          customerId: 'cust-202',
+          startDate: today,
+          endDate: today.add(const Duration(days: 2)),
+          reason: 'Late same-day pause attempt',
+          submissionTime: afterCutoff,
+        ),
+        throwsA(isA<ArgumentError>().having(
+          (e) => e.message,
+          'message',
+          contains('04:00'),
+        )),
+      );
+
+      // Future date (tomorrow) submitted after 04:00 AM (09:00 AM) -> Allowed anytime
+      final futureTime = DateTime(today.year, today.month, today.day, 9, 0);
+      final futurePause = await harness.pauseRepo.createPauseRequest(
+        customerId: 'cust-202',
+        startDate: tomorrow,
+        endDate: tomorrow.add(const Duration(days: 3)),
+        reason: 'Future holiday submitted late morning',
+        submissionTime: futureTime,
+      );
+      expect(futurePause.id, isNotEmpty);
+      expect(futurePause.startDate, equals(tomorrow));
+    });
+  });
+
+  group('Tier 1: Feature Coverage (R6 - Daily Milk Intake vs Delivered Volume Reconciliation)', () {
+    test('T1.6.1: Record milk intake assignments and verify total intake volume calculation', () async {
+      final today = DateTime.now();
+
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 25,
+        quantityMl: 500,
+        rate: 55.0,
+        date: today,
+      );
+
+      final intake = await harness.milkRepo.getTodayIntakeVolume(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      expect(intake, equals(25.5));
+    });
+
+    test('T1.6.2: Aggregate delivered volume across morning and evening delivery shifts', () async {
+      final today = DateTime.now();
+
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 2,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+        shift: 'morning',
+      );
+
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-102',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'buffalo',
+        quantityLiters: 1,
+        quantityMl: 500,
+        rate: 70.0,
+        date: today,
+        shift: 'evening',
+      );
+
+      final delivered = await harness.milkRepo.getTodayDeliveredVolume(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      // 2.0 (morning) + 1.5 (evening) = 3.5 Liters
+      expect(delivered, equals(3.5));
+    });
+
+    test('T1.6.3: Balanced state reconciliation when intake equals delivered volume', () async {
+      final today = DateTime.now();
+
+      // Intake: 10 Liters
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 10,
+        quantityMl: 0,
+        rate: 55.0,
+        date: today,
+      );
+
+      // Deliveries: 10 Liters
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 10,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+      );
+
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(10.0));
+      expect(recon.deliveredVolume, equals(10.0));
+      expect(recon.variance, equals(0.0));
+      expect(recon.status, equals('balanced'));
+      expect(recon.isBalanced, isTrue);
+    });
+
+    test('T1.6.4: Surplus inventory reconciliation when intake exceeds deliveries', () async {
+      final today = DateTime.now();
+
+      // Intake: 50 Liters
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 50,
+        quantityMl: 0,
+        rate: 55.0,
+        date: today,
+      );
+
+      // Deliveries: 42.5 Liters
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 42,
+        quantityMl: 500,
+        rate: 60.0,
+        date: today,
+      );
+
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(50.0));
+      expect(recon.deliveredVolume, equals(42.5));
+      expect(recon.variance, equals(7.5));
+      expect(recon.status, equals('surplus'));
+      expect(recon.hasSurplus, isTrue);
+    });
+
+    test('T1.6.5: Deficit reconciliation alert when deliveries exceed assigned intake', () async {
+      final today = DateTime.now();
+
+      // Intake: 20 Liters
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 20,
+        quantityMl: 0,
+        rate: 55.0,
+        date: today,
+      );
+
+      // Deliveries: 23 Liters
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 23,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+      );
+
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(20.0));
+      expect(recon.deliveredVolume, equals(23.0));
+      expect(recon.variance, equals(-3.0));
+      expect(recon.status, equals('shortage'));
+      expect(recon.hasShortage, isTrue);
+    });
+
+    test('T1.6.6: Multi-seller isolation in daily intake vs delivery reconciliation', () async {
+      final today = DateTime.now();
+
+      // Seller 1: 30L intake, 30L delivered -> balanced
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 30,
+        quantityMl: 0,
+        rate: 55.0,
+        date: today,
+      );
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 30,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+      );
+
+      // Seller 2: 40L intake, 35L delivered -> surplus (+5L)
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller2Id,
+        milkType: 'buffalo',
+        quantityLiters: 40,
+        quantityMl: 0,
+        rate: 70.0,
+        date: today,
+      );
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-201',
+        sellerId: DairyTestFixtures.seller2Id,
+        milkType: 'buffalo',
+        quantityLiters: 35,
+        quantityMl: 0,
+        rate: 70.0,
+        date: today,
+      );
+
+      final recon1 = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+      final recon2 = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller2Id,
+        date: today,
+      );
+
+      expect(recon1.status, equals('balanced'));
+      expect(recon1.variance, equals(0.0));
+      expect(recon2.status, equals('surplus'));
+      expect(recon2.variance, equals(5.0));
     });
   });
 
@@ -1158,6 +1440,143 @@ void main() {
       expect(seller1Pauses.length, equals(1));
       expect(seller2Pauses, isEmpty);
     });
+
+    test('T2.5.7: Morning cutoff exact boundary condition at 03:59:59 AM vs 04:00:00 AM', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+
+      // 03:59:59 AM -> Allowed
+      final allowedTime = DateTime(today.year, today.month, today.day, 3, 59, 59);
+      final allowed = await harness.pauseRepo.createPauseRequest(
+        customerId: 'cust-101',
+        startDate: today,
+        endDate: today.add(const Duration(days: 1)),
+        reason: 'One second before cutoff',
+        submissionTime: allowedTime,
+      );
+      expect(allowed.id, isNotEmpty);
+
+      // 04:00:00 AM -> Rejected
+      final rejectedTime = DateTime(today.year, today.month, today.day, 4, 0, 0);
+      expect(
+        () => harness.pauseRepo.createPauseRequest(
+          customerId: 'cust-102',
+          startDate: today,
+          endDate: today.add(const Duration(days: 1)),
+          reason: 'Exact cutoff second',
+          submissionTime: rejectedTime,
+        ),
+        throwsA(isA<ArgumentError>().having(
+          (e) => e.message,
+          'message',
+          contains('04:00'),
+        )),
+      );
+    });
+  });
+
+  group('Tier 2: Boundary & Corner Cases (R6 - Daily Reconciliation Boundaries)', () {
+    test('T2.6.1: Zero intake volume with zero deliveries evaluates to balanced state with zero variance', () async {
+      final today = DateTime.now();
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: 'non-existent-seller',
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(0.0));
+      expect(recon.deliveredVolume, equals(0.0));
+      expect(recon.variance, equals(0.0));
+      expect(recon.status, equals('balanced'));
+      expect(recon.isBalanced, isTrue);
+    });
+
+    test('T2.6.2: High-precision sub-liter volume reconciliation with fractional milliliter steppers', () async {
+      final today = DateTime.now();
+
+      // Intake: 5L 750ml = 5.750 Liters
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 5,
+        quantityMl: 750,
+        rate: 55.0,
+        date: today,
+      );
+
+      // Deliveries: 3 stops with steppers (250ml + 500ml + 5L) = 5.750 Liters
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 5,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+      );
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-102',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 0,
+        quantityMl: 500,
+        rate: 60.0,
+        date: today,
+      );
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-103',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 0,
+        quantityMl: 250,
+        rate: 60.0,
+        date: today,
+      );
+
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(5.75));
+      expect(recon.deliveredVolume, equals(5.75));
+      expect(recon.variance, equals(0.0));
+      expect(recon.isBalanced, isTrue);
+      expect(recon.status, equals('balanced'));
+    });
+
+    test('T2.6.3: Large volume round reconciliation (10,000 Liters) without float drift', () async {
+      final today = DateTime.now();
+
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.adminOwnerId,
+        milkType: 'cow',
+        quantityLiters: 10000,
+        quantityMl: 0,
+        rate: 50.0,
+        date: today,
+      );
+
+      await harness.billingRepo.recordDelivery(
+        customerId: 'bulk-cust-1',
+        sellerId: DairyTestFixtures.adminOwnerId,
+        milkType: 'cow',
+        quantityLiters: 9999,
+        quantityMl: 750,
+        rate: 52.0,
+        date: today,
+      );
+
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.adminOwnerId,
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(10000.0));
+      expect(recon.deliveredVolume, equals(9999.75));
+      expect(recon.variance, equals(0.25));
+      expect(recon.status, equals('surplus'));
+      expect(recon.hasSurplus, isTrue);
+    });
   });
 
   // ===========================================================================
@@ -1359,6 +1778,63 @@ void main() {
       // Owner selects Route South
       final routeSouth = await harness.routeRepo.getRouteById('route-south');
       expect(routeSouth!.sellerId, equals(DairyTestFixtures.adminOwnerId));
+    });
+
+    test('T3.9: Daily Intake Assignment + Route Delivery Round + Live Daily Reconciliation Balance (R1 + R3 + M1)', () async {
+      final today = DateTime.now();
+
+      // Step 1: Assign 10.0L morning intake
+      await harness.milkRepo.createAssignment(
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 10,
+        quantityMl: 0,
+        rate: 55.0,
+        date: today,
+      );
+
+      // Step 2: Deliver 8.5L on route (Stop 1: 5.0L, Stop 2: 3.5L)
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 5,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+        shift: 'morning',
+      );
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-102',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 3,
+        quantityMl: 500,
+        rate: 60.0,
+        date: today,
+        shift: 'morning',
+      );
+
+      // Step 3: Stop 3 skipped (1.5L skipped)
+      await harness.billingRepo.recordSkippedDelivery(
+        customerId: 'cust-103',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        date: today,
+        shift: 'morning',
+      );
+
+      // Step 4: Reconcile daily balance
+      final recon = await harness.milkRepo.getDailyReconciliation(
+        sellerId: DairyTestFixtures.seller1Id,
+        date: today,
+      );
+
+      expect(recon.intakeVolume, equals(10.0));
+      expect(recon.deliveredVolume, equals(8.5));
+      expect(recon.variance, equals(1.5));
+      expect(recon.status, equals('surplus'));
+      expect(recon.hasSurplus, isTrue);
     });
   });
 
@@ -1692,6 +2168,62 @@ void main() {
       expect(morningLiters, equals(5.5));
       expect(eveningLiters, equals(4.0));
       expect(morningLiters + eveningLiters, equals(9.5));
+    });
+
+    test('T4.6: Scenario 6 - Same-Day Late Pause Rejection at 04:05 AM & Morning Dispatch Continuity', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final lateSubmission = DateTime(today.year, today.month, today.day, 4, 5, 0);
+
+      // 1. Customer wakes up late and attempts same-day pause at 04:05 AM -> Disallowed with vernacular exception
+      expect(
+        () => harness.pauseRepo.createPauseRequest(
+          customerId: 'cust-101',
+          startDate: today,
+          endDate: today.add(const Duration(days: 2)),
+          reason: 'Late emergency leave',
+          submissionTime: lateSubmission,
+        ),
+        throwsA(isA<ArgumentError>().having(
+          (e) => e.message,
+          'message',
+          contains('04:00'),
+        )),
+      );
+
+      // 2. Customer defers start date to tomorrow (allowed anytime)
+      final tomorrow = today.add(const Duration(days: 1));
+      final pause = await harness.pauseRepo.createPauseRequest(
+        customerId: 'cust-101',
+        startDate: tomorrow,
+        endDate: tomorrow.add(const Duration(days: 2)),
+        reason: 'Deferred pause starting tomorrow',
+        submissionTime: lateSubmission,
+      );
+      expect(pause.id, isNotEmpty);
+      expect(pause.startDate, equals(tomorrow));
+
+      // 3. Morning milk round proceeds for today without pause lockout
+      expect(await harness.pauseRepo.isCustomerPausedOnDate('cust-101', today), isFalse);
+
+      await harness.billingRepo.recordDelivery(
+        customerId: 'cust-101',
+        sellerId: DairyTestFixtures.seller1Id,
+        milkType: 'cow',
+        quantityLiters: 1.0,
+        quantityMl: 0,
+        rate: 60.0,
+        date: today,
+        shift: 'morning',
+      );
+
+      final deliveries = await harness.billingRepo.getDeliveries(
+        customerId: 'cust-101',
+        month: today,
+      );
+      expect(deliveries.length, equals(1));
+      expect(deliveries.first.totalLiters, equals(1.0));
+      expect(deliveries.first.isDelivered, isTrue);
     });
   });
 }

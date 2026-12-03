@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-900" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>MilkHub - Delivery Partner Profile</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#111827",
+            "secondary": "#00687a",
+            "surface-dark-elevated": "#1C1F24",
+            "primary": "#a73a00",
+            "tertiary-container": "#dc790a",
+            "on-surface-variant": "#5b4137",
+            "text-muted": "#9CA3AF",
+            "outline-variant": "#e4beb1",
+            "surface": "#FFFFFF",
+            "primary-fixed": "#ffdbce",
+            "cow-milk-bg": "#FEF3C7",
+            "on-background": "#151c27",
+            "success": "#10B981",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-secondary-fixed-variant": "#004e5c",
+            "surface-container-high": "#e2e8f8",
+            "on-tertiary-fixed": "#2f1500",
+            "surface-bright": "#f9f9ff",
+            "outline": "#8f7065",
+            "surface-dim": "#d3daea",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-primary-fixed": "#370e00",
+            "on-surface-dark": "#F9FAFB",
+            "primary-light": "#FFF1EB",
+            "on-primary-fixed-variant": "#802a00",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "warning-bg": "#FEF3C7",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "tertiary": "#904d00",
+            "error-bg": "#FEE2E2",
+            "on-secondary-fixed": "#001f26",
+            "surface-dark": "#121417",
+            "buffalo-milk": "#06B6D4",
+            "on-secondary-container": "#006172",
+            "text-secondary": "#6B7280",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-variant": "#dce2f3",
+            "primary-dark": "#E04F00",
+            "error-container": "#ffdad6",
+            "surface-container": "#e7eefe",
+            "surface-container-highest": "#dce2f3",
+            "inverse-surface": "#2a313d",
+            "tertiary-fixed": "#ffdcc3",
+            "background": "#F8F9FA",
+            "primary-fixed-dim": "#ffb59a",
+            "secondary-container": "#57dffe",
+            "on-tertiary-container": "#462200",
+            "warning": "#F59E0B",
+            "border-dark": "#2A2E35",
+            "surface-container-low": "#f0f3ff",
+            "surface-tint": "#a73a00",
+            "error": "#EF4444",
+            "secondary-fixed": "#acedff",
+            "on-secondary": "#ffffff",
+            "buffalo-milk-bg": "#CFFAFE",
+            "on-primary-container": "#521800",
+            "inverse-primary": "#ffb59a",
+            "cow-milk": "#D97706",
+            "primary-container": "#FF5C00",
+            "on-primary": "#ffffff",
+            "success-bg": "#ECFDF5",
+            "border": "#F0F1F4"
+          },
+          fontFamily: {
+            sans: ["Work Sans", "sans-serif"],
+            body: ["Work Sans", "sans-serif"],
+            heading: ["Work Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Work Sans', sans-serif;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-0 md:p-6 antialiased font-sans">
+<!-- Realistic iPhone Frame Mockup Container -->
+<div class="relative w-full max-w-[412px] h-[892px] bg-[#121417] rounded-[50px] p-3 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.12),0_0_40px_rgba(255,92,0,0.15)] flex flex-col overflow-hidden">
+<!-- iPhone Inner Screen Canvas -->
+<div class="relative w-full h-full bg-[#F8F9FA] rounded-[42px] overflow-hidden flex flex-col border border-black/10 select-none">
+<!-- Top Dynamic Island & iOS Status Bar -->
+<div class="shrink-0 pt-3 px-7 flex items-center justify-between z-30 bg-transparent">
+<span class="text-[14px] font-semibold tracking-tight text-gray-900">9:41</span>
+<!-- Dynamic Island Cutout -->
+<div class="w-28 h-6 bg-black rounded-full mx-auto flex items-center justify-center relative -mt-0.5">
+<div class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-800 ml-auto mr-2.5"></div>
+</div>
+<div class="flex items-center gap-1.5 text-gray-900">
+<span class="material-symbols-outlined text-[15px] font-bold">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[15px] font-bold">wifi</span>
+<span class="material-symbols-outlined text-[17px] font-bold">battery_full</span>
+</div>
+</div>
+<!-- App Header / Navigation Bar -->
+<header class="shrink-0 px-4 pt-2.5 pb-2.5 bg-[#F8F9FA]/90 backdrop-blur-md z-20 flex items-center justify-between border-b border-[#F0F1F4]">
+<div class="flex items-center gap-3">
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-white border border-[#F0F1F4] shadow-sm flex items-center justify-center text-gray-800 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center gap-1.5">
+<h1 class="text-[17px] font-bold text-gray-900 leading-snug">Delivery Partner Profile</h1>
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+</div>
+<p class="text-[11px] font-medium text-gray-500">डिलीवरी पार्टनर • Morning Route #4</p>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-xl bg-white border border-[#F0F1F4] text-gray-700 shadow-sm flex items-center gap-1 active:scale-95 transition-transform" id="help-btn">
+<span class="material-symbols-outlined text-[16px] text-[#EF4444]">help_outline</span>
+<span class="text-[12px] font-semibold">Help</span>
+</button>
+</header>
+<!-- Scrollable Main Screen Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-28 space-y-3.5">
+<!-- 1. Milkman Hero Card -->
+<div class="relative bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4] overflow-hidden">
+<div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-amber-100/50 blur-xl pointer-events-none"></div>
+<div class="relative flex items-start gap-3.5">
+<!-- Avatar with Verified Badge -->
+<div class="relative shrink-0">
+<div class="w-[72px] h-[72px] rounded-2xl overflow-hidden bg-slate-100 border border-amber-100 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Ramesh Kumar delivery partner portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoBEwPtE5TiLizdvoT431mIN2TPuurYuEXbjgzZJa8xzyo1zjqYY16eC3CKnN3uXifvbfYx6rWCtSxN7QoGlUgs7HUnqjUp0DRHvDaMBBIHLWZ-3FEjVlT-Obg3Xrv7yjxk9X2NqIoC479kP2tC8FKHrLELiyQYSg0JkngaL_LbWScfq1lxhE_a8uRKJXz_ZrOuTwnQZBHyvCyQyh5BuVoatvgiakKCp7rhKrFC6rU"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#10B981] text-white flex items-center justify-center shadow ring-2 ring-white">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+</div>
+</div>
+<!-- Identity Info -->
+<div class="flex-1 min-w-0 pt-0.5">
+<div class="flex items-center justify-between gap-1">
+<h2 class="text-[18px] font-bold text-gray-900 truncate">Ramesh Kumar</h2>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  4.9
+                </span>
+</div>
+<p class="text-[12px] font-medium text-gray-500 mt-0.5">रमेश कुमार • #DLV-4092</p>
+<div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-md bg-[#F8F9FA] text-gray-600 text-[11px] font-medium border border-gray-100">
+<span class="material-symbols-outlined text-[13px] text-[#FF5C00]">route</span>
+<span class="truncate">Indirapuram Morning Route #4</span>
+</div>
+</div>
+</div>
+<!-- Quick Stats Row -->
+<div class="grid grid-cols-3 gap-2 mt-3.5 py-2.5 px-2 bg-[#F8F9FA] rounded-xl border border-gray-100 text-center">
+<div>
+<p class="text-[10px] font-semibold text-gray-400 tracking-wider uppercase">DELIVERIES</p>
+<p class="text-[14px] font-bold text-gray-900 mt-0.5">420+ runs</p>
+</div>
+<div class="border-x border-gray-200">
+<p class="text-[10px] font-semibold text-gray-400 tracking-wider uppercase">ON-TIME</p>
+<p class="text-[14px] font-bold text-emerald-600 mt-0.5">99.4%</p>
+</div>
+<div>
+<p class="text-[10px] font-semibold text-gray-400 tracking-wider uppercase">TENURE</p>
+<p class="text-[14px] font-bold text-gray-900 mt-0.5">3+ Years</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-3 gap-2 mt-3.5">
+<a class="h-11 rounded-xl bg-[#FF5C00] text-white flex items-center justify-center gap-1.5 font-semibold text-[13px] shadow-[0_4px_12px_rgba(255,92,0,0.25)] active:scale-95 transition-transform" href="tel:+919876543210">
+<span class="material-symbols-outlined text-[17px]">call</span>
+<span>Call</span>
+</a>
+<button class="h-11 rounded-xl bg-[#121417] text-white flex items-center justify-center gap-1.5 font-semibold text-[13px] shadow-sm active:scale-95 transition-transform" id="msg-btn">
+<span class="material-symbols-outlined text-[17px]">chat</span>
+<span>Message</span>
+</button>
+<button class="h-11 rounded-xl bg-[#FEF3C7] text-[#D97706] border border-amber-200 flex items-center justify-center gap-1 font-semibold text-[13px] active:scale-95 transition-transform" id="tip-btn">
+<span class="material-symbols-outlined text-[17px]">volunteer_activism</span>
+<span>Tip ₹20</span>
+</button>
+</div>
+</div>
+<!-- 2. Morning Run Live Schedule & Timing -->
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#FFF1EB] text-[#FF5C00] flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">alarm_on</span>
+</div>
+<div>
+<h3 class="text-[15px] font-bold text-gray-900">Morning Run Window</h3>
+<p class="text-[11px] font-medium text-gray-400">दैनिक प्रातः कालीन आपूर्ति चक्र</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#ECFDF5] text-emerald-600 text-[11px] font-semibold flex items-center gap-1 border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+              Vehicle Active
+            </span>
+</div>
+<!-- Time Window Spec -->
+<div class="flex items-center justify-between mt-3 p-3 rounded-xl bg-[#F8F9FA] border border-gray-100">
+<div>
+<span class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Expected Slot</span>
+<p class="text-[15px] font-bold text-gray-900 mt-0.5">05:30 AM – 07:00 AM</p>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Avg Doorstep</span>
+<p class="text-[15px] font-bold text-[#FF5C00] mt-0.5">06:18 AM</p>
+</div>
+</div>
+<!-- Live Route Drops Progress -->
+<div class="mt-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-[12px] font-medium text-gray-600">Progress: 14 of 32 drops completed</span>
+<span class="text-[12px] font-bold text-[#FF5C00]">43%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-gray-100 overflow-hidden">
+<div class="h-full bg-[#FF5C00] rounded-full" style="width: 43.75%;"></div>
+</div>
+</div>
+<!-- Stepper Timeline -->
+<div class="mt-4 flex items-center justify-between relative px-2">
+<div class="absolute left-6 right-6 top-3 h-0.5 bg-gray-200 -z-0"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<span class="text-[11px] font-semibold text-gray-700 mt-1">Shipra Sun</span>
+<span class="text-[10px] font-medium text-emerald-600">Delivered</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-[#FF5C00] text-white flex items-center justify-center shadow-md ring-4 ring-[#FFF1EB]">
+<span class="material-symbols-outlined text-[15px]">home_pin</span>
+</div>
+<span class="text-[11px] font-bold text-gray-900 mt-0.5">Flat 302</span>
+<span class="text-[10px] font-bold text-[#FF5C00]">Next Drop</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] font-bold">
+                3
+              </div>
+<span class="text-[11px] font-medium text-gray-400 mt-1">Orange Cty</span>
+<span class="text-[10px] font-medium text-gray-400">Pending</span>
+</div>
+</div>
+</div>
+<!-- 3. Source Farm & Quality Verification -->
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<h3 class="text-[15px] font-bold text-gray-900">Source Farm &amp; Quality</h3>
+<p class="text-[11px] font-medium text-gray-400">फार्म एवं शुद्धता प्रमाणन</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-[#CFFAFE] text-[#00687a] text-[11px] font-semibold border border-cyan-200">FSSAI Certified</span>
+</div>
+<!-- Farm Snapshot -->
+<div class="flex items-center gap-3 mt-3 p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100">
+<div class="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-gray-200">
+<img class="w-full h-full object-cover" data-alt="Ramesh Dairy Farm Gaushala cows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc-0e0UJe_Hg-275DKknGRJ6BYvOy7GpdOWtIkyuBbGPIy1grkjrsACWWVUns1jqjv2aO1J8pyRL-hxZQtjKOapQVyBYNohtEo8OcuYy8QFWMAnu2WAHYBbEqFdtKN3OJoV4JR0KDCOusBKAoKOtKH8ne4uL0O8kTxqggHzCg9XwMtFYw5CfHTLE5K-OJvDPjryZVLLz2J5FGzJ9c4ZjBlEblOgppdeO01ibX2VkBP"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[13px] font-bold text-gray-900 truncate">Ramesh Dairy Farm &amp; Gaushala</p>
+<p class="text-[11px] text-gray-500 truncate">Sector 63, Noida Greens • 4.2 km from hub</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#D97706] text-[10px] font-semibold">Gir &amp; Sahiwal (24)</span>
+<span class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] font-semibold">A2 Vedic Care</span>
+</div>
+</div>
+</div>
+<!-- Today's Quality Testing Lab Metrics -->
+<div class="mt-3 grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100">
+<div class="flex items-center justify-between text-gray-400 text-[11px] font-semibold">
+<span>FAT CONTENT</span>
+<span class="material-symbols-outlined text-[15px] text-[#D97706]">water_drop</span>
+</div>
+<p class="text-[18px] font-bold text-gray-900 mt-0.5">4.2%</p>
+<p class="text-[10px] font-medium text-emerald-600 mt-0.5">Optimal purity standard</p>
+</div>
+<div class="p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100">
+<div class="flex items-center justify-between text-gray-400 text-[11px] font-semibold">
+<span>SNF DENSITY</span>
+<span class="material-symbols-outlined text-[15px] text-cyan-600">science</span>
+</div>
+<p class="text-[18px] font-bold text-gray-900 mt-0.5">8.8%</p>
+<p class="text-[10px] font-medium text-emerald-600 mt-0.5">Certified pure solids</p>
+</div>
+</div>
+<!-- Today's Lab Tag -->
+<div class="mt-2.5 p-2 rounded-lg bg-[#ECFDF5] border border-emerald-100 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">fact_check</span>
+<span class="text-[11px] text-emerald-700 font-semibold">Batch #DL-0402 Tested at 03:45 AM</span>
+</div>
+<span class="material-symbols-outlined text-[15px] text-emerald-600">arrow_forward_ios</span>
+</div>
+</div>
+<!-- 4. Gate & Delivery Preferences Set with Ramesh -->
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-gray-100 text-gray-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<div>
+<h3 class="text-[15px] font-bold text-gray-900">Doorstep Agreement</h3>
+<p class="text-[11px] font-medium text-gray-400">रिफिल व गेट निर्देश</p>
+</div>
+</div>
+<button class="text-[12px] font-bold text-[#FF5C00]">Edit</button>
+</div>
+<div class="mt-3 flex flex-col gap-2">
+<div class="p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#FF5C00] text-[18px] mt-0.5">door_back</span>
+<div class="flex-1">
+<p class="text-[12px] font-bold text-gray-900">Drop at Wall Hook</p>
+<p class="text-[11px] text-gray-500 leading-snug">Place milk pouch/bottle into the cloth insulated bag on the grill hook.</p>
+</div>
+</div>
+<div class="p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#D97706] text-[18px] mt-0.5">notifications_active</span>
+<div class="flex-1">
+<p class="text-[12px] font-bold text-gray-900">Ring bell once (घंटी एक बार)</p>
+<p class="text-[11px] text-gray-500 leading-snug">Soft chime confirmation between 06:00 and 06:30 AM only.</p>
+</div>
+</div>
+<!-- Glass Bottle Exchange Tracker -->
+<div class="p-2.5 rounded-xl bg-[#CFFAFE]/40 border border-cyan-100 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cyan-700 text-[20px]">recycling</span>
+<div>
+<p class="text-[12px] font-bold text-gray-900">12 Glass Bottles Exchanged</p>
+<p class="text-[10px] text-gray-500">0 pending returns with Ramesh</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-white text-[11px] font-bold text-gray-700 shadow-2xs border border-gray-200">Clean Ledger</span>
+</div>
+</div>
+</div>
+<!-- 5. Compliments & Customer Badges -->
+<div class="bg-white rounded-2xl p-4 shadow-sm border border-[#F0F1F4]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">military_tech</span>
+</div>
+<div>
+<h3 class="text-[15px] font-bold text-gray-900">Partner Badges</h3>
+<p class="text-[11px] font-medium text-gray-400">ग्राहकों द्वारा प्रशंसा</p>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-gray-400">98 Reviews</span>
+</div>
+<div class="mt-3 flex flex-wrap gap-1.5">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#D97706] text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">schedule</span>
+<span>Super Punctual (समय का पाबंद) • 64</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECFDF5] text-emerald-700 text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">eco</span>
+<span>Careful Fresh Handling • 48</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#CFFAFE] text-cyan-800 text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">sentiment_satisfied</span>
+<span>Polite &amp; Courteous • 39</span>
+</div>
+</div>
+<!-- Review Quote -->
+<div class="mt-3 p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100 flex items-start gap-2.5">
+<div class="w-6 h-6 rounded-full bg-[#FF5C00] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+              A
+            </div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-bold text-gray-900">Ananya Sharma (Flat 401)</span>
+<span class="text-[10px] text-gray-400">Yesterday</span>
+</div>
+<p class="text-[11px] text-gray-600 mt-0.5 leading-snug">
+                "Ramesh bhaiya is always on time even in heavy winter mornings! Milk is fresh, seal intact, and he always rings the bell as instructed."
+              </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Signature MilkHub Floating Dark Dock Bar -->
+<div class="absolute bottom-5 inset-x-4 z-40 pointer-events-none">
+<nav class="pointer-events-auto h-[62px] bg-[#121417] rounded-full px-3 shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex items-center justify-between relative border border-white/10">
+<!-- Home -->
+<a class="flex-1 flex flex-col items-center justify-center h-full text-gray-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-[10px] font-medium mt-0.5">Home</span>
+</a>
+<!-- Orders -->
+<a class="flex-1 flex flex-col items-center justify-center h-full text-gray-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="text-[10px] font-medium mt-0.5">Orders</span>
+</a>
+<!-- Elevated Center Plus Action Button -->
+<div class="flex-1 flex items-center justify-center relative">
+<a aria-label="Create Subscription" class="absolute -top-5 w-[48px] h-[48px] rounded-full bg-[#FF5C00] text-white shadow-[0_8px_20px_rgba(255,92,0,0.4)] flex items-center justify-center active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</a>
+</div>
+<!-- Wallet -->
+<a class="flex-1 flex flex-col items-center justify-center h-full text-gray-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-[10px] font-medium mt-0.5">Wallet</span>
+</a>
+<!-- Profile Active -->
+<a aria-current="page" class="flex-1 flex flex-col items-center justify-center h-full text-[#FF5C00] font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-semibold mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<!-- iOS Native Home Indicator Bar -->
+<div class="absolute bottom-1 inset-x-0 h-4 flex items-center justify-center pointer-events-none z-50">
+<div class="w-32 h-1 bg-black/40 rounded-full"></div>
+</div>
+<!-- Interactive Slide Toast -->
+<div class="absolute bottom-24 left-4 right-4 z-50 bg-[#121417] text-white p-3 rounded-xl shadow-2xl flex items-center justify-between transition-all duration-300 opacity-0 pointer-events-none translate-y-3" id="action-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>
+<span class="text-[12px] font-medium" id="action-toast-text">Action completed successfully</span>
+</div>
+<button class="text-gray-400 hover:text-white" id="close-toast">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+    (function() {
+      const tipBtn = document.getElementById('tip-btn');
+      const msgBtn = document.getElementById('msg-btn');
+      const helpBtn = document.getElementById('help-btn');
+      const toast = document.getElementById('action-toast');
+      const toastText = document.getElementById('action-toast-text');
+      const closeToast = document.getElementById('close-toast');
+
+      let timer = null;
+      function notify(msg) {
+        if (!toast || !toastText) return;
+        clearTimeout(timer);
+        toastText.textContent = msg;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        timer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      if (tipBtn) tipBtn.addEventListener('click', () => notify('₹20 added to Ramesh Kumar\'s tip wallet!'));
+      if (msgBtn) msgBtn.addEventListener('click', () => notify('Opening encrypted chat with Ramesh...'));
+      if (helpBtn) helpBtn.addEventListener('click', () => notify('Connecting with MilkHub route supervisor...'));
+      if (closeToast) closeToast.addEventListener('click', () => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      });
+    })();
+  </script>
+</body></html>

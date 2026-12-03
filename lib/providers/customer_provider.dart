@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/customer.dart';
 import '../services/customer_repository.dart';
+import 'auth_provider.dart';
 
 /// Repository provider
 final customerRepositoryProvider = Provider<CustomerRepository>((ref) {
@@ -10,6 +11,8 @@ final customerRepositoryProvider = Provider<CustomerRepository>((ref) {
 
 /// All customers (admin view)
 final allCustomersProvider = FutureProvider<List<Customer>>((ref) async {
+  final userId = ref.watch(profileProvider.select((p) => p.valueOrNull?.id));
+  if (userId == null) return [];
   final repo = ref.read(customerRepositoryProvider);
   return await repo.getAllCustomers();
 });
@@ -35,7 +38,7 @@ final customersByRouteProvider =
 
 /// Current customer (for logged-in customer user)
 final currentCustomerProvider = FutureProvider<Customer?>((ref) async {
-  final userId = Supabase.instance.client.auth.currentUser?.id;
+  final userId = ref.watch(profileProvider.select((p) => p.valueOrNull?.id));
   if (userId == null) return null;
   final repo = ref.read(customerRepositoryProvider);
   return await repo.getCustomerByUserId(userId);
@@ -43,6 +46,8 @@ final currentCustomerProvider = FutureProvider<Customer?>((ref) async {
 
 /// Customer count
 final customerCountProvider = FutureProvider<int>((ref) async {
+  final userId = ref.watch(profileProvider.select((p) => p.valueOrNull?.id));
+  if (userId == null) return 0;
   final repo = ref.read(customerRepositoryProvider);
   return await repo.getCustomerCount();
 });

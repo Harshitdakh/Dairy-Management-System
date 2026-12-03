@@ -9,6 +9,7 @@ import 'package:milk_hub/models/customer.dart';
 import 'package:milk_hub/models/delivery_pause.dart';
 import 'package:milk_hub/models/milk_delivery.dart';
 import 'package:milk_hub/providers/pause_provider.dart';
+import 'package:milk_hub/services/pause_repository.dart';
 import 'package:milk_hub/services/upi_payment_service.dart';
 
 import '../helpers/dairy_test_fixtures.dart';
@@ -26,9 +27,14 @@ void main() {
   });
 
   setUp(() {
+    PauseRepository.clock = () => DateTime(2026, 11, 17, 3, 0);
     dataStore = InMemoryDairyDataStore();
     dataStore.seedDefaults();
     pauseRepo = InMemoryPauseRepository(dataStore);
+  });
+
+  tearDown(() {
+    PauseRepository.clock = DateTime.now;
   });
 
   Widget createTestWidget(
@@ -208,6 +214,130 @@ void main() {
       expect(pause1.id, isNotEmpty);
       expect(pause2.id, isNotEmpty);
       expect(pause1.id, isNot(equals(pause2.id)));
+    });
+  });
+
+  group('Group 1B: 04:00 AM Morning Vacation Pause Cutoff Enforcement', () {
+    test('T1B.1: Morning cutoff hour constant is strictly 4 (04:00 AM)', () {
+      expect(InMemoryPauseRepository.morningCutoffHour, equals(4));
+    });
+
+    test('T1B.2: isPastMorningCutoff boundary evaluation across clock hours', () {
+      final base = DateTime(2026, 11, 16);
+      expect(InMemoryPauseRepository.isPastMorningCutoff(base.add(const Duration(hours: 0))), isFalse);
+      expect(InMemoryPauseRepository.isPastMorningCutoff(base.add(const Duration(hours: 3, minutes: 59, seconds: 59))), isFalse);
+      expect(InMemoryPauseRepository.isPastMorningCutoff(base.add(const Duration(hours: 4, minutes: 0, seconds: 0))), isTrue);
+      expect(InMemoryPauseRepository.isPastMorningCutoff(base.add(const Duration(hours: 4, minutes: 0, seconds: 1))), isTrue);
+      expect(InMemoryPauseRepository.isPastMorningCutoff(base.add(const Duration(hours: 10, minutes: 30))), isTrue);
+      expect(InMemoryPauseRepository.isPastMorningCutoff(base.add(const Duration(hours: 23, minutes: 59))), isTrue);
+    });
+
+    test('T1B.3: Same-day pause submitted BEFORE 04:00 AM (03:30 AM) succeeds', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final earlyMorning = DateTime(today.year, today.month, today.day, 3, 30);
+
+      final pause = await pauseRepo.createPauseRequest(
+        customerId: 'cust-101',
+        startDate: today,
+        endDate: today.add(const Duration(days: 2)),
+        reason: 'Early morning urgent pause',
+        submissionTime: earlyMorning,
+      );
+
+      expect(pause.id, isNotEmpty);
+      expect(pause.status, equals('pending'));
+      expect(pause.startDate, equals(today));
+    });
+
+    test('T1B.4: Same-day pause submitted AT 04:00:00 AM is rejected with vernacular exception', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final exactCutoff = DateTime(today.year, today.month, today.day, 4, 0, 0);
+
+      expect(
+        () => pauseRepo.createPauseRequest(
+          customerId: 'cust-101',
+          startDate: today,
+          endDate: today.add(const Duration(days: 2)),
+          reason: 'Cutoff boundary attempt',
+          submissionTime: exactCutoff,
+        ),
+        throwsA(isA<ArgumentError>().having(
+          (e) => e.message,
+          'message',
+          contains('04:00'),
+        )),
+      );
+    });
+
+    test('T1B.5: Same-day pause submitted AFTER 04:00 AM (06:30 AM) is rejected with vernacular exception', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final afterCutoff = DateTime(today.year, today.month, today.day, 6, 30);
+
+      expect(
+        () => pauseRepo.createPauseRequest(
+          customerId: 'cust-101',
+          startDate: today,
+          endDate: today.add(const Duration(days: 1)),
+          reason: 'Late morning wake up',
+          submissionTime: afterCutoff,
+        ),
+        throwsA(isA<ArgumentError>().having(
+          (e) => e.message,
+          'message',
+          contains('04:00'),
+        )),
+      );
+    });
+
+    test('T1B.6: Future start date submitted AFTER 04:00 AM (14:30 PM) is allowed anytime', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final tomorrow = today.add(const Duration(days: 1));
+      final afternoon = DateTime(today.year, today.month, today.day, 14, 30);
+
+      final pause = await pauseRepo.createPauseRequest(
+        customerId: 'cust-101',
+        startDate: tomorrow,
+        endDate: tomorrow.add(const Duration(days: 3)),
+        reason: 'Future holiday planned in afternoon',
+        submissionTime: afternoon,
+      );
+
+      expect(pause.id, isNotEmpty);
+      expect(pause.status, equals('pending'));
+      expect(pause.startDate, equals(tomorrow));
+    });
+
+    test('T1B.7: Precise 1-second boundary test around 04:00:00 AM', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+
+      // 03:59:59 -> Must succeed
+      final beforeCutoff = DateTime(today.year, today.month, today.day, 3, 59, 59);
+      final pause = await pauseRepo.createPauseRequest(
+        customerId: 'cust-102',
+        startDate: today,
+        endDate: today,
+        reason: 'Last second allowed pause',
+        submissionTime: beforeCutoff,
+      );
+      expect(pause.id, isNotEmpty);
+
+      // 04:00:00 -> Must throw ArgumentError
+      final atCutoff = DateTime(today.year, today.month, today.day, 4, 0, 0);
+      expect(
+        () => pauseRepo.createPauseRequest(
+          customerId: 'cust-103',
+          startDate: today,
+          endDate: today,
+          reason: 'Exact cutoff second rejected',
+          submissionTime: atCutoff,
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
     });
   });
 

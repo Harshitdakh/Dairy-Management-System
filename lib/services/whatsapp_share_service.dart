@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'upi_payment_service.dart';
 
-/// WhatsApp Invoicing and deep linking service for Milk HUB.
+/// WhatsApp Invoicing and deep linking service for Milk Hub.
 ///
 /// Formats bilingual Indian dairy bills with Devanagari Hindi headers,
 /// customer volume metrics, and embedded NPCI UPI intent links.

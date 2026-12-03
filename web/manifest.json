@@ -1,11 +1,11 @@
 {
-    "name": "milk_hub",
-    "short_name": "milk_hub",
+    "name": "Milk Hub",
+    "short_name": "Milk Hub",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Smart Dairy Distribution Management",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

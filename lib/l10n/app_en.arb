@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Milk HUB",
+  "appTitle": "Milk Hub",
   "@appTitle": {
     "description": "Application title displayed in headers and app bar"
   },
@@ -541,5 +541,611 @@
   "quickDeliver": "Deliver Now",
   "@quickDeliver": {
     "description": "One-touch button to start active delivery"
+  },
+  "appTagline": "Your Fresh Milk, Every Morning ✓",
+  "@appTagline": {
+    "description": "Application tagline"
+  },
+  "signIn": "Sign In",
+  "@signIn": {
+    "description": "Sign in button or header"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Password field label"
+  },
+  "rememberMe": "Remember me",
+  "@rememberMe": {
+    "description": "Remember me checkbox"
+  },
+  "forgotPassword": "Forgot Password?",
+  "@forgotPassword": {
+    "description": "Forgot password button label"
+  },
+  "createAccount": "Create an account",
+  "@createAccount": {
+    "description": "Create account button label"
+  },
+  "emailHint": "name@example.com",
+  "@emailHint": {
+    "description": "Email field hint text"
+  },
+  "passwordHint": "••••••••",
+  "@passwordHint": {
+    "description": "Password field hint text"
+  },
+  "chooseLanguage": "Choose your language",
+  "@chooseLanguage": {
+    "description": "Language selection prompt"
+  },
+  "onboardingTitle1": "Fresh Milk, Every Morning",
+  "@onboardingTitle1": {
+    "description": "First onboarding slide title"
+  },
+  "onboardingDesc1": "Direct delivery from trusted local farms to your doorstep.",
+  "@onboardingDesc1": {
+    "description": "First onboarding slide description"
+  },
+  "onboardingTitle2": "Smart Ledger & Easy Pause",
+  "@onboardingTitle2": {
+    "description": "Second onboarding slide title"
+  },
+  "onboardingDesc2": "Going out of town? Pause or resume deliveries with one tap.",
+  "@onboardingDesc2": {
+    "description": "Second onboarding slide description"
+  },
+  "onboardingTitle3": "Transparent Monthly Billing",
+  "@onboardingTitle3": {
+    "description": "Third onboarding slide title"
+  },
+  "onboardingDesc3": "Instant UPI payments and verified delivery receipts.",
+  "@onboardingDesc3": {
+    "description": "Third onboarding slide description"
+  },
+  "getStarted": "Get Started",
+  "@getStarted": {
+    "description": "Get started button label"
+  },
+  "skip": "Skip",
+  "@skip": {
+    "description": "Skip button label"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Next button label"
+  },
+  "roleCustomer": "Customer",
+  "@roleCustomer": {
+    "description": "Role Customer selector pill"
+  },
+  "roleSeller": "Milkman",
+  "@roleSeller": {
+    "description": "Role Milkman selector pill"
+  },
+  "roleAdmin": "Admin",
+  "@roleAdmin": {
+    "description": "Role Admin selector pill"
+  },
+
+  "goodMorning": "Good Morning",
+  "@goodMorning": {
+    "description": "Morning greeting"
+  },
+  "goodAfternoon": "Good Afternoon",
+  "@goodAfternoon": {
+    "description": "Afternoon greeting"
+  },
+  "goodEvening": "Good Evening",
+  "@goodEvening": {
+    "description": "Evening greeting"
+  },
+  "todayDelivery": "Today's Delivery",
+  "@todayDelivery": {
+    "description": "Title for today's delivery section"
+  },
+  "todaysMorningMilk": "Today's Morning Milk",
+  "@todaysMorningMilk": {
+    "description": "Title for morning delivery card"
+  },
+  "morningDrop": "Morning Drop",
+  "@morningDrop": {
+    "description": "Label for morning delivery shift"
+  },
+  "eveningDrop": "Evening Drop",
+  "@eveningDrop": {
+    "description": "Label for evening delivery shift"
+  },
+  "deliveredAt": "Delivered at {time}",
+  "@deliveredAt": {
+    "description": "Delivery confirmation with timestamp",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:25 AM"
+      }
+    }
+  },
+  "expectedBy": "Expected by {time}",
+  "@expectedBy": {
+    "description": "Estimated delivery time",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:30 AM"
+      }
+    }
+  },
+  "doorstepDrop": "Doorstep Drop",
+  "@doorstepDrop": {
+    "description": "Doorstep drop confirmation text"
+  },
+  "bottleReturned": "Bottle Returned: {count}",
+  "@bottleReturned": {
+    "description": "Count of returned glass milk bottles",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "1"
+      }
+    }
+  },
+  "skipUpcomingDates": "Skip upcoming dates",
+  "@skipUpcomingDates": {
+    "description": "Subtitle for pause milk action"
+  },
+  "requestExtra": "Request Extra",
+  "@requestExtra": {
+    "description": "Action title for requesting additional milk"
+  },
+  "addForTomorrow": "Add for Tomorrow",
+  "@addForTomorrow": {
+    "description": "Action button for requesting extra milk for tomorrow"
+  },
+  "yourMilkman": "Your Milkman",
+  "@yourMilkman": {
+    "description": "Label designating assigned milkman"
+  },
+  "dropsCount": "{count}+ drops",
+  "@dropsCount": {
+    "description": "Milkman completed drops count",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "420"
+      }
+    }
+  },
+  "routeMorningTiming": "Route {route} Morning ({startTime} - {endTime})",
+  "@routeMorningTiming": {
+    "description": "Route delivery window",
+    "placeholders": {
+      "route": {
+        "type": "String",
+        "example": "4"
+      },
+      "startTime": {
+        "type": "String",
+        "example": "05:30"
+      },
+      "endTime": {
+        "type": "String",
+        "example": "07:30 AM"
+      }
+    }
+  },
+  "monthlyBilling": "Monthly Billing: {monthYear}",
+  "@monthlyBilling": {
+    "description": "Monthly billing header with month and year",
+    "placeholders": {
+      "monthYear": {
+        "type": "String",
+        "example": "October 2026"
+      }
+    }
+  },
+  "monthlyDues": "Monthly Dues",
+  "@monthlyDues": {
+    "description": "Label for monthly pending dues"
+  },
+  "deliveredThisMonth": "Delivered This Month",
+  "@deliveredThisMonth": {
+    "description": "Metric label for month-to-date delivered milk"
+  },
+  "pendingBalance": "Pending Balance",
+  "@pendingBalance": {
+    "description": "Metric label for pending balance"
+  },
+  "targetPlan": "Target: {target} L plan",
+  "@targetPlan": {
+    "description": "Target monthly subscription plan in liters",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "45"
+      }
+    }
+  },
+  "statement": "Statement",
+  "@statement": {
+    "description": "Action link to view ledger statement"
+  },
+  "payMonthlyDues": "Pay Monthly Dues ₹{amount}",
+  "@payMonthlyDues": {
+    "description": "CTA button to pay pending monthly dues",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "2120"
+      }
+    }
+  },
+  "payNow": "Pay Now",
+  "@payNow": {
+    "description": "Pay now button label"
+  },
+  "instantSettlementNote": "GPay, PhonePe, Paytm Instant Settlement",
+  "@instantSettlementNote": {
+    "description": "Footnote for instant UPI settlement"
+  },
+  "pastDeliveries": "Past Deliveries",
+  "@pastDeliveries": {
+    "description": "Section header for past deliveries feed"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom nav home label"
+  },
+  "navOrders": "Orders",
+  "@navOrders": {
+    "description": "Bottom nav orders/calendar label"
+  },
+  "navWallet": "Wallet",
+  "@navWallet": {
+    "description": "Bottom nav wallet/khata label"
+  },
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Bottom nav profile label"
+  },
+  "pauseMilkDelivery": "Pause Milk Delivery",
+  "@pauseMilkDelivery": {
+    "description": "Header for vacation pause sheet"
+  },
+  "pauseMilkBadge": "दूध बंद करें",
+  "@pauseMilkBadge": {
+    "description": "Vernacular badge for vacation pause"
+  },
+  "activeDailySubscription": "Active Daily Subscription",
+  "@activeDailySubscription": {
+    "description": "Header for active subscription card"
+  },
+  "selectPauseDates": "Select Pause Dates",
+  "@selectPauseDates": {
+    "description": "Instruction for date range picker"
+  },
+  "fromDate": "From Date",
+  "@fromDate": {
+    "description": "Start date label"
+  },
+  "toDate": "To Date",
+  "@toDate": {
+    "description": "End date label"
+  },
+  "totalPausedSummary": "📅 Total Paused: {days} Days • {liters} L Saved • ₹{amount} credited",
+  "@totalPausedSummary": {
+    "description": "Summary banner calculating savings during vacation pause",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "liters": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonForPause": "Reason for Pause",
+  "@reasonForPause": {
+    "description": "Section header for pause reason selection"
+  },
+  "reasonVacation": "🏖️ Going on Vacation / Out of Town",
+  "@reasonVacation": {
+    "description": "Pause reason chip: vacation"
+  },
+  "reasonFestival": "🎉 Festival / Family Function",
+  "@reasonFestival": {
+    "description": "Pause reason chip: festival"
+  },
+  "reasonExcessMilk": "🥛 Excess Milk Stock at Home",
+  "@reasonExcessMilk": {
+    "description": "Pause reason chip: excess milk"
+  },
+  "reasonEmergency": "✈️ Emergency Travel",
+  "@reasonEmergency": {
+    "description": "Pause reason chip: emergency travel"
+  },
+  "reasonOther": "📝 Other Reason",
+  "@reasonOther": {
+    "description": "Pause reason chip: other"
+  },
+  "submitPauseRequest": "Submit Pause Request (दूध बंद)",
+  "@submitPauseRequest": {
+    "description": "Primary action button to submit vacation pause"
+  },
+  "keepDeliveryActive": "Keep Delivery Active • Cancel",
+  "@keepDeliveryActive": {
+    "description": "Dismiss action button for pause sheet"
+  },
+  "requestExtraMilk": "Request Extra Milk",
+  "@requestExtraMilk": {
+    "description": "Header for extra milk request sheet"
+  },
+  "extraMilkBadge": "अतिरिक्त दूध",
+  "@extraMilkBadge": {
+    "description": "Vernacular badge for extra milk"
+  },
+  "oneTimeExtraDesc": "One-time extra quantity for upcoming delivery",
+  "@oneTimeExtraDesc": {
+    "description": "Description of extra milk feature"
+  },
+  "selectMilkVariety": "Select Milk Variety",
+  "@selectMilkVariety": {
+    "description": "Section header to choose Cow or Buffalo milk"
+  },
+  "freshCowMilkSub": "3.8% Fat • Light & Desi",
+  "@freshCowMilkSub": {
+    "description": "Cow milk fat and characteristics description"
+  },
+  "thickBuffaloMilkSub": "6.8% Fat • Thick Malai",
+  "@thickBuffaloMilkSub": {
+    "description": "Buffalo milk fat and characteristics description"
+  },
+  "chooseDeliveryDay": "Choose Delivery Day",
+  "@chooseDeliveryDay": {
+    "description": "Section header for delivery date selection"
+  },
+  "tomorrow": "Tomorrow",
+  "@tomorrow": {
+    "description": "Tomorrow quick pill"
+  },
+  "dayAfter": "Day After",
+  "@dayAfter": {
+    "description": "Day after tomorrow quick pill"
+  },
+  "pickDate": "Pick Date",
+  "@pickDate": {
+    "description": "Custom date picker pill"
+  },
+  "deliveryShift": "Delivery Shift",
+  "@deliveryShift": {
+    "description": "Shift selection header"
+  },
+  "stockGuaranteedNotice": "Stock Guaranteed: Delivered alongside morning crate",
+  "@stockGuaranteedNotice": {
+    "description": "Stock guarantee assurance note"
+  },
+  "deliverySurcharge": "Delivery Surcharge",
+  "@deliverySurcharge": {
+    "description": "Delivery fee row title"
+  },
+  "free": "FREE",
+  "@free": {
+    "description": "Free surcharge badge"
+  },
+  "addToMonthlyKhata": "Add to Monthly Khata (खाते में जोड़ें)",
+  "@addToMonthlyKhata": {
+    "description": "Payment option: charge to monthly khata"
+  },
+  "confirmExtraMilkRequest": "Confirm Extra Milk Request (₹{amount})",
+  "@confirmExtraMilkRequest": {
+    "description": "Confirm button for extra milk order",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "65"
+      }
+    }
+  },
+  "monthlyMilkLogBilling": "Monthly Milk Log & Billing",
+  "@monthlyMilkLogBilling": {
+    "description": "Header for monthly calendar screen"
+  },
+  "selectedDateLabel": "Selected: {date}",
+  "@selectedDateLabel": {
+    "description": "Label indicating selected calendar day",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Today, 20 Oct 2026"
+      }
+    }
+  },
+  "monthlyConsumptionStatement": "Monthly Consumption Statement",
+  "@monthlyConsumptionStatement": {
+    "description": "Header for itemized monthly bill statement"
+  },
+  "totalActiveDays": "Total Active Days",
+  "@totalActiveDays": {
+    "description": "Count of active delivery days in month"
+  },
+  "daysPaused": "{count} Days Paused",
+  "@daysPaused": {
+    "description": "Count of vacation paused days in month",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "deliveredVolume": "Delivered Volume ({milkType})",
+  "@deliveredVolume": {
+    "description": "Delivered volume breakdown by milk variety",
+    "placeholders": {
+      "milkType": {
+        "type": "String",
+        "example": "Cow"
+      }
+    }
+  },
+  "outstandingDues": "Outstanding Dues",
+  "@outstandingDues": {
+    "description": "Outstanding dues label"
+  },
+  "instantUpiPayment": "Instant UPI Payment",
+  "@instantUpiPayment": {
+    "description": "Button label for instant UPI payment"
+  },
+  "settleMonthlyBill": "Settle Monthly Bill",
+  "@settleMonthlyBill": {
+    "description": "Header for UPI payment bottom sheet"
+  },
+  "settleMonthlyBillHindi": "दूध बिल भुगतान",
+  "@settleMonthlyBillHindi": {
+    "description": "Vernacular badge for UPI payment sheet"
+  },
+  "netAmountDue": "Net Amount Due",
+  "@netAmountDue": {
+    "description": "Net dues title"
+  },
+  "dueByDate": "Due by {date}",
+  "@dueByDate": {
+    "description": "Invoice due date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "05 Nov 2026"
+      }
+    }
+  },
+  "liveDairyUpiQr": "Live Dairy UPI QR",
+  "@liveDairyUpiQr": {
+    "description": "Title for UPI QR code section"
+  },
+  "copyUpiId": "Copy UPI ID",
+  "@copyUpiId": {
+    "description": "Action button to copy UPI ID"
+  },
+  "saveQrToGallery": "Save QR to Gallery",
+  "@saveQrToGallery": {
+    "description": "Action button to save QR image"
+  },
+  "fastPayViaApps": "Fast Pay via UPI Apps",
+  "@fastPayViaApps": {
+    "description": "Section title for fast pay UPI app buttons"
+  },
+  "enterUtr": "Paid via external app? Enter UTR",
+  "@enterUtr": {
+    "description": "Accordion title for manual UTR entry"
+  },
+  "verifyUtr": "Verify UTR",
+  "@verifyUtr": {
+    "description": "Button to submit UTR reference"
+  },
+  "downloadPdfInvoice": "Download Invoice (PDF)",
+  "@downloadPdfInvoice": {
+    "description": "Button to download PDF invoice"
+  },
+  "payViaInstantUpi": "Pay ₹{amount} via Instant UPI",
+  "@payViaInstantUpi": {
+    "description": "Primary action button to launch UPI intent",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "2120"
+      }
+    }
+  },
+  "profileAndSettings": "Profile & Settings",
+  "@profileAndSettings": {
+    "description": "Customer profile screen title"
+  },
+  "kycVerified": "KYC Verified",
+  "@kycVerified": {
+    "description": "Badge for verified customer KYC"
+  },
+  "activeDailyPlan": "Active Daily Plan",
+  "@activeDailyPlan": {
+    "description": "Card header for daily subscription details"
+  },
+  "changeQuantity": "Change Quantity",
+  "@changeQuantity": {
+    "description": "Action button to open change daily quantity modal"
+  },
+  "gateInstructions": "Gate Instructions",
+  "@gateInstructions": {
+    "description": "Customer gate delivery instructions"
+  },
+  "assignedDeliveryPartner": "Assigned Delivery Partner",
+  "@assignedDeliveryPartner": {
+    "description": "Section header for assigned delivery partner"
+  },
+  "bottleReturnTracking": "Bottle Return Tracking",
+  "@bottleReturnTracking": {
+    "description": "Tile title for bottle return status"
+  },
+  "bottlesHeld": "{count} Held",
+  "@bottlesHeld": {
+    "description": "Count of bottles currently held by customer",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "2"
+      }
+    }
+  },
+  "logoutOfMilkhub": "Log Out of MilkHub",
+  "@logoutOfMilkhub": {
+    "description": "Log out button text"
+  },
+  "changeDailyQuantity": "Change Daily Quantity",
+  "@changeDailyQuantity": {
+    "description": "Modal title for changing daily volume"
+  },
+  "changeDailyQuantityHindi": "मात्रा बदलें",
+  "@changeDailyQuantityHindi": {
+    "description": "Vernacular badge for change daily volume modal"
+  },
+  "updateDefaultPlanDesc": "Update your default recurring daily milk plan",
+  "@updateDefaultPlanDesc": {
+    "description": "Description in change daily volume modal"
+  },
+  "currentPlan": "Current Plan",
+  "@currentPlan": {
+    "description": "Label for current subscription plan"
+  },
+  "dailyCost": "Daily Cost",
+  "@dailyCost": {
+    "description": "Calculated daily cost"
+  },
+  "estimatedMonthlyBill": "Estimated Monthly Bill",
+  "@estimatedMonthlyBill": {
+    "description": "Projected monthly billing amount"
+  },
+  "saveUpdateDailyQuantity": "Save & Update Daily Quantity ({qty} L)",
+  "@saveUpdateDailyQuantity": {
+    "description": "Action button to save updated daily quantity",
+    "placeholders": {
+      "qty": {
+        "type": "String",
+        "example": "2.0"
+      }
+    }
+  },
+  "keepCurrentQuantity": "Keep Current Quantity ({qty} L) • Cancel",
+  "@keepCurrentQuantity": {
+    "description": "Dismiss action button in change quantity modal",
+    "placeholders": {
+      "qty": {
+        "type": "String",
+        "example": "1.5"
+      }
+    }
   }
 }

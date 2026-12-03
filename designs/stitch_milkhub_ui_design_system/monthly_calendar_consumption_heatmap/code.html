@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MilkHub - Monthly Calendar &amp; Consumption Heatmap</title>
+<!-- Google Fonts: Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5C00',
+              'orange-dark': '#E04F00',
+              'orange-light': '#FFF1EB',
+              canvas: '#F8F9FA',
+              dark: '#121417',
+              'dark-elevated': '#1C1F24',
+              border: '#F0F1F4',
+              cow: '#D97706',
+              'cow-bg': '#FEF3C7',
+              buffalo: '#06B6D4',
+              'buffalo-bg': '#CFFAFE',
+              pause: '#EF4444',
+              'pause-bg': '#FEE2E2',
+              success: '#10B981',
+              'success-bg': '#ECFDF5'
+            }
+          },
+          fontFamily: {
+            sans: ['"Work Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            'card': '0 8px 24px rgba(0, 0, 0, 0.035)',
+            'floating': '0 16px 36px rgba(18, 20, 23, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#1e1e24] flex items-center justify-center min-h-screen p-4 antialiased selection:bg-brand-orange-light selection:text-brand-orange">
+<!-- BEGIN: Realistic Mobile iOS Frame -->
+<main class="w-full max-w-[393px] min-h-[852px] rounded-[48px] border-[8px] border-black bg-brand-canvas shadow-2xl relative overflow-hidden font-sans pb-24 flex flex-col justify-start">
+<!-- BEGIN: iOS Status Bar & Dynamic Island -->
+<div class="sticky top-0 z-40 bg-brand-canvas/90 backdrop-blur-md pt-3 pb-2 px-7 flex items-center justify-between text-xs font-semibold text-gray-900 tracking-tight select-none">
+<span>9:41</span>
+<!-- Dynamic Island cutout placeholder -->
+<div class="w-28 h-[24px] bg-black rounded-full mx-auto self-center"></div>
+<div class="flex items-center space-x-1.5 text-gray-800">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z" opacity="0.3"></path>
+<path d="M12 6a6 6 0 00-6 6c0 1.54.58 2.94 1.53 4L12 19.5 16.47 16A5.96 5.96 0 0018 12a6 6 0 00-6-6z"></path>
+</svg>
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path>
+</svg>
+<div class="w-5 h-2.5 border border-gray-900 rounded-sm p-0.5 flex items-center">
+<div class="h-full w-full bg-gray-900 rounded-2xs"></div>
+</div>
+</div>
+</div>
+<!-- END: iOS Status Bar & Dynamic Island -->
+<!-- BEGIN: Scrollable Content Container -->
+<div class="px-4 space-y-4 pt-1 pb-16 overflow-y-auto no-scrollbar">
+<!-- BEGIN: Top Navigation Header -->
+<header class="flex items-center justify-between pt-1">
+<!-- Back Navigation Button -->
+<button aria-label="Go Back" class="w-11 h-11 bg-white rounded-[16px] border border-brand-border flex items-center justify-center text-gray-700 shadow-sm active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Screen Title Group -->
+<div class="text-center px-2">
+<h1 class="text-[17px] font-bold text-gray-900 leading-tight">Monthly Milk Log &amp; Billing</h1>
+<p class="text-xs font-medium text-gray-500 mt-0.5 flex items-center justify-center gap-1">
+<svg class="w-3 h-3 text-brand-orange" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" fill-rule="evenodd"></path>
+</svg>
+            Flat 302, Green Acres
+          </p>
+</div>
+<!-- Download Statement Action -->
+<button aria-label="Download PDF Statement" class="w-11 h-11 bg-white rounded-[16px] border border-brand-border flex items-center justify-center text-gray-700 shadow-sm hover:border-brand-orange/40 active:scale-95 transition-all" type="button">
+<svg class="w-5 h-5 text-gray-700 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M9 14.25l3 3m0 0l3-3m-3 3V10.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</header>
+<!-- END: Top Navigation Header -->
+<!-- BEGIN: Month Selector & Quick Legend Bar -->
+<section aria-label="Month and Legend Selector" class="space-y-2.5">
+<!-- Month Picker Switcher -->
+<div class="bg-white rounded-[20px] p-2 border border-brand-border flex items-center justify-between shadow-sm">
+<button aria-label="Previous Month" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-100 active:scale-90 transition" type="button">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-gray-900 tracking-tight">October 2026</span>
+<span class="text-[10px] font-semibold tracking-wide bg-brand-orange-light text-brand-orange px-2 py-0.5 rounded-full uppercase">Current</span>
+</div>
+<button aria-label="Next Month" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-400 hover:bg-gray-100 active:scale-90 transition" type="button">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Heatmap Legend Chips -->
+<div class="flex items-center justify-between px-1 text-[11px] font-medium text-gray-600">
+<div class="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gray-100 shadow-2xs">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-cow inline-block ring-2 ring-brand-cow-bg"></span>
+<span>Cow (1.5L)</span>
+</div>
+<div class="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gray-100 shadow-2xs">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-buffalo inline-block ring-2 ring-brand-buffalo-bg"></span>
+<span>Buffalo (2.0L)</span>
+</div>
+<div class="flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gray-100 shadow-2xs">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-pause inline-flex items-center justify-center text-white text-[9px] font-bold">×</span>
+<span>Paused (दूध बंद)</span>
+</div>
+</div>
+</section>
+<!-- END: Month Selector & Quick Legend Bar -->
+<!-- BEGIN: Calendar Heatmap Grid Card -->
+<section aria-label="Calendar Heatmap" class="bg-white rounded-[24px] p-4 border border-brand-border shadow-card">
+<!-- Weekdays Header -->
+<div class="grid grid-cols-7 text-center text-xs font-bold text-gray-400 mb-2.5">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span class="text-brand-orange/80">S</span>
+</div>
+<!-- 31 Days Grid -->
+<!-- Note: Oct 1 2026 starts on Thursday (col 4). First 3 cells are blank offsets -->
+<div class="grid grid-cols-7 gap-y-2 gap-x-1.5 text-center text-xs font-semibold">
+<!-- Month Offset Padding (Mon, Tue, Wed) -->
+<div class="h-9"></div>
+<div class="h-9"></div>
+<div class="h-9"></div>
+<!-- Oct 1 to Oct 11: Cow Milk delivered (Amber) -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>1</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>2</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>3</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>4</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>5</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>6</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>7</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>8</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>9</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>10</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>11</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<!-- Oct 12, 13, 14: Paused Days (Coral badge with slash) -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-pause-bg text-brand-pause font-bold relative border border-brand-pause/30">
+<span>12</span>
+<span class="text-[9px] leading-none">×</span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-pause-bg text-brand-pause font-bold relative border border-brand-pause/30">
+<span>13</span>
+<span class="text-[9px] leading-none">×</span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-pause-bg text-brand-pause font-bold relative border border-brand-pause/30">
+<span>14</span>
+<span class="text-[9px] leading-none">×</span>
+</div>
+<!-- Oct 15: Cow Milk delivered -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>15</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<!-- Oct 16, 17: Buffalo Milk delivered (Cyan) -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-buffalo-bg/70 text-gray-800 relative">
+<span>16</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-buffalo"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-buffalo-bg/70 text-gray-800 relative">
+<span>17</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-buffalo"></span>
+</div>
+<!-- Oct 18, 19: Cow Milk delivered -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>18</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-cow-bg/70 text-gray-800 relative">
+<span>19</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-cow"></span>
+</div>
+<!-- Oct 20: TODAY (Highlighted with tangerine border & dot) -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl bg-brand-orange-light text-brand-orange font-bold relative ring-2 ring-brand-orange shadow-xs">
+<span>20</span>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span>
+</div>
+<!-- Oct 21 to 31: Upcoming Scheduled Days (Dotted outlines) -->
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>21</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>22</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>23</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>24</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>25</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>26</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>27</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>28</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>29</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>30</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+<div class="h-9 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 text-gray-400">
+<span>31</span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+</div>
+</section>
+<!-- END: Calendar Heatmap Grid Card -->
+<!-- BEGIN: Selected Day Details Card -->
+<section aria-label="Selected Day Delivery Details" class="bg-white rounded-[24px] p-4 border border-brand-border shadow-card relative overflow-hidden">
+<div class="flex items-center justify-between pb-3 border-b border-gray-100">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+<h2 class="text-sm font-bold text-gray-900">Selected: Today, 20 Oct 2026</h2>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-success bg-brand-success-bg px-2.5 py-0.5 rounded-full">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+            Delivered
+          </span>
+</div>
+<div class="mt-3 flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-brand-cow-bg flex items-center justify-center text-brand-cow font-bold text-xl shadow-inner">
+              🥛
+            </div>
+<div>
+<p class="text-sm font-bold text-gray-900">1.5L Farm Fresh Cow Milk</p>
+<p class="text-xs text-gray-500 mt-0.5">Delivered at 06:28 AM by <span class="font-semibold text-gray-700">Ramesh K.</span></p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-gray-900">₹75.00</p>
+<p class="text-[10px] text-gray-400">A2 Standard</p>
+</div>
+</div>
+</section>
+<!-- END: Selected Day Details Card -->
+<!-- BEGIN: Itemized Monthly Bill Breakdown Card -->
+<section aria-label="Monthly Billing Breakdown" class="bg-white rounded-[24px] p-4 border border-brand-border shadow-card space-y-3.5">
+<div class="flex items-center justify-between pb-2 border-b border-gray-100">
+<h2 class="text-sm font-bold text-gray-900">Monthly Consumption Statement</h2>
+<span class="text-xs font-semibold text-brand-orange">Invoice #MH-2610</span>
+</div>
+<!-- Breakdown Line Items -->
+<div class="space-y-2 text-xs">
+<div class="flex justify-between text-gray-600">
+<span>Base Rate per Liter</span>
+<span class="font-semibold text-gray-800">₹50.00 / L</span>
+</div>
+<div class="flex justify-between text-gray-600">
+<span>Total Active Days</span>
+<span class="font-semibold text-gray-800">27 Days <span class="text-gray-400 font-normal">(3 Days Paused)</span></span>
+</div>
+<div class="flex justify-between text-gray-600">
+<span>Delivered Volume (Cow)</span>
+<span class="font-semibold text-gray-800">40.5 Liters</span>
+</div>
+<div class="flex justify-between text-gray-600">
+<span>Delivered Volume (Buffalo)</span>
+<span class="font-semibold text-gray-800">4.0 Liters</span>
+</div>
+<div class="flex justify-between text-gray-600">
+<span>Delivery &amp; Bottle Handling</span>
+<span class="font-semibold text-brand-success">₹0.00 <span class="font-normal text-[10px] text-brand-success">(Free)</span></span>
+</div>
+<div class="pt-2 border-t border-gray-100 flex justify-between items-baseline">
+<span class="text-xs font-semibold text-gray-500">Subtotal</span>
+<span class="text-sm font-semibold text-gray-800">₹2,120.00</span>
+</div>
+<div class="bg-brand-canvas p-3 rounded-2xl flex justify-between items-center">
+<div>
+<span class="text-xs font-extrabold text-gray-900 uppercase tracking-wider block">Outstanding Dues</span>
+<span class="text-[10px] text-gray-500">Due by 05 Nov 2026</span>
+</div>
+<span class="text-xl font-extrabold text-gray-900 tracking-tight">₹2,120.00</span>
+</div>
+</div>
+<!-- Primary Action CTA Button -->
+<button class="w-full bg-brand-orange hover:bg-brand-orange-dark active:scale-[0.98] transition-all text-white font-bold py-3.5 px-4 rounded-[18px] shadow-lg shadow-brand-orange/30 flex items-center justify-center gap-2 group" type="button">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5zM13.5 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-sm">Instant UPI Payment</span>
+</button>
+<!-- Trust & Supported Apps Strip -->
+<div class="flex items-center justify-center gap-2 pt-1 text-[10px] text-gray-500 font-medium">
+<span class="flex items-center gap-1">
+<svg class="w-3.5 h-3.5 text-brand-success" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" fill-rule="evenodd"></path>
+</svg>
+            100% Secure Instant Settlement
+          </span>
+<span>•</span>
+<span class="text-gray-600">GPay, PhonePe, Paytm</span>
+</div>
+</section>
+<!-- END: Itemized Monthly Bill Breakdown Card -->
+</div>
+<!-- END: Scrollable Content Container -->
+<!-- BEGIN: Floating Navigation Dock -->
+<nav aria-label="Bottom Dock Navigation" class="absolute bottom-5 inset-x-6 h-[64px] bg-brand-dark/95 backdrop-blur-md rounded-[32px] px-6 flex items-center justify-between shadow-floating z-50 border border-white/10">
+<!-- Home Tab -->
+<a aria-label="Home" class="flex flex-col items-center justify-center text-gray-400 hover:text-white transition group" href="#home">
+<svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Home</span>
+</a>
+<!-- Calendar Tab (Active) -->
+<a aria-current="page" aria-label="Calendar Log" class="flex flex-col items-center justify-center text-brand-orange" href="#calendar">
+<div class="relative">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+<span class="w-1.5 h-1.5 rounded-full bg-brand-orange absolute -top-0.5 -right-1"></span>
+</div>
+<span class="text-[10px] font-bold mt-1">Calendar</span>
+</a>
+<!-- Elevated Center Action Trigger (+) -->
+<button aria-label="Pause or Modify Subscription" class="w-11 h-11 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-full flex items-center justify-center shadow-lg shadow-brand-orange/40 active:scale-90 transition -translate-y-2 border-2 border-brand-dark" type="button">
+<svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- History / Shipments Tab -->
+<a aria-label="History" class="flex flex-col items-center justify-center text-gray-400 hover:text-white transition group" href="#history">
+<svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">History</span>
+</a>
+<!-- Profile Tab -->
+<a aria-label="Profile" class="flex flex-col items-center justify-center text-gray-400 hover:text-white transition group" href="#profile">
+<svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Profile</span>
+</a>
+</nav>
+<!-- END: Floating Navigation Dock -->
+<!-- BEGIN: iOS Bottom Home Indicator Bar -->
+<div class="absolute bottom-1.5 inset-x-0 flex justify-center pointer-events-none z-50">
+<div class="w-32 h-1 bg-black/80 rounded-full"></div>
+</div>
+<!-- END: iOS Bottom Home Indicator Bar -->
+</main>
+<!-- END: Realistic Mobile iOS Frame -->
+</body></html>

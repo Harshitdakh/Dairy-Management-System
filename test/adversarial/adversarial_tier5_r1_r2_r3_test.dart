@@ -110,8 +110,8 @@ void main() {
         });
 
         final loaded = await LocaleNotifier.loadInitialLocale();
-        expect(loaded.languageCode, equals('hi'),
-            reason: 'Corrupted or unsupported code "$badCode" must fall back safely to "hi"');
+        expect(loaded.languageCode, equals('en'),
+            reason: 'Corrupted or unsupported code "$badCode" must fall back safely to "en"');
 
         final notifier = LocaleNotifier();
         await Future.delayed(const Duration(milliseconds: 10));
@@ -120,21 +120,21 @@ void main() {
       }
     });
 
-    test('T5.1.4: Explicit setLocale with unsupported locale falls back to hi', () async {
+    test('T5.1.4: Explicit setLocale with unsupported locale falls back to en', () async {
       SharedPreferences.setMockInitialValues({});
       final notifier = LocaleNotifier();
 
       await notifier.setLocale(const Locale('es'));
-      expect(notifier.state.languageCode, equals('hi'));
-      expect(notifier.isHindi, isTrue);
-
-      await notifier.setLocale(const Locale('en'));
       expect(notifier.state.languageCode, equals('en'));
       expect(notifier.isHindi, isFalse);
 
-      await notifier.setLocale(const Locale('fr'));
+      await notifier.setLocale(const Locale('hi'));
       expect(notifier.state.languageCode, equals('hi'));
       expect(notifier.isHindi, isTrue);
+
+      await notifier.setLocale(const Locale('fr'));
+      expect(notifier.state.languageCode, equals('en'));
+      expect(notifier.isHindi, isFalse);
     });
 
     test('T5.1.5: Rapid Concurrent Locale Toggling Stress (100 parallel toggles)', () async {
@@ -189,14 +189,14 @@ void main() {
       expect(MilkUtils.tryParseDouble(' invalid '), isNull);
     });
 
-    test('T5.1.9: LocaleNotifier constructor sanitizes invalid initialLocale to hi', () {
+    test('T5.1.9: LocaleNotifier constructor sanitizes invalid initialLocale to en', () {
       final notifier = LocaleNotifier(const Locale('fr'));
-      expect(notifier.state.languageCode, equals('hi'));
-      expect(notifier.isHindi, isTrue);
+      expect(notifier.state.languageCode, equals('en'));
+      expect(notifier.isHindi, isFalse);
 
-      final validNotifier = LocaleNotifier(const Locale('en'));
-      expect(validNotifier.state.languageCode, equals('en'));
-      expect(validNotifier.isHindi, isFalse);
+      final validNotifier = LocaleNotifier(const Locale('hi'));
+      expect(validNotifier.state.languageCode, equals('hi'));
+      expect(validNotifier.isHindi, isTrue);
     });
   });
 
@@ -576,8 +576,8 @@ void main() {
 
     test('T5.3.5: MilkUtils fromDecimal Boundary & Floating-Point Precision Edge Cases', () {
       final roundUpTuple = MilkUtils.fromDecimal(0.9999);
-      expect(roundUpTuple.liters, equals(0));
-      expect(roundUpTuple.ml, equals(1000));
+      expect(roundUpTuple.liters, equals(1));
+      expect(roundUpTuple.ml, equals(0));
       expect(MilkUtils.toDecimal(roundUpTuple.liters, roundUpTuple.ml), equals(1.0));
 
       final tinyTuple = MilkUtils.fromDecimal(0.0001);

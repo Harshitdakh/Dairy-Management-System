@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MilkHub - Live Doorstep Tracking</title>
+<!-- Tailwind CSS CDN with forms & container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- BEGIN: Custom Configuration Styles -->
+<style data-purpose="font-and-theme">
+    body {
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0d0e;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+<style data-purpose="map-animations">
+    /* Subtle pulsing effect for destination marker pin */
+    @keyframes destination-pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 92, 0, 0.7);
+      }
+      70% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 16px rgba(255, 92, 0, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 92, 0, 0);
+      }
+    }
+
+    .pulse-dest {
+      animation: destination-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+
+    /* Directional navigation pointer bounce */
+    @keyframes vehicle-float {
+      0%, 100% { transform: translateY(0px) rotate(18deg); }
+      50% { transform: translateY(-3px) rotate(18deg); }
+    }
+
+    .vehicle-marker {
+      animation: vehicle-float 2.4s ease-in-out infinite;
+    }
+  </style>
+<!-- END: Custom Configuration Styles -->
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 md:p-6 bg-neutral-900 select-none antialiased">
+<!-- BEGIN: Mobile Device Frame -->
+<main class="w-full max-w-[393px] min-h-[852px] h-[852px] rounded-[48px] border-[8px] border-black bg-[#121417] shadow-2xl relative overflow-hidden font-['Work_Sans'] flex flex-col justify-between" data-purpose="device-viewport" id="mobile-phone-frame">
+<!-- BEGIN: Top Map View (Upper 46%) -->
+<section class="relative w-full h-[395px] overflow-hidden bg-[#e8ecef]" data-purpose="map-canvas-container">
+<!-- Styled Vector Map Graphics -->
+<svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewbox="0 0 393 420" xmlns="http://www.w3.org/2000/svg">
+<!-- Soft green park areas -->
+<path d="M 0,0 L 140,0 L 125,75 L 0,85 Z" fill="#D7E8DC" opacity="0.85"></path>
+<path d="M 280,20 L 393,10 L 393,115 L 290,95 Z" fill="#D7E8DC" opacity="0.8"></path>
+<path d="M 15,280 L 110,270 L 95,370 L 0,360 Z" fill="#E2EEE6" opacity="0.6"></path>
+<!-- Grid Urban Blocks / Background Land -->
+<rect fill="#ECEFF1" height="420" opacity="0.4" width="393" x="0" y="0"></rect>
+<!-- Standard Streets (Light Gray / White borders) -->
+<g stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+<!-- Horizontal Arterials -->
+<line x1="-20" x2="420" y1="90" y2="90"></line>
+<line x1="-20" x2="420" y1="180" y2="180"></line>
+<line x1="-20" x2="420" y1="260" y2="260"></line>
+<!-- Vertical Arterials -->
+<line x1="75" x2="75" y1="-20" y2="440"></line>
+<line x1="175" x2="175" y1="-20" y2="440"></line>
+<line x1="285" x2="285" y1="-20" y2="440"></line>
+<!-- Diagonal Connectors -->
+<path d="M 75,90 L 175,180 L 285,180 L 340,260"></path>
+<path d="M -10,310 L 130,240 L 240,280"></path>
+</g>
+<!-- Street Inner Centerlines -->
+<g stroke="#D6DCE0" stroke-linecap="round" stroke-width="2">
+<line x1="-20" x2="420" y1="90" y2="90"></line>
+<line x1="-20" x2="420" y1="180" y2="180"></line>
+<line x1="-20" x2="420" y1="260" y2="260"></line>
+<line x1="75" x2="75" y1="-20" y2="440"></line>
+<line x1="175" x2="175" y1="-20" y2="440"></line>
+<line x1="285" x2="285" y1="-20" y2="440"></line>
+</g>
+<!-- Active Transit Route Underlay Glow -->
+<path d="M 180,315 L 180,225 Q 180,210 195,210 L 245,210 Q 260,210 260,195 L 260,140 Q 260,125 275,125 L 305,125" fill="none" stroke="rgba(255, 92, 0, 0.25)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></path>
+<!-- Active Transit Polyline Track -->
+<path d="M 180,315 L 180,225 Q 180,210 195,210 L 245,210 Q 260,210 260,195 L 260,140 Q 260,125 275,125 L 305,125" fill="none" stroke="#1F242D" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<!-- Route Progress Overlay Dashes -->
+<path d="M 180,315 L 180,225 Q 180,210 195,210 L 245,210 Q 260,210 260,195 L 260,140 Q 260,125 275,125 L 305,125" fill="none" stroke="#FF5C00" stroke-dasharray="6,6" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<!-- BEGIN: Dynamic Island & Status Bar Space -->
+<div class="absolute top-0 inset-x-0 pt-3 px-7 flex items-center justify-between z-30 pointer-events-none text-black" data-purpose="ios-top-bar">
+<span class="text-xs font-semibold tracking-tight">9:41</span>
+<!-- Dynamic Island Cutout -->
+<div class="w-28 h-6 bg-black rounded-full mx-auto -mt-0.5"></div>
+<div class="flex items-center gap-1.5">
+<!-- Cellular Signal -->
+<svg class="w-3.5 h-3.5 fill-black" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25C2.9 16.51 2 14.36 2 12c0-5.52 4.48-10 10-10s10 4.48 10 10c0 2.36-.9 4.51-2.35 6.25l-.62-.64C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9zm-6 9c0-3.31 2.69-6 6-6s6 2.69 6 6c0 1.41-.49 2.71-1.31 3.74l-.73-.75C16.57 14.24 17 13.17 17 12c0-2.76-2.24-5-5-5s-5 2.24-5 5c0 1.17.43 2.24 1.04 2.99l-.73.75C6.49 14.71 6 13.41 6 12z"></path>
+</svg>
+<!-- Wifi -->
+<svg class="w-3.5 h-3.5 fill-black" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4zm0 3c3.73 0 7.14 1.43 9.72 3.78L12 19.5 2.28 10.78C4.86 8.43 8.27 7 12 7z"></path>
+</svg>
+<!-- Battery Pill -->
+<div class="w-5 h-2.5 border border-black rounded-sm p-0.5 flex items-center">
+<div class="h-full w-full bg-black rounded-2xs"></div>
+</div>
+</div>
+</div>
+<!-- END: Dynamic Island & Status Bar Space -->
+<!-- BEGIN: Floating Navigation Bar -->
+<nav class="absolute top-12 inset-x-4 flex items-center justify-between z-20" data-purpose="floating-nav-bar">
+<!-- Back Button -->
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-white/60 flex items-center justify-center text-slate-800 active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Center Screen Title -->
+<div class="px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-white/60 text-slate-900 font-bold text-[15px] tracking-tight">
+          Live Doorstep Tracking
+        </div>
+<!-- 3-Dot Overflow Menu -->
+<button aria-label="Options" class="w-10 h-10 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-white/60 flex items-center justify-center text-slate-800 active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="5" r="1.8"></circle>
+<circle cx="12" cy="12" r="1.8"></circle>
+<circle cx="12" cy="19" r="1.8"></circle>
+</svg>
+</button>
+</nav>
+<!-- END: Floating Navigation Bar -->
+<!-- Map Markers Layer -->
+<!-- Destination Marker Pin (Flat 302) -->
+<div class="absolute left-[295px] top-[115px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-[#FF5C00] opacity-40 pulse-dest"></span>
+<div class="w-7 h-7 rounded-full bg-[#FF5C00] border-2 border-white shadow-lg flex items-center justify-center text-white">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+</svg>
+</div>
+</div>
+<div class="mt-1 bg-neutral-900 text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow">
+          Flat 302
+        </div>
+</div>
+<!-- Courier Vehicle Arrow Marker -->
+<div class="absolute left-[180px] top-[308px] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+<div class="vehicle-marker w-11 h-11 rounded-full bg-[#121417] border-2 border-white shadow-xl flex items-center justify-center">
+<!-- Upward navigation directional arrow -->
+<svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"></path>
+</svg>
+</div>
+</div>
+<!-- Floating Distance / ETA Notification Pill -->
+<div class="absolute bottom-5 inset-x-0 mx-auto w-max z-20" data-purpose="floating-eta-pill">
+<div class="flex items-center gap-2 bg-[#121417]/90 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full shadow-lg text-white">
+<span class="text-sm">🛵</span>
+<p class="text-xs font-medium tracking-tight">
+            Driver is <span class="font-bold text-[#FF5C00]">450m</span> away <span class="text-neutral-400">•</span> ETA 6 mins
+          </p>
+</div>
+</div>
+</section>
+<!-- END: Top Map View -->
+<!-- BEGIN: Bottom Modal Sheet (Lower 54%) -->
+<section class="bg-[#121417] rounded-t-[32px] border-t border-[#2A2E35] px-5 pt-3 pb-4 text-white flex-1 flex flex-col justify-between shadow-[0_-8px_30px_rgba(0,0,0,0.6)] z-20" data-purpose="charcoal-modal-sheet" id="courier-bottom-sheet">
+<!-- Top Center Drag Handle -->
+<div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-2 shrink-0"></div>
+<!-- Header Row: Booking ID & Live Shift Badge -->
+<div class="flex items-center justify-between mb-2" data-purpose="sheet-header">
+<div>
+<p class="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold">Booking ID</p>
+<h2 class="text-xl font-extrabold tracking-tight text-white">#MH-89421</h2>
+</div>
+<div class="flex items-center gap-1.5 bg-[#1C2C24] border border-[#23583C] text-[#34D399] px-3 py-1 rounded-full text-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-ping"></span>
+<span>In Transit • Morning Shift</span>
+</div>
+</div>
+<!-- Dashed Stepper Timeline -->
+<div class="py-1" data-purpose="delivery-timeline">
+<div class="relative flex items-center justify-between">
+<!-- Background Connecting Dashed Line -->
+<div class="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-0.5 border-t border-dashed border-neutral-600 z-0"></div>
+<!-- Step 1: Dispatched -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-[#27ae60] text-white flex items-center justify-center ring-2 ring-[#121417]">
+<svg class="w-3 h-3 stroke-white stroke-[3]" fill="none" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-[10px] font-semibold text-neutral-300 mt-1">Dispatched</span>
+<span class="text-[9px] text-neutral-500">06:00 AM</span>
+</div>
+<!-- Step 2: In Transit (Active) -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-[#FF5C00] text-white flex items-center justify-center ring-2 ring-[#121417]">
+<div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-[#FF5C00] mt-1">In Transit</span>
+<span class="text-[9px] text-neutral-400">06:20 AM</span>
+</div>
+<!-- Step 3: Near Sector 4 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-[#242932] border border-neutral-600 flex items-center justify-center ring-2 ring-[#121417]">
+<div class="w-1.5 h-1.5 bg-neutral-500 rounded-full"></div>
+</div>
+<span class="text-[10px] font-medium text-neutral-400 mt-1">Near Sector 4</span>
+<span class="text-[9px] text-neutral-500">On Track</span>
+</div>
+<!-- Step 4: Doorstep -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-[#242932] border border-neutral-600 flex items-center justify-center ring-2 ring-[#121417]">
+<div class="w-1.5 h-1.5 bg-neutral-600 rounded-full"></div>
+</div>
+<span class="text-[10px] font-medium text-neutral-400 mt-1">Doorstep</span>
+<span class="text-[9px] text-neutral-500">Flat 302</span>
+</div>
+</div>
+</div>
+<!-- 2x3 Information Grid Cards -->
+<div class="border border-[#23272F] bg-[#181B20]/80 rounded-2xl p-2.5 my-1.5 grid grid-cols-2 gap-y-2 gap-x-3 text-xs" data-purpose="details-grid">
+<!-- Item 1: Route -->
+<div>
+<span class="text-[10px] text-neutral-400 uppercase tracking-wide block">Route</span>
+<p class="font-semibold text-neutral-200 truncate">Sector 4 Morning Run</p>
+</div>
+<!-- Item 2: Customer -->
+<div>
+<span class="text-[10px] text-neutral-400 uppercase tracking-wide block">Customer</span>
+<p class="font-semibold text-neutral-200 truncate">Rahul Sharma</p>
+</div>
+<!-- Item 3: Address -->
+<div>
+<span class="text-[10px] text-neutral-400 uppercase tracking-wide block">Address</span>
+<p class="font-semibold text-neutral-200 truncate">Flat 302, Tower B</p>
+</div>
+<!-- Item 4: Quantity & Product -->
+<div>
+<span class="text-[10px] text-neutral-400 uppercase tracking-wide block">Item &amp; Volume</span>
+<p class="font-semibold text-[#FF8533] truncate">1.5 L (Fresh Cow Milk)</p>
+</div>
+<!-- Item 5: Monthly Bill -->
+<div>
+<span class="text-[10px] text-neutral-400 uppercase tracking-wide block">Monthly Bill</span>
+<p class="font-semibold text-neutral-200 truncate">₹2,120 <span class="text-[10px] text-amber-400 font-normal">(Unpaid)</span></p>
+</div>
+<!-- Item 6: Bottle Return Status -->
+<div>
+<span class="text-[10px] text-neutral-400 uppercase tracking-wide block">Bottle Status</span>
+<p class="font-semibold text-emerald-400 truncate">2 Returnable Glass</p>
+</div>
+</div>
+<!-- Courier Contact Strip -->
+<div class="bg-[#1C1F24] border border-[#272B33] rounded-xl p-2.5 flex items-center justify-between" data-purpose="courier-contact-strip">
+<!-- Driver Profile -->
+<div class="flex items-center gap-2.5">
+<!-- Placeholder avatar representing milk delivery driver -->
+<div class="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#FF5C00] to-amber-300 p-0.5 shrink-0">
+<div class="w-full h-full rounded-full bg-[#181B20] flex items-center justify-center font-bold text-white text-xs overflow-hidden">
+<span class="text-sm">👨🏻‍🌾</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="font-semibold text-xs text-white leading-tight">Ramesh Kumar</h4>
+<span class="text-[10px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold flex items-center gap-0.5">
+                ★ 4.9
+              </span>
+</div>
+<p class="text-[11px] text-neutral-400">Milk Delivery Partner</p>
+</div>
+</div>
+<!-- Call & Message Actions -->
+<div class="flex items-center gap-2">
+<!-- Call Button (Tangerine) -->
+<a aria-label="Call Driver" class="w-9 h-9 rounded-full bg-[#FF5C00] text-white flex items-center justify-center shadow-lg shadow-orange-500/30 active:scale-95 transition-transform" href="tel:+919876543210">
+<svg class="w-4 h-4 fill-white" viewbox="0 0 24 24">
+<path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.72 11.72 0 003.68.59 1 1 0 011 1v3.5a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.24 1.02l-2.23 2.09z"></path>
+</svg>
+</a>
+<!-- Message Button (Pure White) -->
+<button aria-label="Chat with Driver" class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center shadow-md active:scale-95 transition-transform" type="button">
+<svg class="w-4 h-4 fill-neutral-900" viewbox="0 0 24 24">
+<path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Doorstep Quantity Adjustment & Delivery Action Bar -->
+<div class="mt-2 space-y-2" data-purpose="doorstep-actions">
+<!-- Crate Verification & Adjustment Toggle -->
+<div class="flex items-center justify-between bg-[#16181D] px-3 py-1.5 rounded-lg border border-[#23272F]">
+<span class="text-[11px] text-neutral-300 font-medium">Doorstep Crate Verification</span>
+<div class="flex items-center gap-2 bg-[#20242B] px-2 py-0.5 rounded-md border border-neutral-700">
+<button class="text-neutral-400 hover:text-white font-bold text-xs px-1" type="button">-0.5L</button>
+<span class="text-xs font-bold text-white tracking-wide">1.5 L</span>
+<button class="text-[#FF5C00] font-bold text-xs px-1" type="button">+0.5L</button>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full py-3 bg-[#FF5C00] hover:bg-[#e05100] active:scale-[0.99] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Confirm Delivery &amp; Return 2 Bottles</span>
+</button>
+</div>
+<!-- iOS Home Indicator Bar -->
+<div class="w-32 h-1 bg-white/30 rounded-full mx-auto mt-2 mb-0.5 shrink-0"></div>
+</section>
+<!-- END: Bottom Modal Sheet -->
+</main>
+<!-- END: Mobile Device Frame -->
+</body></html>

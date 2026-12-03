@@ -4,6 +4,15 @@ import '../models/delivery_pause.dart';
 class PauseRepository {
   final SupabaseClient _client;
 
+  static const int morningCutoffHour = 4; // 04:00 AM
+
+  /// Evaluates whether the given timestamp is past the 04:00 AM morning delivery cutoff.
+  static bool isPastMorningCutoff(DateTime now) =>
+      now.hour >= morningCutoffHour;
+
+  /// Testable clock override to simulate time transitions deterministically.
+  static DateTime Function() clock = DateTime.now;
+
   PauseRepository(this._client);
 
   /// Create a customer pause request. Always defaults to status 'pending'.
@@ -12,18 +21,27 @@ class PauseRepository {
     required DateTime startDate,
     required DateTime endDate,
     String? reason,
+    DateTime? currentTime,
+    DateTime? submissionTime,
   }) async {
-    final now = DateTime.now();
+    final now = currentTime ?? submissionTime ?? clock();
     final today = DateTime(now.year, now.month, now.day);
     final startDay = DateTime(startDate.year, startDate.month, startDate.day);
     final endDay = DateTime(endDate.year, endDate.month, endDate.day);
 
     if (startDay.isBefore(today)) {
-      throw ArgumentError('प्रारंभ तिथि आज या भविष्य की होनी चाहिए (Start date must be today or future)');
+      throw ArgumentError(
+          'प्रारंभ तिथि आज या भविष्य की होनी चाहिए (Start date must be today or future)');
+    }
+
+    if (startDay.isAtSameMomentAs(today) && isPastMorningCutoff(now)) {
+      throw ArgumentError(
+          'सुबह 04:00 बजे के बाद आज का अवकाश नहीं लिया जा सकता (Same-day vacation pause cannot be requested after 04:00 AM)');
     }
 
     if (endDay.isBefore(startDay)) {
-      throw ArgumentError('समाप्ति तिथि प्रारंभ तिथि से पहले नहीं हो सकती (End date cannot be earlier than start date)');
+      throw ArgumentError(
+          'समाप्ति तिथि प्रारंभ तिथि से पहले नहीं हो सकती (End date cannot be earlier than start date)');
     }
 
     final data = await _client

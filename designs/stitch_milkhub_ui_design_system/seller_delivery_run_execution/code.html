@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MilkHub - Seller Route Delivery Run</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#FF5C00',
+              dark: '#E04F00',
+              light: '#FFF1EB',
+            },
+            surface: {
+              dark: '#121417',
+              'dark-elevated': '#1C1F24',
+            },
+            cow: {
+              DEFAULT: '#D97706',
+              bg: '#FEF3C7',
+            },
+            buffalo: {
+              DEFAULT: '#06B6D4',
+              bg: '#CFFAFE',
+            },
+          },
+          fontFamily: {
+            sans: ['"Work Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-stone-900 min-h-screen flex items-center justify-center p-4">
+<!-- BEGIN: MobileFrameContainer -->
+<!-- Main iPhone form factor device container -->
+<main class="w-full max-w-[393px] min-h-[852px] rounded-[48px] border-[8px] border-black bg-[#F8F9FA] shadow-2xl relative overflow-hidden font-['Work_Sans'] pb-28 text-slate-800 antialiased select-none">
+<!-- BEGIN: StatusBarAndDynamicIsland -->
+<!-- Top device notch/island & native iOS header elements -->
+<header class="sticky top-0 z-40 bg-[#F8F9FA]/90 backdrop-blur-md pt-3 pb-2 px-6">
+<div class="flex items-center justify-between text-xs font-semibold text-black mb-2">
+<span>9:41</span>
+<!-- Dynamic Island Pill -->
+<div class="w-24 h-5 bg-black rounded-full mx-auto -mt-1 shadow-sm"></div>
+<div class="flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25A.996.996 0 0 0 5 20h14c.38 0 .73-.21.89-.55.16-.34.11-.74-.14-1.03l-.62-.64C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"></path>
+</svg>
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"></path>
+</svg>
+<!-- Battery icon -->
+<div class="w-5 h-2.5 border border-black rounded-sm p-0.5 flex items-center">
+<div class="w-3 h-full bg-black rounded-2xs"></div>
+</div>
+</div>
+</div>
+<!-- Seller Identity & Shift Row -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2.5">
+<div class="relative">
+<img alt="Ramesh Kumar profile" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3fmCud7NrkqzOk1Ik8R7vn-LwR4d_GACRj3rceHSvsO_iBUhE3sgoJWvFr7FXKZ--D6KsqdKRW-GBRhhIWH18BRerVy-5hfZS4IbuNoJA6GjK4EhcLJz5BwKPkl2CEIqh0V8uhjHI6B1j7wAcO7zbC--FxnHJFQO8VRrVmFxT7_KgGP0mTexZTbZTN_3c75nEKaYwRZND9mYdbNRrWc8Xe9Sw309PNleylwz2E4lY"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white"></span>
+</div>
+<div>
+<h1 class="text-sm font-bold leading-tight text-slate-900">Ramesh Kumar</h1>
+<p class="text-[11px] font-medium text-slate-500">Seller / Delivery Partner</p>
+</div>
+</div>
+<!-- Shift Badge -->
+<span class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200/70 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs">
+          🌅 Morning • 06:00 AM
+        </span>
+</div>
+</header>
+<!-- END: StatusBarAndDynamicIsland -->
+<!-- Scrollable Screen Content -->
+<div class="px-4 space-y-4 pt-1">
+<!-- BEGIN: RouteSelectorCard -->
+<!-- Active route switcher and live overview -->
+<section class="bg-white rounded-[22px] p-3.5 border border-[#F0F1F4] shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-xl bg-orange-100/70 text-[#FF5C00] flex items-center justify-center text-base">
+              📍
+            </div>
+<div>
+<span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Assigned Route</span>
+<h2 class="text-xs font-bold text-slate-800">Route 3: North Green Valley</h2>
+</div>
+</div>
+<button class="text-[11px] font-semibold text-[#FF5C00] bg-orange-50 hover:bg-orange-100 px-2.5 py-1 rounded-lg border border-orange-200 transition-colors" type="button">
+            Change
+          </button>
+</div>
+</section>
+<!-- END: RouteSelectorCard -->
+<!-- BEGIN: QuickMetricsBento -->
+<!-- 3-Column performance and load progress statistics -->
+<section class="grid grid-cols-3 gap-2.5">
+<!-- Metric 1: Deliveries -->
+<div class="bg-white rounded-[20px] p-3 border border-[#F0F1F4] shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tight">Stops</span>
+<!-- Mini visual circular ring indicator -->
+<div class="relative w-4 h-4 flex items-center justify-center">
+<svg class="w-4 h-4 -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="#E2E8F0" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="#10B981" stroke-dasharray="88" stroke-dashoffset="25" stroke-width="4"></circle>
+</svg>
+</div>
+</div>
+<div class="mt-2">
+<div class="text-base font-extrabold text-slate-900 tracking-tight">34<span class="text-xs font-medium text-slate-400">/48</span></div>
+<div class="text-[10px] text-emerald-600 font-semibold leading-tight">71% Done</div>
+</div>
+</div>
+<!-- Metric 2: Liters / Volume -->
+<div class="bg-white rounded-[20px] p-3 border border-[#F0F1F4] shadow-sm flex flex-col justify-between">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tight">Volume</span>
+<div class="mt-2">
+<div class="text-base font-extrabold text-slate-900 tracking-tight leading-none">68.5<span class="text-[11px] font-semibold text-slate-400">/92L</span></div>
+<div class="text-[9px] font-medium text-slate-500 mt-1 truncate">
+<span class="text-[#D97706] font-bold">45C</span> • <span class="text-[#06B6D4] font-bold">23.5B</span>
+</div>
+</div>
+</div>
+<!-- Metric 3: Total Collections -->
+<div class="bg-white rounded-[20px] p-3 border border-[#F0F1F4] shadow-sm flex flex-col justify-between">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tight">Collected</span>
+<div class="mt-2">
+<div class="text-base font-extrabold text-slate-900 tracking-tight leading-none">₹4,800</div>
+<div class="text-[9px] font-medium text-slate-500 mt-1">Cash &amp; UPI</div>
+</div>
+</div>
+</section>
+<!-- END: QuickMetricsBento -->
+<!-- BEGIN: RunControlAndFilterBar -->
+<!-- Wakelock GPS state and list filter pills -->
+<section class="space-y-2">
+<div class="flex items-center justify-between bg-slate-900 text-white rounded-xl px-3 py-1.5 text-[11px] font-medium shadow-xs">
+<div class="flex items-center gap-1.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="text-slate-200">Live GPS Active</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span>Offline Queue:</span>
+<span class="text-white font-bold bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">0</span>
+</div>
+</div>
+<!-- Stop Filters -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs font-semibold">
+<button class="bg-slate-900 text-white px-3 py-1 rounded-full text-[11px] whitespace-nowrap shadow-xs" type="button">
+            All (48)
+          </button>
+<button class="bg-white text-slate-600 border border-[#F0F1F4] px-3 py-1 rounded-full text-[11px] whitespace-nowrap" type="button">
+            Pending (14)
+          </button>
+<button class="bg-white text-slate-600 border border-[#F0F1F4] px-3 py-1 rounded-full text-[11px] whitespace-nowrap" type="button">
+            Delivered (34)
+          </button>
+<button class="bg-white text-red-600 border border-red-100 px-3 py-1 rounded-full text-[11px] whitespace-nowrap" type="button">
+            Paused (2)
+          </button>
+</div>
+</section>
+<!-- END: RunControlAndFilterBar -->
+<!-- BEGIN: DeliverySequenceList -->
+<!-- Ordered sequence cards for household stops -->
+<section class="space-y-3 pt-1">
+<div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+<span>Delivery Queue</span>
+<span>Shift Progress</span>
+</div>
+<!-- STOP #1: Vikram Malhotra -->
+<article class="bg-white rounded-[24px] p-4 border border-[#F0F1F4] shadow-sm relative space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2.5">
+<span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                #1
+              </span>
+<div>
+<h3 class="text-sm font-bold text-slate-900">Vikram Malhotra</h3>
+<p class="text-xs text-slate-500">Villa 14 • North Avenue</p>
+</div>
+</div>
+<!-- Milk Type Tag -->
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#D97706] border border-amber-200">
+              1.5L Cow Milk
+            </span>
+</div>
+<!-- Mid info: Empty bottle return & Cash collect -->
+<div class="flex items-center justify-between text-[11px] bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+<div class="flex items-center gap-1.5 text-slate-600 font-medium">
+<span>🍼</span>
+<span>2 Bottles to collect</span>
+</div>
+<span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+              Collect ₹120
+            </span>
+</div>
+<!-- Quantity Stepper & Primary Actions -->
+<div class="flex items-center justify-between gap-2 pt-1">
+<!-- Stepper -->
+<div class="flex items-center bg-slate-100 rounded-xl p-1 text-xs font-bold">
+<button aria-label="Decrease quantity" class="w-6 h-6 rounded-lg bg-white flex items-center justify-center text-slate-700 shadow-xs hover:bg-slate-200 active:scale-95 transition" type="button">-</button>
+<span class="px-2 text-slate-800">1.5 L</span>
+<button aria-label="Increase quantity" class="w-6 h-6 rounded-lg bg-white flex items-center justify-center text-slate-700 shadow-xs hover:bg-slate-200 active:scale-95 transition" type="button">+</button>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-1.5">
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl py-2 px-3 text-xs transition" type="button">
+                Absent
+              </button>
+<button class="bg-[#10B981] hover:bg-emerald-600 text-white rounded-xl py-2 px-3.5 font-bold text-xs flex items-center gap-1 shadow-sm transition active:scale-95" type="button">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+                Delivered
+              </button>
+</div>
+</div>
+</article>
+<!-- STOP #2: Rahul Sharma (Current Target) -->
+<article class="bg-orange-50/30 rounded-[24px] p-4 border-2 border-[#FF5C00] shadow-md relative space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2.5">
+<span class="px-2 py-0.5 rounded-full bg-[#FF5C00] text-white text-[10px] font-black uppercase tracking-wider shrink-0 mt-0.5">
+                #2 • Next Stop
+              </span>
+</div>
+<!-- Milk Type Tag -->
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#D97706] border border-amber-200">
+              1.5L Cow Milk
+            </span>
+</div>
+<div>
+<h3 class="text-base font-extrabold text-slate-900 leading-tight">Rahul Sharma</h3>
+<p class="text-xs text-slate-600 mt-0.5">Flat 302, Tower B • Green Valley Apts</p>
+</div>
+<!-- Doorstep Delivery Action Buttons -->
+<div class="grid grid-cols-5 gap-2 pt-1">
+<button class="col-span-3 bg-[#FF5C00] hover:bg-[#E04F00] active:scale-98 text-white rounded-xl py-2.5 px-3 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20 transition" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" rx="1" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1" width="7" x="3" y="14"></rect>
+</svg>
+<span>Scan &amp; Deliver</span>
+</button>
+<a class="col-span-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl py-2.5 px-2 text-xs font-semibold flex items-center justify-center gap-1 shadow-xs transition" href="tel:+919876543210">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="currentColor" viewbox="0 0 20 20">
+<path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+</svg>
+<span>Call</span>
+</a>
+</div>
+</article>
+<!-- STOP #3: Pooja Mehta (Vacation Paused) -->
+<article class="bg-gray-100/70 rounded-[24px] p-4 border border-dashed border-gray-300 opacity-80 space-y-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-slate-300 text-slate-600 text-[11px] font-bold flex items-center justify-center shrink-0">
+                #3
+              </span>
+<div>
+<h3 class="text-sm font-semibold text-slate-700">Pooja Mehta</h3>
+<p class="text-xs text-slate-500">Flat 504 • Tower B</p>
+</div>
+</div>
+<span class="text-xs font-bold text-slate-500">0 L</span>
+</div>
+<!-- Vacation Warning Tag -->
+<div class="flex items-center gap-2 bg-[#FEE2E2] text-[#EF4444] rounded-xl px-3 py-2 border border-red-200/60">
+<svg class="w-4 h-4 shrink-0" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" fill-rule="evenodd"></path>
+</svg>
+<div class="text-[11px] font-bold">
+              Vacation Paused (दूध बंद) • 18-24 Oct
+            </div>
+</div>
+</article>
+</section>
+<!-- END: DeliverySequenceList -->
+</div>
+<!-- BEGIN: FloatingDarkNavigationDock -->
+<!-- Pitch charcoal floating dock matching reference design system -->
+<nav class="absolute bottom-5 inset-x-4 bg-[#121417] text-white rounded-full h-[66px] px-3 flex items-center justify-between shadow-[0_16px_40px_rgba(0,0,0,0.35)] z-50 border border-white/10">
+<!-- Nav Item: Routes -->
+<button class="flex flex-col items-center justify-center w-12 text-slate-400 hover:text-white transition" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+</svg>
+<span class="text-[9px] font-medium tracking-tight mt-0.5">Routes</span>
+</button>
+<!-- Nav Item: Scanner -->
+<button class="flex flex-col items-center justify-center w-12 text-slate-400 hover:text-white transition" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"></path>
+</svg>
+<span class="text-[9px] font-medium tracking-tight mt-0.5">Scanner</span>
+</button>
+<!-- Center Action Button -->
+<div class="relative -top-3">
+<button aria-label="Quick Action" class="w-13 h-13 p-3.5 rounded-full bg-[#FF5C00] text-white shadow-lg shadow-orange-600/40 hover:bg-[#E04F00] active:scale-95 transition flex items-center justify-center" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round"></path>
+</svg>
+</button>
+</div>
+<!-- Nav Item: Today Run (Active) -->
+<button class="flex flex-col items-center justify-center w-12 text-white" type="button">
+<div class="relative">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#FF5C00] rounded-full"></span>
+</div>
+<span class="text-[9px] font-semibold text-white tracking-tight mt-0.5">Today</span>
+</button>
+<!-- Nav Item: Settlement -->
+<button class="flex flex-col items-center justify-center w-12 text-slate-400 hover:text-white transition" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="20" x="2" y="4"></rect>
+<line x1="2" x2="22" y1="10" y2="10"></line>
+</svg>
+<span class="text-[9px] font-medium tracking-tight mt-0.5">Summary</span>
+</button>
+</nav>
+<!-- END: FloatingDarkNavigationDock -->
+<!-- BEGIN: NativeIosHomeBar -->
+<!-- Native gesture home pill indicator -->
+<div class="absolute bottom-1 inset-x-0 flex justify-center pointer-events-none z-50">
+<div class="w-32 h-1 bg-black/40 rounded-full"></div>
+</div>
+<!-- END: NativeIosHomeBar -->
+</main>
+<!-- END: MobileFrameContainer -->
+</body></html>

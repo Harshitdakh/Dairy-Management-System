@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#c6c6ca", "on-error-container": "#93000a", "on-secondary-fixed": "#1a1c1f", "on-tertiary-fixed": "#001f26", "tertiary": "#00687a", "canvas-bg": "#F8F9FA", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffb59a", "secondary-fixed": "#e2e2e6", "delivered-mint-tint": "#ECFDF5", "delivered-mint": "#10B981", "outline": "#8f7065", "tertiary-container": "#00a0bb", "surface-container-high": "#e2e8f8", "on-surface-variant": "#5b4137", "surface-bright": "#f9f9ff", "on-secondary": "#ffffff", "outline-variant": "#e4beb1", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "on-error": "#ffffff", "primary": "#a73a00", "surface-dark-elevated": "#1C1F24", "on-surface": "#151c27", "on-secondary-fixed-variant": "#45474a", "surface": "#f9f9ff", "on-primary-fixed": "#370e00", "background": "#f9f9ff", "surface-dark": "#121417", "tertiary-fixed-dim": "#4cd7f6", "surface-container": "#e7eefe", "surface-dim": "#d3daea", "cow-amber": "#D97706", "inverse-primary": "#ffb59a", "primary-light": "#FFF1EB", "tertiary-fixed": "#acedff", "pause-coral": "#EF4444", "on-primary-container": "#521800", "buffalo-cyan": "#06B6D4", "inverse-on-surface": "#ebf1ff", "border-dark": "#2A2E35", "text-muted": "#9CA3AF", "border-subtle": "#F0F1F4", "pause-coral-tint": "#FEE2E2", "surface-white": "#FFFFFF", "surface-variant": "#dce2f3", "text-secondary": "#6B7280", "inverse-surface": "#2a313d", "secondary-container": "#dfdfe3", "secondary": "#5d5e62", "on-tertiary-fixed-variant": "#004e5c", "error-container": "#ffdad6", "surface-container-highest": "#dce2f3", "on-background": "#151c27", "surface-container-low": "#f0f3ff", "surface-tint": "#a73a00", "text-inverse": "#F9FAFB", "on-secondary-container": "#616266", "error": "#ba1a1a", "text-primary": "#111827", "buffalo-cyan-tint": "#CFFAFE", "primary-container": "#ff5c00", "primary-fixed": "#ffdbce", "on-tertiary-container": "#003039", "cow-amber-tint": "#FEF3C7", "on-primary-fixed-variant": "#802a00", "primary-dark": "#E04F00" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xl": "2rem", "gutter-compact": "0.75rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1rem", "space-xl": "1.5rem", "space-lg": "1.25rem", "space-md": "1rem", "margin": "1.25rem" }, "fontFamily": { "label-sm": ["Work Sans"], "headline-lg": ["Work Sans"], "display": ["Work Sans"], "body-md": ["Work Sans"], "label-lg": ["Work Sans"], "body-lg": ["Work Sans"], "headline-md": ["Work Sans"], "label-md": ["Work Sans"], "body-sm": ["Work Sans"], "title-sm": ["Work Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "700" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.3px", "fontWeight": "700" }], "display": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.5px", "fontWeight": "800" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.2px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.2px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "title-sm": ["15px", { "lineHeight": "20px", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-canvas-bg font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-white/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="logo.png" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrASvMudSYWU06m7lH33VhXoWPwgUmb0G6iHWUCeMcmgj1YD02FsSLAC3pJyQ-xEjGDqwGhsJ3xfunD_D50TSj-EpxGGz_CiL1OU8Sq8ZA2XAWf_0FJYbx8rywdqyAhIR6-dPBspbGduAU-b8isvIbMapfKJ2aQg5qhWW8sEwkpc0kbb-h6S97-EElvpfKKMsleaxQh8PctbSAtw0oG_MN65CnibJ8BMR8Fi8tjQPux0Eunitbuflu4MC1_n"/><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">DoodhWala Khata</span><h1 class="font-title-sm text-title-sm text-text-primary truncate">Customer Khata Ledger (खाता विवरण)</h1></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Export Statement PDF" class="w-11 h-11 flex items-center justify-center rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[22px]">picture_as_pdf</span></button><button aria-label="Share on WhatsApp" class="w-11 h-11 flex items-center justify-center rounded-full text-delivered-mint hover:bg-delivered-mint-tint transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin-mobile pt-16 pb-32 bg-canvas-bg"><div class="flex flex-col w-full gap-space-md">
+<!-- Customer Overview Card -->
+<section class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] flex flex-col gap-space-sm relative overflow-hidden">
+<!-- Top Row: Badge & Identification -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-12 h-12 rounded-xl bg-primary-light flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[26px]">person</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<h2 class="font-headline-md text-headline-md text-text-primary truncate">Vikram Malhotra</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-dark text-text-inverse font-label-sm text-label-sm tracking-wide">#KH-9182</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary truncate">Flat 302, Green Acres, Tower B, Indirapuram</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<a aria-label="Call Customer" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container transition-all active:scale-95 shadow-sm" href="tel:+919876543210">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+<a aria-label="WhatsApp Customer" class="w-9 h-9 rounded-full bg-delivered-mint-tint text-delivered-mint flex items-center justify-center hover:opacity-90 transition-all active:scale-95 shadow-sm" href="https://wa.me/919876543210">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+</div>
+</div>
+<!-- Logistics & Route Sub-Strip -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-primary">local_shipping</span>
+<span>Route #4 • Stop #14</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-text-secondary">sports_motorsports</span>
+<span>Ramesh K. (DLV-4092)</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-delivered-mint"></span>
+<span>Active Active / सक्रिय</span>
+</div>
+</div>
+<!-- Active Subscription Tier Chips -->
+<div class="flex items-center gap-2 pt-1">
+<div class="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg bg-cow-amber-tint">
+<span class="material-symbols-outlined text-cow-amber text-[18px]">water_drop</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-cow-amber uppercase tracking-wider">गाय का दूध (Cow)</span>
+<span class="font-label-lg text-label-lg text-cow-amber truncate">1.5 Litres / Day</span>
+</div>
+</div>
+<div class="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg bg-buffalo-cyan-tint">
+<span class="material-symbols-outlined text-buffalo-cyan text-[18px]">local_drink</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-buffalo-cyan uppercase tracking-wider">भैंस का दूध (Buffalo)</span>
+<span class="font-label-lg text-label-lg text-buffalo-cyan truncate">0.5 Litres / Day</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Outstanding Ledger Balance Hero Bento -->
+<section class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Net Khata Due / कुल बकाया राशि</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-display text-display text-error">₹1,240.00</span>
+<span class="font-label-md text-label-md text-error">बकाया (Due)</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pause-coral-tint text-error font-label-sm text-label-sm animate-pulse">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>Overdue 4 Days</span>
+</div>
+</div>
+<!-- Bento 3-Grid Metric Strip -->
+<div class="grid grid-cols-3 gap-2">
+<div class="flex flex-col p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-text-muted truncate">कुल बिल (Billed)</span>
+<span class="font-label-lg text-label-lg text-text-primary mt-1">₹2,762.50</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">Oct Cycle</span>
+</div>
+<div class="flex flex-col p-2.5 rounded-lg bg-delivered-mint-tint">
+<span class="font-label-sm text-label-sm text-delivered-mint truncate">जमा (Settled)</span>
+<span class="font-label-lg text-label-lg text-delivered-mint mt-1">₹1,522.50</span>
+<span class="font-label-sm text-label-sm text-delivered-mint/80 mt-0.5">2 Payments</span>
+</div>
+<div class="flex flex-col p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-text-muted truncate">अग्रिम (Deposit)</span>
+<span class="font-label-lg text-label-lg text-on-surface mt-1">₹500.00</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">Security Float</span>
+</div>
+</div>
+<!-- Quick Ledger Actions -->
+<div class="flex flex-col sm:flex-row items-stretch gap-2 pt-1">
+<button class="flex-1 h-11 px-3 rounded-lg bg-delivered-mint text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(16,185,129,0.25)] hover:opacity-95 transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Send WhatsApp Khata (व्हाट्सएप तगादा)</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="h-11 px-3.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(255,92,0,0.25)] hover:bg-primary-dark transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">add_card</span>
+<span>Record Pay</span>
+</button>
+<button class="h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 hover:bg-surface-container transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">tune</span>
+<span>Adjust</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Cycle Switcher & Category Filter -->
+<section class="flex flex-col gap-space-xs">
+<!-- Month Cycle Bar -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
+<span class="font-title-sm text-title-sm text-text-primary">Billing Cycle (बिल चक्र)</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-white pl-3 pr-8 py-1.5 rounded-lg text-text-primary font-label-md text-label-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] focus:outline-none">
+<option selected="" value="oct-2026">October 2026 (Active)</option>
+<option value="sep-2026">September 2026</option>
+<option value="aug-2026">August 2026</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-text-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Filter Segmented Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto py-1 scrollbar-none">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-dark text-text-inverse font-label-sm text-label-sm whitespace-nowrap flex-shrink-0">
+        All Transactions (31)
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-white text-text-secondary hover:text-text-primary font-label-sm text-label-sm whitespace-nowrap flex-shrink-0 shadow-sm">
+        Deliveries (28)
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-white text-text-secondary hover:text-text-primary font-label-sm text-label-sm whitespace-nowrap flex-shrink-0 shadow-sm">
+        Payments (2)
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-white text-text-secondary hover:text-text-primary font-label-sm text-label-sm whitespace-nowrap flex-shrink-0 shadow-sm">
+        Pause/Credit (1)
+      </button>
+</div>
+</section>
+<!-- Detailed Audit Trail / Ledger Table Timeline -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Passbook Audit Trail (खाता बही)</span>
+<span class="font-label-sm text-label-sm text-delivered-mint flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-delivered-mint"></span>
+        GPS Verified Logs
+      </span>
+</div>
+<!-- Entry 1: 24 Oct Morning Delivery -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex flex-col gap-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">moped</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-text-primary">Morning Doorstep Run</span>
+<span class="px-1.5 py-0.2 rounded bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm">Delivered</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">24 Oct 2026 • 05:42 AM by Ramesh K.</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-error">+₹135.00</span>
+<span class="font-label-sm text-label-sm text-text-muted">Debit (दूध खर्च)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1.5 bg-canvas-bg rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-2 text-text-secondary font-body-sm text-body-sm truncate">
+<span>1.5L Cow (@₹65)</span>
+<span>+</span>
+<span>0.5L Buffalo (@₹75)</span>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted">Bal:</span>
+<span class="font-label-md text-label-md text-text-primary">₹1,240.00 Due</span>
+</div>
+</div>
+</article>
+<!-- Entry 2: 23 Oct Online Payment -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex flex-col gap-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-delivered-mint-tint flex items-center justify-center text-delivered-mint flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-delivered-mint">Online UPI Received (जमा)</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">23 Oct 2026 • 07:18 PM via PhonePe</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-delivered-mint">-₹1,000.00</span>
+<span class="font-label-sm text-label-sm text-delivered-mint/80">Credit (प्राप्त)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1.5 bg-canvas-bg rounded-lg px-2.5 py-1.5">
+<span class="font-body-sm text-body-sm text-text-secondary font-mono">Ref: #UPI-9948218840</span>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted">Bal:</span>
+<span class="font-label-md text-label-md text-text-primary">₹1,105.00 Due</span>
+</div>
+</div>
+</article>
+<!-- Entry 3: 22 Oct Morning Delivery -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex flex-col gap-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">moped</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-text-primary">Morning Doorstep Run</span>
+<span class="px-1.5 py-0.2 rounded bg-delivered-mint-tint text-delivered-mint font-label-sm text-label-sm">Delivered</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">22 Oct 2026 • 05:44 AM by Ramesh K.</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-error">+₹135.00</span>
+<span class="font-label-sm text-label-sm text-text-muted">Debit (दूध खर्च)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1.5 bg-canvas-bg rounded-lg px-2.5 py-1.5">
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Standard 1.5L Cow + 0.5L Buffalo</span>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted">Bal:</span>
+<span class="font-label-md text-label-md text-text-primary">₹2,105.00 Due</span>
+</div>
+</div>
+</article>
+<!-- Entry 4: 20-21 Oct Vacation Pause Credit -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex flex-col gap-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-pause-coral-tint flex items-center justify-center text-pause-coral flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-text-primary">Vacation Hold (छुट्टी छूट)</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-text-secondary font-label-sm text-label-sm">Diwali Break</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">20-21 Oct 2026 • 2 Days Skipped</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-delivered-mint">-₹270.00</span>
+<span class="font-label-sm text-label-sm text-delivered-mint/80">Reversal / छूट</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1.5 bg-canvas-bg rounded-lg px-2.5 py-1.5">
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Advance notice registered via App</span>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted">Bal:</span>
+<span class="font-label-md text-label-md text-text-primary">₹1,970.00 Due</span>
+</div>
+</div>
+</article>
+<!-- Entry 5: 15 Oct Doorstep Cash Collected -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex flex-col gap-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-delivered-mint-tint flex items-center justify-center text-delivered-mint flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-delivered-mint">Rider Cash Collection (नकद जमा)</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">15 Oct 2026 • Handover to Ramesh K.</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-delivered-mint">-₹500.00</span>
+<span class="font-label-sm text-label-sm text-delivered-mint/80">Cash Receipt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1.5 bg-canvas-bg rounded-lg px-2.5 py-1.5">
+<span class="font-body-sm text-body-sm text-text-secondary font-mono">Receipt #CSH-402</span>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted">Bal:</span>
+<span class="font-label-md text-label-md text-text-primary">₹2,240.00 Due</span>
+</div>
+</div>
+</article>
+<!-- Entry 6: 14 Oct Ad-hoc Extra Milk -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex flex-col gap-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-cow-amber-tint flex items-center justify-center text-cow-amber flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-text-primary">Extra Milk Addition (अतिरिक्त दूध)</span>
+<span class="px-1.5 py-0.2 rounded bg-cow-amber-tint text-cow-amber font-label-sm text-label-sm">+1.0L Cow</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">14 Oct 2026 • Guest Request via Hub Call</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-error">+₹65.00</span>
+<span class="font-label-sm text-label-sm text-text-muted">Debit (अतिरिक्त खर्च)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1.5 bg-canvas-bg rounded-lg px-2.5 py-1.5">
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Pouch Barcode #CW-0984 scanned</span>
+<div class="flex items-center gap-1 flex-shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted">Bal:</span>
+<span class="font-label-md text-label-md text-text-primary">₹2,740.00 Due</span>
+</div>
+</div>
+</article>
+<!-- Entry 7: 01 Oct Opening Balance -->
+<article class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_4px_16px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-text-primary">Opening Balance (पिछला बकाया)</span>
+<span class="font-body-sm text-body-sm text-text-secondary">01 Oct 2026 • Sept Month Cleared</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline-md text-headline-md text-text-primary">₹0.00</span>
+<span class="font-label-sm text-label-sm text-delivered-mint font-semibold">Zero Carryover</span>
+</div>
+</article>
+</section>
+<!-- Export & Statement Sharing Action Strip -->
+<section class="w-full bg-surface-white rounded-xl p-space-md shadow-[0_10px_30px_rgba(0,0,0,0.035)] flex flex-col gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">ios_share</span>
+<span class="font-title-sm text-title-sm text-text-primary">Khata Statement Controls (बिल निकाशी)</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all active:scale-95 text-center" type="button">
+<span class="material-symbols-outlined text-primary text-[22px]">picture_as_pdf</span>
+<span class="font-label-sm text-label-sm text-text-primary leading-tight">Download PDF</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all active:scale-95 text-center" type="button">
+<span class="material-symbols-outlined text-delivered-mint text-[22px]">table_view</span>
+<span class="font-label-sm text-label-sm text-text-primary leading-tight">Export Excel</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all active:scale-95 text-center" type="button">
+<span class="material-symbols-outlined text-tertiary-container text-[22px]">sms</span>
+<span class="font-label-sm text-label-sm text-text-primary leading-tight">SMS Bill Link</span>
+</button>
+</div>
+<!-- Hub Audit Footnote -->
+<div class="flex items-center gap-2 pt-2 px-1">
+<span class="material-symbols-outlined text-text-muted text-[16px] flex-shrink-0">verified_user</span>
+<p class="font-label-sm text-label-sm text-text-muted leading-tight">
+        Verified with Hub Dispatch Crate Seals &amp; Rider Handheld GPS sync. Automatic nocturnal reconcile runs at 04:00 AM IST.
+      </p>
+</div>
+</section>
+</div>
+<script>
+  // Simple micro-interaction for cycle change toast / simulation
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (!this.classList.contains('active-tab')) {
+        this.classList.add('opacity-80');
+        setTimeout(() => this.classList.remove('opacity-80'), 150);
+      }
+    });
+  });
+</script></main><aside class="fixed bottom-0 w-full z-50 pb-safe bg-surface-white/95 backdrop-blur-xl shadow-[0_-8px_24px_rgba(0,0,0,0.06)]"><div class="px-margin-mobile py-space-sm flex items-center gap-space-md"><button class="flex-1 h-12 px-space-md rounded-xl bg-surface-container-low text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-surface-container transition-all active:scale-[0.98]" type="button"><span class="material-symbols-outlined text-[20px] text-primary">edit_note</span><span>Manual Entry</span></button><button class="flex-1 h-12 px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-[0_8px_20px_rgba(255,92,0,0.28)] hover:bg-primary-dark transition-all active:scale-[0.98]" type="button"><span class="material-symbols-outlined text-[20px]">payments</span><span>Collect Cash</span></button></div></aside></body></html>
