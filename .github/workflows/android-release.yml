@@ -36,7 +36,7 @@ permissions:
 
 # ─── Environment variables ──────────────────────────────────────────────────────
 env:
-  FLUTTER_VERSION: "3.32.1"       # Pin Flutter version for reproducible builds
+  FLUTTER_VERSION: "3.41.4"       # Pin Flutter version for reproducible builds
   JAVA_VERSION: "17"              # Must match build.gradle.kts compileOptions
 
 jobs:
@@ -61,6 +61,44 @@ jobs:
         with:
           distribution: "temurin"
           java-version: ${{ env.JAVA_VERSION }}
+
+      # ─── 2b. Set up Gradle cache & Google Maven Central mirror (avoids 429) ──
+      - name: "⚡ Configure Gradle & Maven Mirror"
+        uses: gradle/actions/setup-gradle@v4
+      - name: "🪞 Add Google Maven Central Mirror"
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-mirror.gradle << 'EOF'
+          allprojects {
+            buildscript {
+              repositories {
+                all { ArtifactRepository repo ->
+                  if (repo instanceof MavenArtifactRepository && repo.url.toString().startsWith("https://repo.maven.apache.org/maven2")) {
+                    repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+                  }
+                }
+              }
+            }
+            repositories {
+              all { ArtifactRepository repo ->
+                if (repo instanceof MavenArtifactRepository && repo.url.toString().startsWith("https://repo.maven.apache.org/maven2")) {
+                  repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+                }
+              }
+            }
+          }
+          settingsEvaluated { settings ->
+            settings.pluginManagement {
+              repositories {
+                all { ArtifactRepository repo ->
+                  if (repo instanceof MavenArtifactRepository && repo.url.toString().startsWith("https://repo.maven.apache.org/maven2")) {
+                    repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+                  }
+                }
+              }
+            }
+          }
+          EOF
 
       # ─── 3. Set up Flutter ────────────────────────────────────────────────────
       - name: "🐦 Set up Flutter ${{ env.FLUTTER_VERSION }}"
